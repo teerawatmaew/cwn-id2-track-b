@@ -7,6 +7,7 @@
 | A0 ตั้งโครง repo | 2026-12-11T04:28Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A0-setup.md](results/answers/A0-setup.md) |
 | A1 User Story | 2026-12-11T05:15Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A1-user-stories.md](results/answers/A1-user-stories.md) |
 | A2 Requirement | 2026-12-11T05:16Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A2-requirements.md](results/answers/A2-requirements.md) |
+| A3 Design | 2026-12-11T05:20Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A3-design.md](results/answers/A3-design.md) |
 
 ---
 
@@ -34,3 +35,11 @@
 งานที่สั่งต่อให้ AI ทำ:
 
 > เขียน docs/REQUIREMENTS.md จาก USER-STORIES.md, problems/06_stormeye.md และ README โจทย์กลาง: FR ครบทุกส่วน (เว็บ · Outbox · Dispatcher · แปลงคำตอบ + logprobs → conf_pct → p_pct · batch-summary · โหมดจำลอง · เทรน · vLLM serving · Dashboard) · BR ครบ 16 ข้อ (G1–G12, R1–R4) ค่าขอบ 3 จุดตรงกับโจทย์ · NFR ≥ 6 ข้อ มี SLO (p95 ttft ≤ 2,000 ms · p5 speed ≥ 15.0 token/s · error < 1%) และเกณฑ์คุณภาพ (f1_damaged ≥ 0.820 · ดีกว่า Baseline ≥ 0.050) ตรงกับโจทย์ · ตาราง User Story → Requirement
+
+## A3 · Design
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "ทำ A ให้เสร็จไปก่อน เริ่มระยะ B ได้"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> เขียน docs/DESIGN.md จาก REQUIREMENTS.md: Mermaid ≥ 4 ภาพ (Architecture · ER · Sequence · State) · API contract แบบ OpenAI Chat Completions ของ vLLM (logprobs · top_logprobs 1 · model stormeye/base) · วิธีแปลงคำตอบ → conf_pct → p_pct · NGINX least_conn + proxy_buffering off + failover · การออกแบบ G3 G4 G5 G6 และหน้า batch-summary · ข้อกำหนดของเว็บเพื่อการตรวจครบ 5 ส่วน · ตาราง V1–V17 → กลไกในระบบ · ตรวจว่า Mermaid ทุกภาพ render ได้จริง
