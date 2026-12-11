@@ -1,0 +1,97 @@
+== R1/R2 boundaries (gray 128x128) ==
+ok  p34: OK (expect OK)
+ok  p35: WARN (expect WARN)
+ok  p36: WARN (expect WARN)
+ok  p39: WARN (expect WARN)
+ok  p40: WARN (expect WARN)
+ok  p41: WARN (expect WARN)
+ok  p65: WARN (expect WARN)
+ok  p66: WARN (expect WARN)
+ok  p69: WARN (expect WARN)
+ok  p70: ALERT (expect ALERT)
+ok  p71: ALERT (expect ALERT)
+ok  p0: OK (expect OK)
+ok  p100: ALERT (expect ALERT)
+ok  p10: OK (expect OK)
+== R3 100x100 PNG, top k white rows ==
+ok  k=59 W=5900 P=10000 W*100=590000 60P=600000: OK (expect OK)
+ok  k=60 W=6000 P=10000 W*100=600000 60P=600000: OK (expect OK)
+ok  k=61 W=6100 P=10000 W*100=610000 60P=600000: INVALID (expect INVALID)
+== R4 gray ==
+ok  99x128: INVALID (expect INVALID)
+ok  100x128: OK (expect OK)
+ok  101x128: OK (expect OK)
+ok  128x99: INVALID (expect INVALID)
+ok  128x100: OK (expect OK)
+== G7 ==
+ok  p90 + 61 white rows: INVALID (expect INVALID)
+ok  p90 99x128: INVALID (expect INVALID)
+ok  p90 + 60 white rows: ALERT (expect ALERT)
+ok  p35 + 60 white rows: WARN (expect WARN)
+== BUG_MODE=1: only the "equal" point flips ==
+   p34: normal=OK bug=OK 
+   p35: normal=WARN bug=OK <-- differs
+   p36: normal=WARN bug=WARN 
+   R3 k59: normal=OK bug=OK 
+   R3 k60: normal=OK bug=INVALID <-- differs
+   R3 k61: normal=INVALID bug=INVALID 
+   bug diffs restricted to p_pct=35 and 60 white rows: checked
+== mock: label / conf / logprob exactness for p 0..100 ==
+   p49 -> undamaged conf 51 | p50 -> damaged conf 50 | roundtrip 0..100 checked
+== G4 order: pause, normal n01..n10, urgent u01..u05, urgent u06..u10, resume ==
+   normal: u01 u02 u03 u04 n01 u05 u06 u07 u08 n02 u09 u10 n03 n04 n05 n06 n07 n08 n09 n10
+   bug   : u01 u02 u03 u04 u05 n01 u06 u07 u08 u09 u10 n02 n03 n04 n05 n06 n07 n08 n09 n10
+ok  seq5 normal: n01 (expect n01)
+ok  seq5 bug: u05 (expect u05)
+ok  seq10 normal: n02 (expect n02)
+ok  seq12 normal: u10 (expect u10)
+   urgent only (both modes): u01 u02 u03 u04 u05 u06 u07 u08 u09 u10
+== G6 Retry-After ==
+   P=199 n=1 P+n=200 -> accept
+   P=200 n=1 P+n=201 -> 429 Retry-After 60
+ok  RA P=200 n=1: 60 (expect 60)
+   P=200 n=8 P+n=208 -> 429 Retry-After 60
+ok  RA P=200 n=8: 60 (expect 60)
+   P=200 n=9 P+n=209 -> 429 Retry-After 120
+ok  RA P=200 n=9: 120 (expect 120)
+   P=200 n=16 P+n=216 -> 429 Retry-After 120
+ok  RA P=200 n=16: 120 (expect 120)
+   P=200 n=17 P+n=217 -> 429 Retry-After 180
+ok  RA P=200 n=17: 180 (expect 180)
+   P=171 n=30 P+n=201 -> 429 Retry-After 60
+ok  RA P=171 n=30: 60 (expect 60)
+== G9 / G10 (red when rate < 50.0) ==
+ok  G9 OK7 WARN2 ALERT1: 70.0 (expect 70.0)
+ok  G9 after override WARN->OK: 80.0 (expect 80.0)
+ok  G9 half-up OK1 WARN15 (6.25): 6.3 (expect 6.3)
+   smallest D with rate 49.9: OK 167 of D 335 (raw 49.8507) red=True
+   smallest D with rate 50.0: OK 1 of D 2 (raw 50.0000) red=False
+   smallest D with rate 50.1: OK 168 of D 335 (raw 50.1493) red=False
+ok  OK 1/D 2 raw 50.0000: 50.0 (expect 50.0)
+      red=False
+ok  OK 49/D 99 raw 49.4949: 49.5 (expect 49.5)
+      red=True
+ok  OK 50/D 99 raw 50.5051: 50.5 (expect 50.5)
+      red=False
+ok  OK 999/D 2000 raw 49.9500: 50.0 (expect 50.0)
+      red=False
+== G8 reason length (code points after trim) ==
+   '123456789': 9
+   '  1234567890  ': 10
+   'เมฆบังบางส่วน': 13
+   'ภาพเบลอ': 7
+
+TOTAL BAD = 0
+== TC-ANS-2: two label tokens ==
+ok  conf from dam+aged: 95 (expect 95)
+== real PNG pixels (Pillow) ==
+ok  PNG k=59 color=(255, 255, 255) -> S=100 W=5900 P=10000: OK (expect OK)
+ok  PNG k=60 color=(255, 255, 255) -> S=100 W=6000 P=10000: OK (expect OK)
+ok  PNG k=61 color=(255, 255, 255) -> S=100 W=6100 P=10000: INVALID (expect INVALID)
+ok  PNG k=61 color=(230, 230, 230) -> S=100 W=6100 P=10000: INVALID (expect INVALID)
+ok  PNG k=61 color=(229, 255, 255) -> S=100 W=0 P=10000: OK (expect OK)
+ok  padded PNG 5242879 bytes decodes S=128: 128 (expect 128)
+ok  padded PNG 5242880 bytes decodes S=128: 128 (expect 128)
+ok  padded PNG 5242881 bytes decodes S=128: 128 (expect 128)
+
+TOTAL BAD (final) = 0

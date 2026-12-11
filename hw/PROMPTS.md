@@ -8,6 +8,7 @@
 | A1 User Story | 2026-12-11T05:15Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A1-user-stories.md](results/answers/A1-user-stories.md) |
 | A2 Requirement | 2026-12-11T05:16Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A2-requirements.md](results/answers/A2-requirements.md) |
 | A3 Design | 2026-12-11T05:20Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A3-design.md](results/answers/A3-design.md) |
+| A4 Test Data + Bug Mode | 2026-12-11T05:23Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A4-test-data-bugs.md](results/answers/A4-test-data-bugs.md) |
 
 ---
 
@@ -43,3 +44,11 @@
 งานที่สั่งต่อให้ AI ทำ:
 
 > เขียน docs/DESIGN.md จาก REQUIREMENTS.md: Mermaid ≥ 4 ภาพ (Architecture · ER · Sequence · State) · API contract แบบ OpenAI Chat Completions ของ vLLM (logprobs · top_logprobs 1 · model stormeye/base) · วิธีแปลงคำตอบ → conf_pct → p_pct · NGINX least_conn + proxy_buffering off + failover · การออกแบบ G3 G4 G5 G6 และหน้า batch-summary · ข้อกำหนดของเว็บเพื่อการตรวจครบ 5 ส่วน · ตาราง V1–V17 → กลไกในระบบ · ตรวจว่า Mermaid ทุกภาพ render ได้จริง
+
+## A4 · Test Data + Bug Mode
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "ทำ A ให้เสร็จไปก่อน เริ่มระยะ B ได้"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> เขียน docs/TEST-DATA.md (ข้อมูลทดสอบครบทุกค่าขอบของ R1–R4 · G7 · batch-summary · mock · 19 TC ขั้นต่ำของโจทย์ข้อ 6 · กติกากลาง G1–G12 · ข้อมูลโหลด/failover/dataset · วิธีสร้างไฟล์) และ docs/BUGS-SECRET.md (BUG_MODE=1 ผิด 3 กติกาในกลุ่ม R1–R4/G3–G6 ที่ค่าขอบพอดี ไม่ซ้ำกับข้อตัวอย่าง B) · ตรวจทุกตัวเลขด้วยสคริปต์ รวมการสร้างภาพ PNG จริงแล้วนับพิกเซลเมฆ

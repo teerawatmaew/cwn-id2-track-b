@@ -10,3 +10,5 @@
 | 4 | 2026-12-11T05:16:25Z | A2 | AI เขียน REQUIREMENTS.md (FR 18 · BR 16 · NFR 8) | [answers/A2-requirements.md](results/answers/A2-requirements.md) · commit A2 |
 | 5 | 2026-12-11T05:20:01Z | A3 | AI เขียน DESIGN.md (Mermaid 4 ภาพ · API contract · G3–G6 · เว็บ 5 ส่วน) | [answers/A3-design.md](results/answers/A3-design.md) · commit A3 |
 | 6 | 2026-12-11T05:20:01Z | A3 | ตรวจ Mermaid ด้วย mermaid@11 ผ่าน 4/4 | [A3-mermaid/design-mermaid-render.png](results/answers/A3-mermaid/design-mermaid-render.png) |
+| 7 | 2026-12-11T05:23:17Z | A4 | AI เขียน TEST-DATA.md + BUGS-SECRET.md (บั๊ก R2 · R3 · G4) | [answers/A4-test-data-bugs.md](results/answers/A4-test-data-bugs.md) · commit A4 |
+| 8 | 2026-12-11T05:23:17Z | A4 | สคริปต์ตรวจตัวเลขทุกค่า TOTAL BAD = 0 (รวม PNG จริง) | [A4-verify.txt](results/answers/A4-verify.txt) |
