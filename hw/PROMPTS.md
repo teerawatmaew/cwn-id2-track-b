@@ -6,6 +6,7 @@
 |---|---|---|---|
 | A0 ตั้งโครง repo | 2026-12-11T04:28Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A0-setup.md](results/answers/A0-setup.md) |
 | A1 User Story | 2026-12-11T05:15Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A1-user-stories.md](results/answers/A1-user-stories.md) |
+| A2 Requirement | 2026-12-11T05:16Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A2-requirements.md](results/answers/A2-requirements.md) |
 
 ---
 
@@ -25,3 +26,11 @@
 งานที่สั่งต่อให้ AI ทำ:
 
 > อ่านบทสัมภาษณ์ลูกค้าในหัวข้อ 1.1 ของ problems/06_stormeye.md (บรรทัด 22–150) แล้วเขียน docs/USER-STORIES.md: User Story ≥ 15 เรื่อง · ทุกเรื่องมี Must / Should / Could · ผู้ใช้ในเรื่องเป็น 1 ใน 3 บทบาทของโจทย์ · อ้างบทพูดพร้อมเลขบรรทัด · Acceptance Criteria แบบ Given/When/Then ที่ใช้ค่าขอบจากตารางค่าขอบของโจทย์ (p_pct · เมฆ · ด้านสั้น · batch-summary) · ระบุสิ่งที่อยู่นอกขอบเขต (L150)
+
+## A2 · Requirement
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "ทำ A ให้เสร็จไปก่อน เริ่มระยะ B ได้"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> เขียน docs/REQUIREMENTS.md จาก USER-STORIES.md, problems/06_stormeye.md และ README โจทย์กลาง: FR ครบทุกส่วน (เว็บ · Outbox · Dispatcher · แปลงคำตอบ + logprobs → conf_pct → p_pct · batch-summary · โหมดจำลอง · เทรน · vLLM serving · Dashboard) · BR ครบ 16 ข้อ (G1–G12, R1–R4) ค่าขอบ 3 จุดตรงกับโจทย์ · NFR ≥ 6 ข้อ มี SLO (p95 ttft ≤ 2,000 ms · p5 speed ≥ 15.0 token/s · error < 1%) และเกณฑ์คุณภาพ (f1_damaged ≥ 0.820 · ดีกว่า Baseline ≥ 0.050) ตรงกับโจทย์ · ตาราง User Story → Requirement
