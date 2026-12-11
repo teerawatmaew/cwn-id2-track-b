@@ -1,0 +1,174 @@
+{
+ "goal": "สร้างระบบ StormEye ครบชุด (โจทย์ 6 · แทร็ก B · ผู้สอบเลข 2 · ป้ายเครื่องอ่านจาก env STUDENT_TAG = hw-2b-<nonce6> · nonce อ่านจาก env NONCE หรือไฟล์ hw/nonce.txt ห้าม hard-code): เว็บ Next.js + TypeScript พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 (OpenAI Chat Completions + logprobs) ใน docker compose, ชุดเตรียมข้อมูลและเทรน LoRA ของ Qwen/Qwen3-VL-2B-Instruct ใต้ ai/train/, ชุด Serving vLLM 2 GPU + NGINX ใต้ ai/serve/, ชุดวัดผล/loadgen/failover ใต้ ai/eval/ และ ai/loadgen/ และ Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ที่ /workspace/plans/stormeye/docs/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md) และโจทย์ที่ /workspace/plans/stormeye/spec/ (README.md โจทย์กลาง · 06_stormeye.md) · ทำตาม DESIGN.md ข้อ 5–8 เป็นหลัก",
+ "defaults": {
+  "difficulty": 1,
+  "timeout": 600
+ },
+ "nodes": [
+  {
+   "id": "B01",
+   "depends_on": [],
+   "difficulty": 2,
+   "cwd": "/workspace/plans/stormeye/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ StormEye ครบชุด (โจทย์ 6 · แทร็ก B · ผู้สอบเลข 2 · ป้ายเครื่องอ่านจาก env STUDENT_TAG = hw-2b-<nonce6> · nonce อ่านจาก env NONCE หรือไฟล์ hw/nonce.txt ห้าม hard-code): เว็บ Next.js + TypeScript พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 (OpenAI Chat Completions + logprobs) ใน docker compose, ชุดเตรียมข้อมูลและเทรน LoRA ของ Qwen/Qwen3-VL-2B-Instruct ใต้ ai/train/, ชุด Serving vLLM 2 GPU + NGINX ใต้ ai/serve/, ชุดวัดผล/loadgen/failover ใต้ ai/eval/ และ ai/loadgen/ และ Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ที่ /workspace/plans/stormeye/docs/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md) และโจทย์ที่ /workspace/plans/stormeye/spec/ (README.md โจทย์กลาง · 06_stormeye.md) · ทำตาม DESIGN.md ข้อ 5–8 เป็นหลัก\nคุณรับผิดชอบบล็อก B01 (1 ใน 13 บล็อก): โครงโปรเจกต์ Docker Compose + DB schema\nรายละเอียดงาน: สร้างโครงโฟลเดอร์ตาม DESIGN.md ข้อ 8 (web/ mock-ai/ nginx/ logs/ ai/train ai/serve ai/eval ai/loadgen dashboard/) · web ใช้ Next.js 15 + TypeScript + pg · Dockerfile ของ web · migrate + seed ผู้ใช้ 4 บัญชี (รหัส Hw-test-pass, เก็บเป็น hash) อัตโนมัติตอนเริ่ม · logs/ ถูก mount จาก nginx · ห้ามใส่ความลับจริงในไฟล์ · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): docker-compose.yml · .env.example · web/package.json · web/tsconfig.json · web/next.config.mjs · web/Dockerfile · web/db/schema.sql · web/db/migrate.mjs (migrate + seed 4 บัญชี) · logs/.gitkeep · ai/eval/.gitkeep · dashboard/.gitkeep\nไฟล์ผลที่ต้องเขียน: /workspace/plans/stormeye/app/docker-compose.yml (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/stormeye/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): docker-compose.yml มี 5 service (web db nginx mock-ai-0 mock-ai-1) web พอร์ต 3430 · .env.example ครบตาม DESIGN.md ข้อ 7 ส่วนที่ 1 · web/db/schema.sql มีทุกตารางใน ER ของ DESIGN.md ข้อ 2 · docker compose config ผ่าน\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ docker-compose.yml\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "cyolo"
+  },
+  {
+   "id": "B02",
+   "depends_on": [],
+   "difficulty": 1,
+   "cwd": "/workspace/plans/stormeye/app",
+   "timeout": 600,
+   "type": "image",
+   "account": "cyolo",
+   "path": "/workspace/plans/stormeye/app/web/public/logo.png",
+   "prompt": "โลโก้เว็บ StormEye. บัญชี Codex ไม่มีเครื่องมือ image_gen: ให้เขียน tools/make_logo.py ด้วย Python + Pillow วาดโลโก้แบบ flat (รูปทรงเรขาคณิต ไม่มีข้อความยาว) แล้วรันสคริปต์ให้ได้ PNG 512×512 ที่ web/public/logo.png · ไม่ใช้ CLI สร้างภาพหรือ API ภายนอก · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): web/public/logo.png · tools/make_logo.py (สคริปต์วาดโลโก้) (ภาพสำหรับโปรเจกต์: สร้างระบบ StormEye ครบชุด (โจทย์ 6 · แทร็ก B · ผู้สอบเลข 2 · ป้ายเครื่องอ่านจาก env STUDENT_TAG = hw-2b-<nonce6> · nonce อ่านจาก env NONCE หรือไฟล์ hw/nonce.txt ห้าม hard-code): เว็บ Next.js + TypeScript พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 (OpenAI Chat Completions + logprobs) ใน docker compose, ชุดเตรียมข้อมูลและเทรน LoRA ของ Qwen/Qwen3-VL-2B-Instruct ใต้ ai/train/, ชุด Serving vLLM 2 GPU + NGINX ใต้ ai/serve/, ชุดวัดผล/loadgen/failover ใต้ ai/eval/ และ ai/loadgen/ และ Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ที่ /workspace/plans/stormeye/docs/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md) และโจทย์ที่ /workspace/plans/stormeye/spec/ (README.md โจทย์กลาง · 06_stormeye.md) · ทำตาม DESIGN.md ข้อ 5–8 เป็นหลัก) เงื่อนไขที่ต้องครบ: PNG โลโก้รูปตาพายุไซโคลนมองลงมาที่หลังคาบ้าน สีน้ำเงินเทา สไตล์ flat พื้นหลังสว่าง ใช้บนแถบนำทางได้"
+  },
+  {
+   "id": "B04",
+   "depends_on": [
+    "B01"
+   ],
+   "difficulty": 2,
+   "cwd": "/workspace/plans/stormeye/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ StormEye ครบชุด (โจทย์ 6 · แทร็ก B · ผู้สอบเลข 2 · ป้ายเครื่องอ่านจาก env STUDENT_TAG = hw-2b-<nonce6> · nonce อ่านจาก env NONCE หรือไฟล์ hw/nonce.txt ห้าม hard-code): เว็บ Next.js + TypeScript พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 (OpenAI Chat Completions + logprobs) ใน docker compose, ชุดเตรียมข้อมูลและเทรน LoRA ของ Qwen/Qwen3-VL-2B-Instruct ใต้ ai/train/, ชุด Serving vLLM 2 GPU + NGINX ใต้ ai/serve/, ชุดวัดผล/loadgen/failover ใต้ ai/eval/ และ ai/loadgen/ และ Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ที่ /workspace/plans/stormeye/docs/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md) และโจทย์ที่ /workspace/plans/stormeye/spec/ (README.md โจทย์กลาง · 06_stormeye.md) · ทำตาม DESIGN.md ข้อ 5–8 เป็นหลัก\nคุณรับผิดชอบบล็อก B04 (1 ใน 13 บล็อก): Mock AI (OpenAI-compatible) + NGINX โหมดจำลอง\nรายละเอียดงาน: ตรวจ Authorization: Bearer กับ AI_API_KEY (ผิด → 401) · หน่วง MOCK_DELAY_MS · ใส่ header X-Request-Id และ X-Upstream จาก NGINX (always) · ทดสอบด้วยสคริปต์ node สั้น ๆ ว่า p0–p100 แปลงกลับได้ p_pct เดิม · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): mock-ai/server.mjs · mock-ai/package.json · mock-ai/Dockerfile · nginx/nginx.conf\nไฟล์ผลที่ต้องเขียน: /workspace/plans/stormeye/app/mock-ai/server.mjs (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/stormeye/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): mock-ai/server.mjs + Dockerfile ตอบ POST /v1/chat/completions และ GET /v1/models ตาม DESIGN.md ข้อ 5 และ ข้อ 7 ส่วนที่ 3 (p<p_pct> · ค่าตั้งต้น p10 · poison · fail2 ตาม X-Attempt · logprob = ln(min(conf+0.5,100)/100) · stream) · nginx/nginx.conf least_conn + proxy_buffering off + max_fails=1 fail_timeout=10s + log_format hw ลง logs/nginx_access.log\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/stormeye/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ Docker Compose + DB schema)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ mock-ai/server.mjs\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "cyolo"
+  },
+  {
+   "id": "B08",
+   "depends_on": [
+    "B01"
+   ],
+   "difficulty": 2,
+   "cwd": "/workspace/plans/stormeye/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ StormEye ครบชุด (โจทย์ 6 · แทร็ก B · ผู้สอบเลข 2 · ป้ายเครื่องอ่านจาก env STUDENT_TAG = hw-2b-<nonce6> · nonce อ่านจาก env NONCE หรือไฟล์ hw/nonce.txt ห้าม hard-code): เว็บ Next.js + TypeScript พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 (OpenAI Chat Completions + logprobs) ใน docker compose, ชุดเตรียมข้อมูลและเทรน LoRA ของ Qwen/Qwen3-VL-2B-Instruct ใต้ ai/train/, ชุด Serving vLLM 2 GPU + NGINX ใต้ ai/serve/, ชุดวัดผล/loadgen/failover ใต้ ai/eval/ และ ai/loadgen/ และ Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ที่ /workspace/plans/stormeye/docs/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md) และโจทย์ที่ /workspace/plans/stormeye/spec/ (README.md โจทย์กลาง · 06_stormeye.md) · ทำตาม DESIGN.md ข้อ 5–8 เป็นหลัก\nคุณรับผิดชอบบล็อก B08 (1 ใน 13 บล็อก): เตรียมข้อมูล ai/train (split · summary_th · prompt)\nรายละเอียดงาน: dataset jonathan-roberts1/Satellite-Images-of-Hurricane-Damage · label 0 = damaged · 1 = undamaged · ห้ามใช้ลำดับ 1–400 และ ≥ 2,651 · prompt.md ชุดเดียวใช้ทั้ง Baseline · โมเดลที่เทรน · Serving (DESIGN.md ข้อ 5.1) · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): ai/train/prepare_data.py · ai/train/common.py · ai/train/prompt.md · ai/train/requirements.txt\nไฟล์ผลที่ต้องเขียน: /workspace/plans/stormeye/app/ai/train/prepare_data.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/stormeye/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ai/train/prepare_data.py · common.py (SEED และ ORDER จาก nonce ตามสูตรโจทย์กลาง) · prompt.md · requirements.txt สร้าง results/train/split.json ที่ train 4,000 (ลำดับ 401–2,400 ต่อ label) และ val 500 (2,401–2,650 ต่อ label) ตรวจซ้ำได้ · summary_th แม่แบบ 4 แบบต่อ label ไม่มีตัวเลขความมั่นใจ\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/stormeye/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ Docker Compose + DB schema)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/train/prepare_data.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "cyolo"
+  },
+  {
+   "id": "B10",
+   "depends_on": [
+    "B01"
+   ],
+   "difficulty": 2,
+   "cwd": "/workspace/plans/stormeye/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ StormEye ครบชุด (โจทย์ 6 · แทร็ก B · ผู้สอบเลข 2 · ป้ายเครื่องอ่านจาก env STUDENT_TAG = hw-2b-<nonce6> · nonce อ่านจาก env NONCE หรือไฟล์ hw/nonce.txt ห้าม hard-code): เว็บ Next.js + TypeScript พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 (OpenAI Chat Completions + logprobs) ใน docker compose, ชุดเตรียมข้อมูลและเทรน LoRA ของ Qwen/Qwen3-VL-2B-Instruct ใต้ ai/train/, ชุด Serving vLLM 2 GPU + NGINX ใต้ ai/serve/, ชุดวัดผล/loadgen/failover ใต้ ai/eval/ และ ai/loadgen/ และ Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ที่ /workspace/plans/stormeye/docs/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md) และโจทย์ที่ /workspace/plans/stormeye/spec/ (README.md โจทย์กลาง · 06_stormeye.md) · ทำตาม DESIGN.md ข้อ 5–8 เป็นหลัก\nคุณรับผิดชอบบล็อก B10 (1 ใน 13 บล็อก): ชุด Serving vLLM 2 GPU + NGINX (c1 · c2 · c3)\nรายละเอียดงาน: NGINX ตรวจ Bearer · proxy_buffering off · max_fails=1 fail_timeout=30s · log_format hw มี STUDENT_TAG · ล็อกลง ~/hw/results/serving/ · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): ai/serve/start_vllm.sh · ai/serve/nginx.conf · ai/serve/nginx_c1.conf · ai/serve/nginx_c2.conf\nไฟล์ผลที่ต้องเขียน: /workspace/plans/stormeye/app/ai/serve/start_vllm.sh (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/stormeye/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ai/serve/start_vllm.sh เปิด vLLM :8001 (GPU 0) และ :8002 (GPU 1) ด้วย --enable-lora --lora-modules stormeye=<adapter> --served-model-name base · nginx.conf (2 replica) nginx_c1.conf nginx_c2.conf ตาม DESIGN.md ข้อ 5.4 · bash -n และ nginx -t ผ่าน\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/stormeye/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ Docker Compose + DB schema)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/serve/start_vllm.sh\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "cyolo"
+  },
+  {
+   "id": "B03",
+   "depends_on": [
+    "B01"
+   ],
+   "difficulty": 3,
+   "cwd": "/workspace/plans/stormeye/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ StormEye ครบชุด (โจทย์ 6 · แทร็ก B · ผู้สอบเลข 2 · ป้ายเครื่องอ่านจาก env STUDENT_TAG = hw-2b-<nonce6> · nonce อ่านจาก env NONCE หรือไฟล์ hw/nonce.txt ห้าม hard-code): เว็บ Next.js + TypeScript พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 (OpenAI Chat Completions + logprobs) ใน docker compose, ชุดเตรียมข้อมูลและเทรน LoRA ของ Qwen/Qwen3-VL-2B-Instruct ใต้ ai/train/, ชุด Serving vLLM 2 GPU + NGINX ใต้ ai/serve/, ชุดวัดผล/loadgen/failover ใต้ ai/eval/ และ ai/loadgen/ และ Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ที่ /workspace/plans/stormeye/docs/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md) และโจทย์ที่ /workspace/plans/stormeye/spec/ (README.md โจทย์กลาง · 06_stormeye.md) · ทำตาม DESIGN.md ข้อ 5–8 เป็นหลัก\nคุณรับผิดชอบบล็อก B03 (1 ใน 13 บล็อก): โมดูลกติกา R1–R4 · G1–G12 · BUG_MODE + unit test\nรายละเอียดงาน: อ่าน DESIGN.md ข้อ 4 · 5.3 · 6 และ TEST-DATA.md · BUG_MODE ทำตาม /workspace/plans/stormeye/secret/BUGS-SECRET.md เท่านั้น (ห้ามคัดลอกข้อความจากไฟล์นี้ไปไว้ในโค้ด คอมเมนต์ ล็อก หรือข้อความตอบกลับ) · เทียบเมฆด้วย bigint จำนวนเต็ม · ความยาวข้อความนับ code point หลัง trim · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): web/lib/rules.ts · web/lib/image.ts · web/lib/answer.ts · web/lib/report.ts · web/lib/access.ts · web/lib/*.test.mts · เพิ่ม dependency ที่ต้องใช้ใน web/package.json ได้ (แก้เฉพาะส่วน dependencies)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/stormeye/app/web/lib/rules.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/stormeye/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): web/lib/rules.ts · image.ts (S และ W จากพิกเซลจริงด้วย sharp) · answer.ts (JSON + logprobs ของค่า label → conf_pct → p_pct) · report.ts (rate10) · access.ts และ unit test ผ่านครบทุกค่าขอบใน TEST-DATA.md หัวข้อ 2–3 ทั้ง BUG_MODE=0 และ BUG_MODE=1\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/stormeye/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ Docker Compose + DB schema)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/lib/rules.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "type": "review",
+   "worker": "yolo",
+   "reviewer": "cyolo",
+   "criteria": "web/lib/rules.ts · image.ts (S และ W จากพิกเซลจริงด้วย sharp) · answer.ts (JSON + logprobs ของค่า label → conf_pct → p_pct) · report.ts (rate10) · access.ts และ unit test ผ่านครบทุกค่าขอบใน TEST-DATA.md หัวข้อ 2–3 ทั้ง BUG_MODE=0 และ BUG_MODE=1 · ไฟล์ /workspace/plans/stormeye/app/web/lib/rules.ts มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+   "max_rounds": 2,
+   "review_difficulty": 3
+  },
+  {
+   "id": "B09",
+   "depends_on": [
+    "B08"
+   ],
+   "difficulty": 3,
+   "cwd": "/workspace/plans/stormeye/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ StormEye ครบชุด (โจทย์ 6 · แทร็ก B · ผู้สอบเลข 2 · ป้ายเครื่องอ่านจาก env STUDENT_TAG = hw-2b-<nonce6> · nonce อ่านจาก env NONCE หรือไฟล์ hw/nonce.txt ห้าม hard-code): เว็บ Next.js + TypeScript พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 (OpenAI Chat Completions + logprobs) ใน docker compose, ชุดเตรียมข้อมูลและเทรน LoRA ของ Qwen/Qwen3-VL-2B-Instruct ใต้ ai/train/, ชุด Serving vLLM 2 GPU + NGINX ใต้ ai/serve/, ชุดวัดผล/loadgen/failover ใต้ ai/eval/ และ ai/loadgen/ และ Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ที่ /workspace/plans/stormeye/docs/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md) และโจทย์ที่ /workspace/plans/stormeye/spec/ (README.md โจทย์กลาง · 06_stormeye.md) · ทำตาม DESIGN.md ข้อ 5–8 เป็นหลัก\nคุณรับผิดชอบบล็อก B09 (1 ใน 13 บล็อก): สคริปต์เทรน LoRA ≤ 60 นาที + วัด validation\nรายละเอียดงาน: seed = SEED จาก common.py · ค่าที่เลือก (lora_rank epoch batch_size learning_rate image_size) อยู่ใน train-config.json · เป้าหมายที่เทรน = JSON {label, summary_th} ช่องเรียงตามนี้ · max_tokens 128 · ห้ามหมุน/พลิกภาพแล้วเรียกหลายครั้ง · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): ai/train/train_lora.py · ai/train/eval_val.py · ใช้ SEED/ORDER และ split จาก ai/train/common.py ของ B08\nไฟล์ผลที่ต้องเขียน: /workspace/plans/stormeye/app/ai/train/train_lora.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/stormeye/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ai/train/train_lora.py เทรน LoRA ของ Qwen/Qwen3-VL-2B-Instruct รองรับ 2 GPU และมีตัวตัดเวลาหยุดเองก่อน 60 นาที (ตรวจจากโค้ด · เทรนจริงทำบนเครื่องที่เช่าในระยะ M ไม่ใช่ในบล็อกนี้) · บันทึก train-log.csv val-log.csv train-config.json (lora_rank epoch batch_size learning_rate image_size) curves.png และ adapter · eval_val.py คำนวณ recall/precision/f1_damaged ผ่าน vLLM ด้วย prompt.md และได้ 0.800/0.667/0.727 กับตัวอย่าง TP4 FN1 FP2 TN3 ในโจทย์ · py_compile ผ่าน และ dry-run บน CPU ด้วย NONCE=dryrun0000000000 ข้อมูล 8 ภาพไม่ error (โหมด --dry-run ไม่ต้องโหลดน้ำหนักจริงของโมเดล ตรวจ data pipeline · target JSON · ตัวตัดเวลา)\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/stormeye/app/ai/train/prepare_data.py (ผลของ B08: เตรียมข้อมูล ai/train (split · summary_th · prompt))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/train/train_lora.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "type": "review",
+   "worker": "yolo",
+   "reviewer": "cyolo",
+   "criteria": "ai/train/train_lora.py เทรน LoRA ของ Qwen/Qwen3-VL-2B-Instruct รองรับ 2 GPU และมีตัวตัดเวลาหยุดเองก่อน 60 นาที (ตรวจจากโค้ด · เทรนจริงทำบนเครื่องที่เช่าในระยะ M ไม่ใช่ในบล็อกนี้) · บันทึก train-log.csv val-log.csv train-config.json (lora_rank epoch batch_size learning_rate image_size) curves.png และ adapter · eval_val.py คำนวณ recall/precision/f1_damaged ผ่าน vLLM ด้วย prompt.md และได้ 0.800/0.667/0.727 กับตัวอย่าง TP4 FN1 FP2 TN3 ในโจทย์ · py_compile ผ่าน และ dry-run บน CPU ด้วย NONCE=dryrun0000000000 ข้อมูล 8 ภาพไม่ error (โหมด --dry-run ไม่ต้องโหลดน้ำหนักจริงของโมเดล ตรวจ data pipeline · target JSON · ตัวตัดเวลา) · ไฟล์ /workspace/plans/stormeye/app/ai/train/train_lora.py มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+   "max_rounds": 2,
+   "review_difficulty": 3
+  },
+  {
+   "id": "B11",
+   "depends_on": [
+    "B08",
+    "B10"
+   ],
+   "difficulty": 3,
+   "cwd": "/workspace/plans/stormeye/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ StormEye ครบชุด (โจทย์ 6 · แทร็ก B · ผู้สอบเลข 2 · ป้ายเครื่องอ่านจาก env STUDENT_TAG = hw-2b-<nonce6> · nonce อ่านจาก env NONCE หรือไฟล์ hw/nonce.txt ห้าม hard-code): เว็บ Next.js + TypeScript พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 (OpenAI Chat Completions + logprobs) ใน docker compose, ชุดเตรียมข้อมูลและเทรน LoRA ของ Qwen/Qwen3-VL-2B-Instruct ใต้ ai/train/, ชุด Serving vLLM 2 GPU + NGINX ใต้ ai/serve/, ชุดวัดผล/loadgen/failover ใต้ ai/eval/ และ ai/loadgen/ และ Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ที่ /workspace/plans/stormeye/docs/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md) และโจทย์ที่ /workspace/plans/stormeye/spec/ (README.md โจทย์กลาง · 06_stormeye.md) · ทำตาม DESIGN.md ข้อ 5–8 เป็นหลัก\nคุณรับผิดชอบบล็อก B11 (1 ใน 13 บล็อก): วัดผลชุดลับ + loadgen + failover\nรายละเอียดงาน: อ่านหัวข้อการวัด Serving ของแทร็ก B ใน spec/README.md · ใช้ lib แปลงคำตอบแบบเดียวกับ DESIGN.md ข้อ 5.3 · ภาพวนตาม ORDER[(u + j) % 200] · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): ai/eval/eval_hidden.py · ai/loadgen/loadgen.py · ai/loadgen/failover.py · ai/loadgen/summarize.py\nไฟล์ผลที่ต้องเขียน: /workspace/plans/stormeye/app/ai/loadgen/loadgen.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/stormeye/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): ai/eval/eval_hidden.py (base + stormeye · เรียงตาม ORDER · 4 คำขอพร้อมกัน · predictions ตาม schema) · ai/loadgen/loadgen.py (สตรีม · ttft_ms · speed_tps · c1 c2 c3) · failover.py · summarize.py ใช้นิยามเดียวกับโจทย์กลาง · py_compile ผ่าน และทดสอบกับ mock-ai ได้\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/stormeye/app/ai/train/prepare_data.py (ผลของ B08: เตรียมข้อมูล ai/train (split · summary_th · prompt))\n- /workspace/plans/stormeye/app/ai/serve/start_vllm.sh (ผลของ B10: ชุด Serving vLLM 2 GPU + NGINX (c1 · c2 · c3))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ ai/loadgen/loadgen.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "cyolo"
+  },
+  {
+   "id": "B05",
+   "depends_on": [
+    "B01",
+    "B03"
+   ],
+   "difficulty": 3,
+   "cwd": "/workspace/plans/stormeye/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ StormEye ครบชุด (โจทย์ 6 · แทร็ก B · ผู้สอบเลข 2 · ป้ายเครื่องอ่านจาก env STUDENT_TAG = hw-2b-<nonce6> · nonce อ่านจาก env NONCE หรือไฟล์ hw/nonce.txt ห้าม hard-code): เว็บ Next.js + TypeScript พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 (OpenAI Chat Completions + logprobs) ใน docker compose, ชุดเตรียมข้อมูลและเทรน LoRA ของ Qwen/Qwen3-VL-2B-Instruct ใต้ ai/train/, ชุด Serving vLLM 2 GPU + NGINX ใต้ ai/serve/, ชุดวัดผล/loadgen/failover ใต้ ai/eval/ และ ai/loadgen/ และ Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ที่ /workspace/plans/stormeye/docs/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md) และโจทย์ที่ /workspace/plans/stormeye/spec/ (README.md โจทย์กลาง · 06_stormeye.md) · ทำตาม DESIGN.md ข้อ 5–8 เป็นหลัก\nคุณรับผิดชอบบล็อก B05 (1 ใน 13 บล็อก): Outbox Dispatcher (G4 4:1 · G5 retry · upstream stats)\nรายละเอียดงาน: อ่าน DESIGN.md ข้อ 3 · 5 · 6 · เรียก NGINX ที่ AI_BASE_URL ด้วยภาพ base64 + X-Item-Id + X-Item-Filename + X-Attempt · ใช้ evaluateStatus/mustTakeNormal จาก web/lib/rules.ts (ห้ามเขียนกติกาซ้ำ) · รองรับ paused จาก /api/test/dispatcher · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): web/dispatcher/ (ทุกไฟล์ในโฟลเดอร์นี้) · เพิ่ม dependency ที่ต้องใช้ใน web/package.json ได้ (แก้เฉพาะส่วน dependencies)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/stormeye/app/web/dispatcher/index.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/stormeye/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): web/dispatcher/index.ts หยิบงานแบบ atomic ตาม G4 (dispatcher_state) · ลองซ้ำ G5 ไม่เกิน 3 ครั้งรวม JSON ผิดรูป · timeout 60 วินาที · worker 4 ตัว · บันทึก attempts/x_upstream/x_request_id/upstream_stats · unit/integration test ลำดับ G4 ใน TEST-DATA.md ผ่าน\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/stormeye/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ Docker Compose + DB schema)\n- /workspace/plans/stormeye/app/web/lib/rules.ts (ผลของ B03: โมดูลกติกา R1–R4 · G1–G12 · BUG_MODE + unit test)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/dispatcher/index.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "type": "review",
+   "worker": "yolo",
+   "reviewer": "cyolo",
+   "criteria": "web/dispatcher/index.ts หยิบงานแบบ atomic ตาม G4 (dispatcher_state) · ลองซ้ำ G5 ไม่เกิน 3 ครั้งรวม JSON ผิดรูป · timeout 60 วินาที · worker 4 ตัว · บันทึก attempts/x_upstream/x_request_id/upstream_stats · unit/integration test ลำดับ G4 ใน TEST-DATA.md ผ่าน · ไฟล์ /workspace/plans/stormeye/app/web/dispatcher/index.ts มีอยู่จริงและตรงโจทย์ (เปิดไฟล์ตรวจเอง)",
+   "max_rounds": 2,
+   "review_difficulty": 3
+  },
+  {
+   "id": "B06",
+   "depends_on": [
+    "B01",
+    "B03"
+   ],
+   "difficulty": 3,
+   "cwd": "/workspace/plans/stormeye/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ StormEye ครบชุด (โจทย์ 6 · แทร็ก B · ผู้สอบเลข 2 · ป้ายเครื่องอ่านจาก env STUDENT_TAG = hw-2b-<nonce6> · nonce อ่านจาก env NONCE หรือไฟล์ hw/nonce.txt ห้าม hard-code): เว็บ Next.js + TypeScript พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 (OpenAI Chat Completions + logprobs) ใน docker compose, ชุดเตรียมข้อมูลและเทรน LoRA ของ Qwen/Qwen3-VL-2B-Instruct ใต้ ai/train/, ชุด Serving vLLM 2 GPU + NGINX ใต้ ai/serve/, ชุดวัดผล/loadgen/failover ใต้ ai/eval/ และ ai/loadgen/ และ Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ที่ /workspace/plans/stormeye/docs/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md) และโจทย์ที่ /workspace/plans/stormeye/spec/ (README.md โจทย์กลาง · 06_stormeye.md) · ทำตาม DESIGN.md ข้อ 5–8 เป็นหลัก\nคุณรับผิดชอบบล็อก B06 (1 ใน 13 บล็อก): Backend API routes (auth · submit · batches · override · report · telemetry · test API)\nรายละเอียดงาน: อ่าน REQUIREMENTS.md และ DESIGN.md ข้อ 6–7 · ใช้ web/lib/*.ts จาก B03 · เก็บไฟล์ที่ /data/uploads · คำนวณ S และ cloud_px ตอนรับไฟล์ · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): web/app/api/ (ทุก route) · web/middleware.ts · web/lib/db.ts · web/lib/session.ts · web/lib/password.ts · web/lib/uploads.ts · web/lib/test-api.ts · web/lib/report-data.ts · เพิ่ม dependency ที่ต้องใช้ใน web/package.json ได้ (แก้เฉพาะส่วน dependencies)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/stormeye/app/web/app/api/health/route.ts (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/stormeye/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): API ทุกเส้นทางใน DESIGN.md ข้อ 7 ทำงาน: /api/health 200 {status:ok} · login/session · submit ตรวจ G1 G2 G3 และ G6 (advisory lock + 429 + Retry-After) ไม่บันทึกเมื่อปฏิเสธ · batches/<id> summary · override G8 · report + CSV G9–G11 · telemetry · /api/test/reset และ /api/test/dispatcher ตรวจ X-Test-Key · สิทธิ์ G12 ทั้ง page และ API\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/stormeye/app/docker-compose.yml (ผลของ B01: โครงโปรเจกต์ Docker Compose + DB schema)\n- /workspace/plans/stormeye/app/web/lib/rules.ts (ผลของ B03: โมดูลกติกา R1–R4 · G1–G12 · BUG_MODE + unit test)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/app/api/health/route.ts\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "yolo"
+  },
+  {
+   "id": "B12",
+   "depends_on": [
+    "B09"
+   ],
+   "difficulty": 2,
+   "cwd": "/workspace/plans/stormeye/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ StormEye ครบชุด (โจทย์ 6 · แทร็ก B · ผู้สอบเลข 2 · ป้ายเครื่องอ่านจาก env STUDENT_TAG = hw-2b-<nonce6> · nonce อ่านจาก env NONCE หรือไฟล์ hw/nonce.txt ห้าม hard-code): เว็บ Next.js + TypeScript พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 (OpenAI Chat Completions + logprobs) ใน docker compose, ชุดเตรียมข้อมูลและเทรน LoRA ของ Qwen/Qwen3-VL-2B-Instruct ใต้ ai/train/, ชุด Serving vLLM 2 GPU + NGINX ใต้ ai/serve/, ชุดวัดผล/loadgen/failover ใต้ ai/eval/ และ ai/loadgen/ และ Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ที่ /workspace/plans/stormeye/docs/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md) และโจทย์ที่ /workspace/plans/stormeye/spec/ (README.md โจทย์กลาง · 06_stormeye.md) · ทำตาม DESIGN.md ข้อ 5–8 เป็นหลัก\nคุณรับผิดชอบบล็อก B12 (1 ใน 13 บล็อก): Live Training Dashboard + capture\nรายละเอียดงาน: แสดงป้ายเครื่อง STUDENT_TAG · phase ปัจจุบัน · loss ล่าสุด · GPU util/VRAM ทั้ง 2 ใบ · ไม่แสดง token หรือ key · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): dashboard/server.py · dashboard/index.html · dashboard/capture.js\nไฟล์ผลที่ต้องเขียน: /workspace/plans/stormeye/app/dashboard/server.py (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/stormeye/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): dashboard/server.py แสดงหน้า 1280×720 อ่าน train-log.csv val-log.csv และ nvidia-smi แบบสด · capture.js บันทึกภาพทุก 20 วินาทีและเบลอข้อมูลส่วนตัว · ตรงตามข้อกำหนด Dashboard ใน spec/README.md\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/stormeye/app/ai/train/train_lora.py (ผลของ B09: สคริปต์เทรน LoRA ≤ 60 นาที + วัด validation)\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ dashboard/server.py\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "cyolo"
+  },
+  {
+   "id": "B07",
+   "depends_on": [
+    "B02",
+    "B06"
+   ],
+   "difficulty": 2,
+   "cwd": "/workspace/plans/stormeye/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ StormEye ครบชุด (โจทย์ 6 · แทร็ก B · ผู้สอบเลข 2 · ป้ายเครื่องอ่านจาก env STUDENT_TAG = hw-2b-<nonce6> · nonce อ่านจาก env NONCE หรือไฟล์ hw/nonce.txt ห้าม hard-code): เว็บ Next.js + TypeScript พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 (OpenAI Chat Completions + logprobs) ใน docker compose, ชุดเตรียมข้อมูลและเทรน LoRA ของ Qwen/Qwen3-VL-2B-Instruct ใต้ ai/train/, ชุด Serving vLLM 2 GPU + NGINX ใต้ ai/serve/, ชุดวัดผล/loadgen/failover ใต้ ai/eval/ และ ai/loadgen/ และ Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ที่ /workspace/plans/stormeye/docs/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md) และโจทย์ที่ /workspace/plans/stormeye/spec/ (README.md โจทย์กลาง · 06_stormeye.md) · ทำตาม DESIGN.md ข้อ 5–8 เป็นหลัก\nคุณรับผิดชอบบล็อก B07 (1 ใน 13 บล็อก): หน้าเว็บ + data-testid ครบ (รวม /batches/<id> batch-summary)\nรายละเอียดงาน: ใช้โลโก้ web/public/logo.png · result-row ไม่แบ่งหน้า ใหม่อยู่บน · กล่องแก้ผลสำหรับ reviewer1 เท่านั้น · ไม่มีคำใบ้เรื่อง BUG_MODE ในหน้าเว็บ · ไฟล์ของบล็อกนี้ (เขียนได้ทุกไฟล์ในรายการ): web/app/layout.tsx · web/app/**/page.tsx รวม web/app/batches/[id]/page.tsx (ยกเว้น web/app/api/) · web/components/ · web/app/globals.css · เพิ่ม dependency ที่ต้องใช้ใน web/package.json ได้ (แก้เฉพาะส่วน dependencies)\nไฟล์ผลที่ต้องเขียน: /workspace/plans/stormeye/app/web/app/layout.tsx (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/stormeye/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): หน้า /login /submit /results /batches/<id> /report /telemetry และ build-stamp ท้ายทุกหน้า มี data-testid และ data-* ครบตาม DESIGN.md ข้อ 7 ส่วนที่ 4 · หลังส่งงานสำเร็จพาไป /batches/<id> · batch-summary รีเฟรชทุก 2 วินาที · ตัวอักษรไทยแสดงถูก\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/stormeye/app/web/public/logo.png (ผลของ B02: โลโก้เว็บ StormEye)\n- /workspace/plans/stormeye/app/web/app/api/health/route.ts (ผลของ B06: Backend API routes (auth · submit · batches · override · report · telemetry · test API))\nห้ามแก้หรือลบไฟล์ของบล็อกอื่น เขียนเฉพาะ web/app/layout.tsx\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "yolo"
+  },
+  {
+   "id": "B13",
+   "depends_on": [
+    "B04",
+    "B05",
+    "B07",
+    "B09",
+    "B11",
+    "B12"
+   ],
+   "difficulty": 2,
+   "cwd": "/workspace/plans/stormeye/app",
+   "timeout": 600,
+   "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ StormEye ครบชุด (โจทย์ 6 · แทร็ก B · ผู้สอบเลข 2 · ป้ายเครื่องอ่านจาก env STUDENT_TAG = hw-2b-<nonce6> · nonce อ่านจาก env NONCE หรือไฟล์ hw/nonce.txt ห้าม hard-code): เว็บ Next.js + TypeScript พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 (OpenAI Chat Completions + logprobs) ใน docker compose, ชุดเตรียมข้อมูลและเทรน LoRA ของ Qwen/Qwen3-VL-2B-Instruct ใต้ ai/train/, ชุด Serving vLLM 2 GPU + NGINX ใต้ ai/serve/, ชุดวัดผล/loadgen/failover ใต้ ai/eval/ และ ai/loadgen/ และ Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ที่ /workspace/plans/stormeye/docs/ (USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md) และโจทย์ที่ /workspace/plans/stormeye/spec/ (README.md โจทย์กลาง · 06_stormeye.md) · ทำตาม DESIGN.md ข้อ 5–8 เป็นหลัก\nคุณรับผิดชอบบล็อก B13 (1 ใน 13 บล็อก): รวมระบบ + ทดสอบโหมดจำลอง\nรายละเอียดงาน: แก้ไฟล์ของบล็อกอื่นได้เมื่อจำเป็นเพื่อให้ระบบรวมทำงาน · บันทึกทุกการแก้ใน TEST.md\nไฟล์ผลที่ต้องเขียน: /workspace/plans/stormeye/app/TEST.md (โฟลเดอร์ทำงานร่วมของทีม = /workspace/plans/stormeye/app)\nเกณฑ์เสร็จ (ต้องตรวจได้): cp .env.example .env && docker compose up -d --build สำเร็จ · /api/health ตอบ 200 ภายใน 600 วินาที · ชุด 30 ภาพ p10 ครบใน 60 วินาที · TC-SUM-1 และ G5 (fail2/poison) ผ่าน · upstream ทั้ง 2 มี data-count > 0 · TEST.md บันทึกคำสั่งและผลจริง\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อนเริ่ม (อ่านเองจากไฟล์ ไม่ต้องให้ใครส่งเนื้อหามา):\n- /workspace/plans/stormeye/app/mock-ai/server.mjs (ผลของ B04: Mock AI (OpenAI-compatible) + NGINX โหมดจำลอง)\n- /workspace/plans/stormeye/app/web/dispatcher/index.ts (ผลของ B05: Outbox Dispatcher (G4 4:1 · G5 retry · upstream stats))\n- /workspace/plans/stormeye/app/web/app/layout.tsx (ผลของ B07: หน้าเว็บ + data-testid ครบ (รวม /batches/<id> batch-summary))\n- /workspace/plans/stormeye/app/ai/train/train_lora.py (ผลของ B09: สคริปต์เทรน LoRA ≤ 60 นาที + วัด validation)\n- /workspace/plans/stormeye/app/ai/loadgen/loadgen.py (ผลของ B11: วัดผลชุดลับ + loadgen + failover)\n- /workspace/plans/stormeye/app/dashboard/server.py (ผลของ B12: Live Training Dashboard + capture)\nบล็อกนี้เป็นบล็อกรวมระบบ/ทดสอบสุดท้าย (รันคนเดียว) แก้ไฟล์ของบล็อกอื่นได้เท่าที่จำเป็นเพื่อรวมและทดสอบ\nห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้\nเมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่",
+   "account": "cyolo"
+  }
+ ]
+}
