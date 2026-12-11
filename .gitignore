@@ -1,0 +1,26 @@
+# secrets — ห้าม commit (หัก 10 คะแนน)
+.env
+.env.*
+!.env.example
+*storage-state*.json
+*storageState*.json
+vast-auth*.json
+github_pat*
+# ของที่ผู้สอนแจก ห้าม commit input ของชุดวัดผลลับ
+hidden_eval/
+!hw/results/quality/manifest.csv
+# weights ไปอยู่ใน Release hw-final
+weights/
+*.pt
+*.safetensors
+adapter.tar.gz
+# build / runtime
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.venv/
+venv/
+datasets/
+runs/
+hw/app/logs/*.log
