@@ -1,0 +1,12 @@
+dag-planner doctor
+✅ Python 3.12.3
+📦 base skills: /root/ai-accounts/.Claude/shared/skills
+✅ base skill agent-team: /root/ai-accounts/.Claude/shared/skills/agent-team/scripts/team.py
+✅ base skill yolo: /root/ai-accounts/.Claude/shared/skills/yolo/scripts/yolo.py
+✅ base skill cyolo: /root/ai-accounts/.Claude/shared/skills/cyolo/scripts/cyolo.py
+✅ โฟลเดอร์แผน /workspace/plans เขียนได้
+✅ ตัววาด PNG: /ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-linux64/chrome-headless-shell
+✅ บัญชีพร้อม (team.py check): cyolo1, yolo1
+📁 แผนใน /workspace/plans: ยังไม่มี
+
+พร้อมใช้ ✅

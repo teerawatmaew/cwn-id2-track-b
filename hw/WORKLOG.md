@@ -12,3 +12,4 @@
 | 6 | 2026-12-11T05:20:01Z | A3 | ตรวจ Mermaid ด้วย mermaid@11 ผ่าน 4/4 | [A3-mermaid/design-mermaid-render.png](results/answers/A3-mermaid/design-mermaid-render.png) |
 | 7 | 2026-12-11T05:23:17Z | A4 | AI เขียน TEST-DATA.md + BUGS-SECRET.md (บั๊ก R2 · R3 · G4) | [answers/A4-test-data-bugs.md](results/answers/A4-test-data-bugs.md) · commit A4 |
 | 8 | 2026-12-11T05:23:17Z | A4 | สคริปต์ตรวจตัวเลขทุกค่า TOTAL BAD = 0 (รวม PNG จริง) | [A4-verify.txt](results/answers/A4-verify.txt) |
+| 9 | 2026-12-11T05:26:15Z | B1 | ตรวจความพร้อม dag-planner (doctor) · แตก 13 บล็อก · dag ผ่าน | [answers/B1-blocks.md](results/answers/B1-blocks.md) · [plan/dag.png](plan/dag.png) · commit B1 |

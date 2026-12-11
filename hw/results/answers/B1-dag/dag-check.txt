@@ -1,0 +1,15 @@
+OK 13 บล็อก · สายวิกฤต B01 → B03 → B06 → B07 → B13 · ยาว 9.6M tok
+  B01    cyolo    rank 9.6    0.6 + max(B03 9, B06 7.5, B08 7.5, B10 4.5, B04 3, B05 3) = 9.6
+  B03    review   rank 9      1.5 + max(B06 7.5, B05 3) = 9
+  B06    yolo     rank 7.5    3 + max(B07 4.5) = 7.5
+  B08    cyolo    rank 7.5    1.5 + max(B09 6, B11 3) = 7.5
+  B09    review   rank 6      3 + max(B12 3, B13 1.5) = 6
+  B02    image    rank 5.1    0.6 + max(B07 4.5) = 5.1
+  B07    yolo     rank 4.5    3 + max(B13 1.5) = 4.5
+  B10    cyolo    rank 4.5    1.5 + max(B11 3) = 4.5
+  B04    cyolo    rank 3      1.5 + max(B13 1.5) = 3
+  B05    review   rank 3      1.5 + max(B13 1.5) = 3
+  B11    cyolo    rank 3      1.5 + max(B13 1.5) = 3
+  B12    cyolo    rank 3      1.5 + max(B13 1.5) = 3
+  B13    cyolo    rank 1.5    = 1.5 (ไม่มีใครรอ)
+ภาพ: /workspace/plans/stormeye/dag.png

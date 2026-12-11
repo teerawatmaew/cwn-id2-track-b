@@ -9,6 +9,7 @@
 | A2 Requirement | 2026-12-11T05:16Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A2-requirements.md](results/answers/A2-requirements.md) |
 | A3 Design | 2026-12-11T05:20Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A3-design.md](results/answers/A3-design.md) |
 | A4 Test Data + Bug Mode | 2026-12-11T05:23Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A4-test-data-bugs.md](results/answers/A4-test-data-bugs.md) |
+| B1 แตกงานเป็นบล็อก (dag-planner) | 2026-12-11T05:26Z | Claude Code (VS Code) · Claude Opus 5.5 + สกิล dag-planner ใน container multi-account-devtool | [answers/B1-blocks.md](results/answers/B1-blocks.md) |
 
 ---
 
@@ -52,3 +53,11 @@
 งานที่สั่งต่อให้ AI ทำ:
 
 > เขียน docs/TEST-DATA.md (ข้อมูลทดสอบครบทุกค่าขอบของ R1–R4 · G7 · batch-summary · mock · 19 TC ขั้นต่ำของโจทย์ข้อ 6 · กติกากลาง G1–G12 · ข้อมูลโหลด/failover/dataset · วิธีสร้างไฟล์) และ docs/BUGS-SECRET.md (BUG_MODE=1 ผิด 3 กติกาในกลุ่ม R1–R4/G3–G6 ที่ค่าขอบพอดี ไม่ซ้ำกับข้อตัวอย่าง B) · ตรวจทุกตัวเลขด้วยสคริปต์ รวมการสร้างภาพ PNG จริงแล้วนับพิกเซลเมฆ
+
+## B1 · แตกงานเป็นบล็อก (dag-planner)
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "ทำ A ให้เสร็จไปก่อน เริ่มระยะ B ได้"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> อ่าน SKILL.md ของ dag-planner และ agent-team · รัน dagplan.py doctor · แตกงาน StormEye เป็น 10–14 บล็อกตามกติกาของสกิล (บล็อกแรก = โครงโปรเจกต์ · บล็อกสุดท้าย = รวม + ทดสอบ exclusive · ใช้ ≥ 4 สกิล · มีบล็อก review ≥ 1) โครงไฟล์ตรงกับ DESIGN.md ข้อ 8 · copy docs + spec เข้า /workspace/plans/stormeye/ (BUGS-SECRET แยกไว้ใน secret/ ให้เฉพาะบล็อกกติกาใช้) · รัน dag จนไม่มี ERROR
