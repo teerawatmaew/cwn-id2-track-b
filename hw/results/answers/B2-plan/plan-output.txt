@@ -1,0 +1,15 @@
+OK แผน stormeye · 13 บล็อก · สายวิกฤต B01 → B03 → B06 → B07 → B13 · agent พร้อมกันสูงสุด 6/6 · ≈ 113.1 นาที
+  B01    cyolo    → cyolo2(ทำ)  0.0–7.5 นาที
+  B02    image    → cyolo2(ทำ)  0.0–7.5 นาที
+  B03    review   → yolo1(ทำ), cyolo2(ตรวจ)  26.2–44.4 นาที
+  B04    cyolo    → cyolo2(ทำ)  7.5–26.2 นาที
+  B05    review   → yolo1(ทำ), cyolo2(ตรวจ)  44.4–62.5 นาที
+  B06    yolo     → yolo1(ทำ)  44.4–69.4 นาที
+  B07    yolo     → yolo1(ทำ)  69.4–94.4 นาที
+  B08    cyolo    → cyolo2(ทำ)  7.5–26.2 นาที
+  B09    review   → yolo1(ทำ), cyolo2(ตรวจ)  26.2–62.5 นาที
+  B10    cyolo    → cyolo2(ทำ)  7.5–26.2 นาที
+  B11    cyolo    → cyolo2(ทำ)  26.2–45.0 นาที
+  B12    cyolo    → cyolo2(ทำ)  62.5–81.2 นาที
+  B13    cyolo    → cyolo2(ทำ)  94.4–113.1 นาที
+ผลลัพธ์: /workspace/plans/stormeye/PLAN.md · /workspace/plans/stormeye/dag.png · /workspace/plans/stormeye/gantt-plan.png

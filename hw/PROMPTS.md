@@ -10,6 +10,7 @@
 | A3 Design | 2026-12-11T05:20Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A3-design.md](results/answers/A3-design.md) |
 | A4 Test Data + Bug Mode | 2026-12-11T05:23Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A4-test-data-bugs.md](results/answers/A4-test-data-bugs.md) |
 | B1 แตกงานเป็นบล็อก (dag-planner) | 2026-12-11T05:26Z | Claude Code (VS Code) · Claude Opus 5.5 + สกิล dag-planner ใน container multi-account-devtool | [answers/B1-blocks.md](results/answers/B1-blocks.md) |
+| B2 DAG + Gantt + What-if (dag-planner KC-QUEST) | 2026-12-11T05:46Z | Claude Code (VS Code) · Claude Opus 5.5 + สกิล dag-planner · agent-team ใน container multi-account-devtool | [answers/B2-plan.md](results/answers/B2-plan.md) |
 
 ---
 
@@ -61,3 +62,11 @@
 งานที่สั่งต่อให้ AI ทำ:
 
 > อ่าน SKILL.md ของ dag-planner และ agent-team · รัน dagplan.py doctor · แตกงาน StormEye เป็น 10–14 บล็อกตามกติกาของสกิล (บล็อกแรก = โครงโปรเจกต์ · บล็อกสุดท้าย = รวม + ทดสอบ exclusive · ใช้ ≥ 4 สกิล · มีบล็อก review ≥ 1) โครงไฟล์ตรงกับ DESIGN.md ข้อ 8 · copy docs + spec เข้า /workspace/plans/stormeye/ (BUGS-SECRET แยกไว้ใน secret/ ให้เฉพาะบล็อกกติกาใช้) · รัน dag จนไม่มี ERROR
+
+## B2 · DAG + Gantt + What-if (dag-planner KC-QUEST)
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "ล็อกอิน cyolo2 เสร็จแล้ว ทำ B2 ต่อเลย"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> ตรวจความพร้อมเฉพาะบัญชีของผู้สอบ (team.py check --workers yolo1,cyolo2) · วางแผน KC-QUEST จากโควตาจริง (dagplan.py plan stormeye --accounts yolo1,cyolo2) → PLAN.md · dag.png · gantt-plan.png · What-if บัญชีหนึ่งโควตาหมด (--accounts yolo1,cyolo2:10) แล้วรันแผนจริงซ้ำเพื่อคืนค่า · เพิ่มใน PLAN.md: ทีม (งานเดี่ยว) · บล็อกที่เสี่ยงที่สุดพร้อมเหตุผล · ผล What-if และแผนรับมือ · ยังไม่ export/run (ใช้โทเค็น)
