@@ -62,6 +62,7 @@ export default function ResultsTable({
             <th>หน่วยงาน</th>
             <th>ด่วน</th>
             <th>สถานะ</th>
+            <th>label</th>
             <th>p (%)</th>
             <th>สรุป</th>
             <th>ลำดับ</th>
@@ -83,8 +84,8 @@ export default function ResultsTable({
               data-attempts={r.attempts}
               data-upstream={r.upstream ?? ''}
               data-request-id={r.request_id ?? ''}
-              data-p-pct={r.p_pct ?? ''}
-              data-label={r.label ?? ''}
+              data-p-pct={r.p_pct ?? undefined}
+              data-label={r.label ?? undefined}
             >
               <td>{r.item}</td>
               <td>{r.unit}</td>
@@ -95,6 +96,7 @@ export default function ResultsTable({
                   <span className="muted"> (เดิม {r.original_status})</span>
                 )}
               </td>
+              <td data-testid="result-label">{r.label ?? '-'}</td>
               <td>{r.p_pct ?? '-'}</td>
               <td>{r.summary_th ?? ''}</td>
               <td>{r.seq ?? '-'}</td>

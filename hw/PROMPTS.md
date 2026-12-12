@@ -13,6 +13,7 @@
 | B2 DAG + Gantt + What-if (dag-planner KC-QUEST) | 2026-12-11T05:46Z | Claude Code (VS Code) · Claude Opus 5.5 + สกิล dag-planner · agent-team ใน container multi-account-devtool | [answers/B2-plan.md](results/answers/B2-plan.md) |
 | B3 ทีม AI รันจริง (หยุดเพราะโควตา Claude แล้วรันต่อ) + REPORT | 2026-12-12T02:00Z | Claude Code (VS Code) · Claude Opus 5.5 + dag-planner/agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/B3-report.md](results/answers/B3-report.md) |
 | D0 เตรียมระยะ D: เครื่องมือทดสอบ + พื้นที่ทำงานแยก + แผนทีมทดสอบ | 2026-12-12T02:26Z | Claude Code (VS Code) · Claude Opus 5.5 + agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/D0-prep.md](results/answers/D0-prep.md) |
+| D1-D5 รอบ 1 ทีมทดสอบรอบ 1 + แก้เว็บตามข้อบกพร่องที่พบ | 2026-12-12T04:10Z | Claude Code (VS Code) · Claude Opus 5.5 + agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/D-round1.md](results/answers/D-round1.md) |
 
 ---
 
@@ -88,3 +89,11 @@
 งานที่สั่งต่อให้ AI ทำ:
 
 > อ่านเกณฑ์ระยะ D (D1–D5) ใน README · ติดตั้ง ffmpeg · Playwright 1.65.0 + Chromium/Chrome · playwright-cli ใน container เดิม · สร้างพื้นที่ทำงานแยก /workspace/plans/stormeye-test/work ที่มีเฉพาะ docs (ไม่มี BUGS-SECRET) และโจทย์ ไม่มีซอร์สโค้ดเว็บ · ลบสำเนา BUGS-SECRET ออกจาก container (ฉบับใน repo ยังอยู่) · เขียนกราฟงาน 10 บล็อก T01–T10 ให้ทีมทดสอบแบบกล่องดำ · dry-run แล้วรันจริงด้วย team.py --threshold 98
+
+## D1-D5 รอบ 1 · ทีมทดสอบรอบ 1 + แก้เว็บตามข้อบกพร่องที่พบ
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "เริ่มระยะ D ต่อเลย"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> ตรวจผลรอบ 1 (T01–T10) เทียบเกณฑ์ D1–D5 · พบ: (1) ข้อ PR-1 แก้โดยตั้ง FR-16 ไม่มี TC ขัดเกณฑ์ D2c (2) results.json ถูกการรัน smoke ของ T10 เขียนทับ (3) GIF ใหญ่สุด 3,037,736 ไบต์ เกิน 3 MB (4) 4 TC ไม่ผ่านเพราะเว็บผิดจริงตาม REQUIREMENTS (FR-07 ไม่แสดง label · แถว ERROR มีแอตทริบิวต์ว่าง · G8 ไม่ส่งผู้แก้/เวลา) · แก้เว็บ 2 ไฟล์ แล้ว build ใหม่ · เก็บผลรอบ 1 ไว้ที่ test/evidence/round1 · ให้ทีมรันรอบ 2 (R01–R04): เพิ่ม TC FR-16 (dry-run ชุดเทรน + self-test ตัววัด) · แก้เครื่องมือ GIF · รันซ้ำ 3 รอบ · ล่าบั๊กใหม่

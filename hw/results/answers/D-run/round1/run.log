@@ -1,0 +1,46 @@
+▶ run stormeye-test-20261212-022517 · run directory /workspace/.agent-team/stormeye-test-20261212-022517
+· บัญชีที่อนุญาต: cyolo2, yolo1
+· ใช้ผลตรวจความพร้อม (เรียกจริง) จาก cache ≤10 นาที: cyolo2=พร้อม@09:24:48, yolo1=พร้อม@09:24:54
+· แผน: T01→yolo1, T02→yolo1, T03→cyolo2, T04→yolo1, T05→cyolo2, T06→cyolo2, T07→yolo1, T08→cyolo2, T09→cyolo2, T10→yolo1
+▶ T01 → yolo1 (sonnet/medium)
+✔ T01 ← yolo1 471.9s in=92 out=45456 
+▶ T02 → yolo1 (opus/high)
+✔ T02 ← yolo1 369.1s in=26 out=44559 
+▶ T03 → cyolo2 (gpt-6-luna/medium)
+✔ T03 ← cyolo2 91.5s in=434380 out=3944 
+▶ T04 → yolo1 (sonnet/medium)
+✔ T04 ← yolo1 36.4s in=8 out=4379 
+▶ T05 → cyolo2 (gpt-6-luna/high)
+✔ T05 ← cyolo2 390.9s in=1828931 out=18273 
+▶ T06 → cyolo2 (gpt-6-luna/high)
+✔ T06 ← cyolo2 733.1s in=2394515 out=13501 
+▶ T07 → yolo1 (opus/high)
+✔ T07 ← yolo1 557.4s in=52 out=27737 
+▶ T08 → cyolo2 (gpt-6-luna/high)
+✔ T08 ← cyolo2 1495.2s in=5558633 out=26763 
+▶ T09 → cyolo2 (gpt-6-luna/high)
+✔ T09 ← cyolo2 1112.8s in=2694575 out=15659 
+▶ T10 → yolo1 (sonnet/medium)
+✔ T10 ← yolo1 682.9s in=36 out=8227 
+
+## สรุป run stormeye-test-20261212-022517
+run directory: /workspace/.agent-team/stormeye-test-20261212-022517
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| T01 | yolo1 | sonnet/medium | 472.0 | 92 | 45456 | ok |
+| T02 | yolo1 | opus/high | 369.1 | 26 | 44559 | ok |
+| T03 | cyolo2 | gpt-6-luna/medium | 91.5 | 434380 | 3944 | ok |
+| T04 | yolo1 | sonnet/medium | 36.4 | 8 | 4379 | ok |
+| T05 | cyolo2 | gpt-6-luna/high | 390.9 | 1828931 | 18273 | ok |
+| T06 | cyolo2 | gpt-6-luna/high | 733.2 | 2394515 | 13501 | ok |
+| T07 | yolo1 | opus/high | 557.4 | 52 | 27737 | ok |
+| T08 | cyolo2 | gpt-6-luna/high | 1495.3 | 5558633 | 26763 | ok |
+| T09 | cyolo2 | gpt-6-luna/high | 1112.8 | 2694575 | 15659 | ok |
+| T10 | yolo1 | sonnet/medium | 682.9 | 36 | 8227 | ok |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo2 | week 28% (ข้อมูล 2026-12-12 08:57) |
+| yolo1 | session 44% · week 41% (ข้อมูล 2026-12-12 11:03) |

@@ -35,8 +35,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
       const before = rows[0].status;
       const error = checkOverride(before, next, reason);
       if (error) throw new Rejected(400, error);
-      await c.query(
-        `INSERT INTO overrides (item_id, edited_by, status_before, status_after, reason) VALUES ($1, $2, $3, $4, $5)`,
+      const { rows: saved } = await c.query<{ edited_at: Date }>(
+        `INSERT INTO overrides (item_id, edited_by, status_before, status_after, reason) VALUES ($1, $2, $3, $4, $5)
+         RETURNING edited_at`,
         [id, auth.user.id, before, next, String(reason).trim()],
       );
       const { rows: updated } = await c.query(
@@ -44,7 +45,13 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
          RETURNING id, original_filename AS item, unit_code AS unit, status, original_status`,
         [id, next],
       );
-      return { ...updated[0], status_before: before };
+      // G8: show who changed it and when (stored in `overrides`).
+      return {
+        ...updated[0],
+        status_before: before,
+        edited_by: auth.user.username,
+        edited_at: new Date(saved[0].edited_at).toISOString(),
+      };
     });
     return NextResponse.json({ ok: true, item });
   } catch (err) {
