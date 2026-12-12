@@ -17,6 +17,7 @@
 | D1-D5 ทีมทดสอบรอบ 2–3 · สรุประยะ D · เทียบเฉลยบั๊ก | 2026-12-12T11:14Z | Claude Code (VS Code) · Claude Opus 5.5 + agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/D-final.md](results/answers/D-final.md) |
 | E ระยะ E ฉบับระหว่างทาง · DELIVERY.md · ตรวจตัวเอง | 2026-12-12T16:30Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/E-delivery.md](results/answers/E-delivery.md) |
 | M-prep เตรียมระยะ M/C · ตรวจและซ้อมรันสคริปต์ก่อนเช่าเครื่อง | 2026-12-12T17:30Z | Claude Code (VS Code) · Claude Opus 5.5 + subagent | [answers/M-prep.md](results/answers/M-prep.md) |
+| PUB เผยแพร่ repository แบบ Public | 2026-12-13T02:00Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/PUB-public-repo.md](results/answers/PUB-public-repo.md) |
 
 ---
 
@@ -124,3 +125,11 @@
 งานที่สั่งต่อให้ AI ทำ:
 
 > ตรวจสคริปต์ใน hw/app/ai และ hw/app/dashboard เทียบสเปกกลาง (บรรทัด 242-336 · 381-393 · 415-505 · 589-723 · 810-850) และไฟล์โจทย์ · ซ้อมรันบน CPU ใน container ชั่วคราวด้วย nonce ปลอม · ห้ามเขียนผลลง results/train quality serving · แก้ข้อบกพร่องโดยค่าเริ่มต้นเท่าสเปก · คำนวณ summary.json ซ้ำเองเพื่อเทียบ · รายงานคำสั่งวันเช่าเครื่อง
+
+## PUB · เผยแพร่ repository แบบ Public
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "ขอ readme หน่อยสำหรับแต่ละตัว · เปลี่ยนเป็น public แล้ว เช็กให้หน่อย"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> ตรวจข้อมูลลับด้วย gitleaks · ปรับ README ใต้ส่วนหัวบังคับ · push main · ตรวจว่าเปิดได้จากภายนอก
