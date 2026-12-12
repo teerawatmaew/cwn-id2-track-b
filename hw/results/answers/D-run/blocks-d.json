@@ -1,0 +1,100 @@
+[
+ {
+  "id": "T01",
+  "title": "Test Charter ≥ 4 ใบ + สำรวจเว็บด้วย playwright-cli (D1)",
+  "skill": "yolo",
+  "depends_on": [],
+  "output": "test/EXPLORATION.md",
+  "done": "CHARTERS.md มี ≥ 4 ใบ · EXPLORATION.md มีผลที่พบของทุกใบโดยผลที่คาดอยู่ก่อนผลที่พบ · มีภาพ CH-*.png ทุกใบ · make_images.py รันซ้ำได้"
+ },
+ {
+  "id": "T02",
+  "title": "Test Plan ≥ 30 Test Case + Traceability + Exit Criteria (D2)",
+  "skill": "yolo",
+  "depends_on": [
+   "T01"
+  ],
+  "output": "test/TEST-PLAN.md",
+  "done": "≥ 30 TC (นับรหัส TC- ไม่ซ้ำ) · มี 19 ข้อขั้นต่ำครบ · Traceability ครบทุก FR และ BR · Exit Criteria ตัวเลข ≥ 2 ข้อ · มีคอลัมน์กลุ่ม A/B/C ครบทุก TC"
+ },
+ {
+  "id": "T03",
+  "title": "ตรวจไขว้ Test Plan โดย CLI ต่างค่าย (D3)",
+  "skill": "cyolo",
+  "depends_on": [
+   "T02"
+  ],
+  "output": "test/PLAN-REVIEW.md",
+  "done": "PLAN-REVIEW.md มีหัวระบุผู้ตรวจ Codex/cyolo2 และผู้เขียน Claude/yolo1 · ตารางข้อค้นพบพร้อมความรุนแรงทุกข้อ · คอลัมน์ผลการแก้"
+ },
+ {
+  "id": "T04",
+  "title": "แก้ Test Plan ตามข้อค้นพบรุนแรงสูง + เติมผลการแก้ (D3)",
+  "skill": "yolo",
+  "depends_on": [
+   "T03"
+  ],
+  "output": "test/PLAN-REVIEW.md",
+  "done": "ทุกข้อรุนแรงสูงใน PLAN-REVIEW.md มีผลการแก้ · TEST-PLAN.md ยังผ่านเกณฑ์ D2 ครบ"
+ },
+ {
+  "id": "T05",
+  "title": "โครง Playwright + ตัวช่วย + เครื่องมือ GIF (D4)",
+  "skill": "cyolo",
+  "depends_on": [
+   "T04"
+  ],
+  "output": "test/e2e/playwright.config.ts",
+  "done": "npx playwright test specs/smoke.spec.ts ผ่าน · tools/to_gif.sh แปลงวิดีโอ smoke เป็น GIF ≤ 3 MB ≤ 20 วินาที กว้าง 960 ได้ (ลบ GIF ทดลองทิ้ง) · ASSIGNMENT.md ครอบคลุมทุก TC"
+ },
+ {
+  "id": "T06",
+  "title": "สคริปต์ Playwright กลุ่ม A (กติกาสถานะ R1–R4 · G7 · SUM · MOCK · ANS)",
+  "skill": "cyolo",
+  "depends_on": [
+   "T05"
+  ],
+  "output": "test/e2e/NOTES-A.md",
+  "done": "ทุก TC กลุ่ม A มี test ที่ชื่อขึ้นต้นด้วยรหัส · รันกลุ่ม A แล้วไม่มีข้อที่ล้มเพราะสคริปต์ · NOTES-A.md มีทุกข้อที่ไม่ผ่าน"
+ },
+ {
+  "id": "T07",
+  "title": "สคริปต์ Playwright กลุ่ม B (ส่งชุด · คิว · Dispatcher · retry · 429 · telemetry)",
+  "skill": "yolo",
+  "depends_on": [
+   "T06"
+  ],
+  "output": "test/e2e/NOTES-B.md",
+  "done": "ทุก TC กลุ่ม B มี test ที่ชื่อขึ้นต้นด้วยรหัส · รันกลุ่ม B แล้วไม่มีข้อที่ล้มเพราะสคริปต์ · NOTES-B.md มีทุกข้อที่ไม่ผ่าน"
+ },
+ {
+  "id": "T08",
+  "title": "สคริปต์ Playwright กลุ่ม C (login · สิทธิ์ · แก้ผล · รายงาน · CSV)",
+  "skill": "cyolo",
+  "depends_on": [
+   "T07"
+  ],
+  "output": "test/e2e/NOTES-C.md",
+  "done": "ทุก TC กลุ่ม C มี test ที่ชื่อขึ้นต้นด้วยรหัส · รันกลุ่ม C แล้วไม่มีข้อที่ล้มเพราะสคริปต์ · NOTES-C.md มีทุกข้อที่ไม่ผ่าน"
+ },
+ {
+  "id": "T09",
+  "title": "รันทุก TC + GIF รายข้อ + TEST-REPORT.md (D4)",
+  "skill": "cyolo",
+  "depends_on": [
+   "T08"
+  ],
+  "output": "test/TEST-REPORT.md",
+  "done": "ทุก TC ใน TEST-PLAN.md มีผลใน TEST-REPORT.md และมี GIF ใน evidence/gif/ ตามเพดานขนาด · จำนวนในรายงานตรงกับ results.json · ทุกข้อที่ไม่ผ่านมีการจัดสาเหตุ"
+ },
+ {
+  "id": "T10",
+  "title": "ล่าบั๊กกับเว็บ BUG_MODE=1 แบบไม่ดูเฉลย (D5)",
+  "skill": "yolo",
+  "depends_on": [
+   "T09"
+  ],
+  "output": "test/BUG-HUNT.md",
+  "done": "results-bugmode.json และ run-bugmode.log มีจริง · BUG-HUNT.md มีรายการ TC ที่จับได้ตรงกับ compare.json · เว็บกลับเป็น BUG_MODE=0 และ smoke ผ่าน"
+ }
+]

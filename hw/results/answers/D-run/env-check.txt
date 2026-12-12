@@ -1,0 +1,34 @@
+ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+0.1.23
+npm notice run npx
+npm notice run 'playwright' --version
+Version 1.65.0
+Google Chrome 159.0.8154.58 
+chromium-1247
+chromium-1254
+chromium_headless_shell-1247
+chromium_headless_shell-1254
+ffmpeg-1011
+ffmpeg-1013
+0
+/workspace/plans/stormeye-test/work:
+docs
+evidence
+spec
+test
+
+/workspace/plans/stormeye-test/work/docs:
+DESIGN.md
+REQUIREMENTS.md
+TEST-DATA.md
+USER-STORIES.md
+
+/workspace/plans/stormeye-test/work/evidence:
+gif
+
+/workspace/plans/stormeye-test/work/evidence/gif:
+
+/workspace/plans/stormeye-test/work/spec:
+06_stormeye.md
+README.md
+{"browser":{"browserName":"chromium","launchOptions":{"chromiumSandbox":false,"channel":"chrome"}}}

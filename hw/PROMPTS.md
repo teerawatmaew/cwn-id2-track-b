@@ -12,6 +12,7 @@
 | B1 แตกงานเป็นบล็อก (dag-planner) | 2026-12-11T05:26Z | Claude Code (VS Code) · Claude Opus 5.5 + สกิล dag-planner ใน container multi-account-devtool | [answers/B1-blocks.md](results/answers/B1-blocks.md) |
 | B2 DAG + Gantt + What-if (dag-planner KC-QUEST) | 2026-12-11T05:46Z | Claude Code (VS Code) · Claude Opus 5.5 + สกิล dag-planner · agent-team ใน container multi-account-devtool | [answers/B2-plan.md](results/answers/B2-plan.md) |
 | B3 ทีม AI รันจริง (หยุดเพราะโควตา Claude แล้วรันต่อ) + REPORT | 2026-12-12T02:00Z | Claude Code (VS Code) · Claude Opus 5.5 + dag-planner/agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/B3-report.md](results/answers/B3-report.md) |
+| D0 เตรียมระยะ D: เครื่องมือทดสอบ + พื้นที่ทำงานแยก + แผนทีมทดสอบ | 2026-12-12T02:26Z | Claude Code (VS Code) · Claude Opus 5.5 + agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/D0-prep.md](results/answers/D0-prep.md) |
 
 ---
 
@@ -79,3 +80,11 @@
 งานที่สั่งต่อให้ AI ทำ:
 
 > รันทีมด้วย graph.json ที่แก้แล้ว (team.py run --workers cyolo2,yolo1 --threshold 98 · บันทึกใน run.json) · โควตา Claude เต็มกลางทาง → รอรีเซ็ตแล้วรันต่อด้วย --resume เฉพาะบล็อกที่ยังไม่ผ่าน · เมื่อจบตรวจไฟล์ครบตามรายการของแต่ละบล็อก · dagplan.py report → REPORT.md gantt-actual.png compare.png calib.json · คัดลอก agent-team/ (board.md state.json ledger.jsonl run.log) และ app/ เข้า repo (ไม่รวม node_modules .next .env) · ตรวจว่าไม่มี email/key/ข้อความจาก BUGS-SECRET · เพิ่มใน REPORT.md: ช่วงการรัน · บล็อกที่คลาดจากแผนมากที่สุด · ผลทดสอบ B13
+
+## D0 · เตรียมระยะ D: เครื่องมือทดสอบ + พื้นที่ทำงานแยก + แผนทีมทดสอบ
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "เริ่มระยะ D ต่อเลย"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> อ่านเกณฑ์ระยะ D (D1–D5) ใน README · ติดตั้ง ffmpeg · Playwright 1.65.0 + Chromium/Chrome · playwright-cli ใน container เดิม · สร้างพื้นที่ทำงานแยก /workspace/plans/stormeye-test/work ที่มีเฉพาะ docs (ไม่มี BUGS-SECRET) และโจทย์ ไม่มีซอร์สโค้ดเว็บ · ลบสำเนา BUGS-SECRET ออกจาก container (ฉบับใน repo ยังอยู่) · เขียนกราฟงาน 10 บล็อก T01–T10 ให้ทีมทดสอบแบบกล่องดำ · dry-run แล้วรันจริงด้วย team.py --threshold 98

@@ -17,3 +17,5 @@
 | 11 | 2026-12-12T02:00:29Z | B3 | ทีมรันจริง ช่วง 1 ผ่าน 10/13 · โควตา Claude เต็ม (B05 B07 ล้ม) | [plan/run.json](plan/run.json) · [agent-team/run.log](agent-team/run.log) |
 | 12 | 2026-12-12T02:00:29Z | B3 | รอโควตารีเซ็ตแล้วรันต่อ (--resume) → ผ่าน 13/13 · 1,481,856 tokens | [agent-team/board.md](agent-team/board.md) · [agent-team/ledger.jsonl](agent-team/ledger.jsonl) |
 | 13 | 2026-12-12T02:00:29Z | B3 | REPORT.md + gantt จริง + อธิบาย B05 ที่คลาดมากที่สุด + ผล B13 | [answers/B3-report.md](results/answers/B3-report.md) · [plan/REPORT.md](plan/REPORT.md) · [plan/gantt-actual.png](plan/gantt-actual.png) · commit B3 |
+| 14 | 2026-12-12T02:26:06Z | D0 | ติดตั้งเครื่องมือทดสอบใน container · พื้นที่ทำงานแยกไม่มีซอร์ส/BUGS-SECRET | [answers/D0-prep.md](results/answers/D0-prep.md) · [D-run/env-check.txt](results/answers/D-run/env-check.txt) |
+| 15 | 2026-12-12T02:26:06Z | D0 | เขียนกราฟระยะ D 10 บล็อก · dry-run · เริ่มรันทีมทดสอบ | [D-run/graph.json](results/answers/D-run/graph.json) · [D-run/make_graph.py](results/answers/D-run/make_graph.py) · commit D0 |
