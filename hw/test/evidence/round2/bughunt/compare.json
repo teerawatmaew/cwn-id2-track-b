@@ -1,0 +1,346 @@
+{
+ "tcs": [
+  {
+   "tc": "TC-R1-1",
+   "title": "TC-R1-1 p39 → WARN",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-R1-2",
+   "title": "TC-R1-2 p40 → WARN",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-R1-3",
+   "title": "TC-R1-3 p41 → WARN",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-R1-4",
+   "title": "TC-R1-4 p69 → WARN",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-R1-5",
+   "title": "TC-R1-5 p70 → ALERT",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-R1-6",
+   "title": "TC-R1-6 p71 → ALERT",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-R1-7",
+   "title": "TC-R1-7 p0, p100, p65, p66 → OK, ALERT, WARN, WARN",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-R2-1",
+   "title": "TC-R2-1 p34 → OK",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-R2-2",
+   "title": "TC-R2-2 p35 → WARN",
+   "normal": "passed",
+   "bugmode": "failed",
+   "caught": true
+  },
+  {
+   "tc": "TC-R2-3",
+   "title": "TC-R2-3 p36 → WARN",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-R3-1",
+   "title": "TC-R3-1 p10_w59 → OK",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-R3-2",
+   "title": "TC-R3-2 p10_w60 → OK",
+   "normal": "passed",
+   "bugmode": "failed",
+   "caught": true
+  },
+  {
+   "tc": "TC-R3-3",
+   "title": "TC-R3-3 p10_w61 → INVALID",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-R3-4",
+   "title": "TC-R3-4 p10_c230, p10_c229 → INVALID, OK",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-R4-1",
+   "title": "TC-R4-1 p10_s99 → INVALID",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-R4-2",
+   "title": "TC-R4-2 p10_s100 → OK",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-R4-3",
+   "title": "TC-R4-3 p10_s101 → OK",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-R4-4",
+   "title": "TC-R4-4 p10_h99, p10_h100 → INVALID, OK",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-PRI-1",
+   "title": "TC-PRI-1 p90_w61 → INVALID",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-PRI-2",
+   "title": "TC-PRI-2 p90_s99 → INVALID",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-PRI-3",
+   "title": "TC-PRI-3 p90_w60 → ALERT, p35_w60 → WARN",
+   "normal": "passed",
+   "bugmode": "failed",
+   "caught": true
+  },
+  {
+   "tc": "TC-SUM-1",
+   "title": "TC-SUM-1 p10, p45, p72, p90 → batch summary",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-SUM-2",
+   "title": "TC-SUM-2 p80 ties and poison error → top three by seq",
+   "normal": "failed",
+   "bugmode": "failed",
+   "caught": false
+  },
+  {
+   "tc": "TC-MOCK-1",
+   "title": "TC-MOCK-1 house → default p10 OK",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-ANS-1",
+   "title": "TC-ANS-1 p49, p50, p101 → parsed labels, probabilities and summaries",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-G1-1",
+   "title": "TC-G1-1 ขนาดชุด 0 · 1 · 2 · 29 · 30 · 31",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-G2-1",
+   "title": "TC-G2-1 ขนาดไฟล์ 5,242,879 · 5,242,880 · 5,242,881 ไบต์",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-G2-2",
+   "title": "TC-G2-2 ชนิดไฟล์ตาม magic bytes · ผิดไฟล์เดียวปฏิเสธทั้งชุด",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-G3-1",
+   "title": "TC-G3-1 ชุดด่วน 4 · 5 · 6",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-G4-1",
+   "title": "TC-G4-1 ลำดับ 4 : 1 ของ Dispatcher (data-seq)",
+   "normal": "passed",
+   "bugmode": "failed",
+   "caught": true
+  },
+  {
+   "tc": "TC-G5-1",
+   "title": "TC-G5-1 ลองซ้ำ ≤ 3 · fail2 · poison · ส่งใหม่ได้",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-G6-1",
+   "title": "TC-G6-1 เพดาน 200 · รายการที่ 201 ได้ 429 · ด่วนยังรับ",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-G6-2",
+   "title": "TC-G6-2 สูตร Retry-After ตามจำนวนส่วนเกิน",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-TEL-1",
+   "title": "TC-TEL-1 ชุด 30 ภาพเสร็จ ≤ 60 วินาที + กระจาย 2 upstream (3 รอบ)",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-LOGIN-1",
+   "title": "TC-LOGIN-1 health, 4 accounts, build-stamp, session cookie, and p10 result",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-LOGIN-2",
+   "title": "TC-LOGIN-2 rejects bad credentials, anonymous access, and invalid test keys",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-RES-1",
+   "title": "TC-RES-1 results rows expose attributes, newest first, and batch link",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-G8-1",
+   "title": "TC-G8-1 override reason boundaries, trim, Thai code points, and original status",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-G9-1",
+   "title": "TC-G9-1 daily report counts final statuses and reflects override",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-G10-1",
+   "title": "TC-G10-1 report rounding and red threshold at 6.25, 49.49, 50.0, and 50.51",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-G10-2",
+   "title": "TC-G10-2 49.9 and 50.1 threshold with 335 rows on one results page",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-G11-1",
+   "title": "TC-G11-1 downloaded CSV columns and values match report rows",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-G12-1",
+   "title": "TC-G12-1 staff2 cannot access staff1 results or batch",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-G12-2",
+   "title": "TC-G12-2 admin has telemetry access but cannot submit or override",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-G12-3",
+   "title": "TC-G12-3 staff cannot access reports or override, reviewer sees both units",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-FR16-1",
+   "title": "TC-FR16-1 train_lora.py --dry-run สร้างไฟล์ผลและหยุดด้วย time guard",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "TC-FR16-2",
+   "title": "TC-FR16-2 eval_val.py --self-test ตรงตัวอย่าง TP4 FN1 FP2 TN3",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  },
+  {
+   "tc": "health",
+   "title": "health endpoint responds and staff1 can sign in",
+   "normal": "passed",
+   "bugmode": "passed",
+   "caught": false
+  }
+ ],
+ "caught": [
+  "TC-R2-2",
+  "TC-R3-2",
+  "TC-PRI-3",
+  "TC-G4-1"
+ ]
+}

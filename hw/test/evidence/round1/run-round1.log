@@ -1,0 +1,266 @@
+npm notice run npx
+npm notice run 'playwright' test
+
+Running 46 tests using 1 worker
+
+(node:12070) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 specs/group-a.spec.ts:31:1 › TC-R1-1 p39 → WARN (5.6s)
+  ✓   2 specs/group-a.spec.ts:36:1 › TC-R1-2 p40 → WARN (5.6s)
+  ✓   3 specs/group-a.spec.ts:41:1 › TC-R1-3 p41 → WARN (4.6s)
+  ✓   4 specs/group-a.spec.ts:46:1 › TC-R1-4 p69 → WARN (4.1s)
+  ✓   5 specs/group-a.spec.ts:51:1 › TC-R1-5 p70 → ALERT (4.1s)
+  ✓   6 specs/group-a.spec.ts:56:1 › TC-R1-6 p71 → ALERT (4.1s)
+  ✓   7 specs/group-a.spec.ts:61:1 › TC-R1-7 p0, p100, p65, p66 → OK, ALERT, WARN, WARN (4.6s)
+  ✓   8 specs/group-a.spec.ts:69:1 › TC-R2-1 p34 → OK (4.1s)
+  ✓   9 specs/group-a.spec.ts:74:1 › TC-R2-2 p35 → WARN (4.5s)
+  ✓  10 specs/group-a.spec.ts:79:1 › TC-R2-3 p36 → WARN (4.5s)
+  ✓  11 specs/group-a.spec.ts:84:1 › TC-R3-1 p10_w59 → OK (4.5s)
+  ✓  12 specs/group-a.spec.ts:89:1 › TC-R3-2 p10_w60 → OK (4.5s)
+  ✓  13 specs/group-a.spec.ts:94:1 › TC-R3-3 p10_w61 → INVALID (4.1s)
+  ✓  14 specs/group-a.spec.ts:99:1 › TC-R3-4 p10_c230, p10_c229 → INVALID, OK (4.1s)
+  ✓  15 specs/group-a.spec.ts:105:1 › TC-R4-1 p10_s99 → INVALID (4.0s)
+  ✓  16 specs/group-a.spec.ts:110:1 › TC-R4-2 p10_s100 → OK (4.1s)
+  ✓  17 specs/group-a.spec.ts:115:1 › TC-R4-3 p10_s101 → OK (4.5s)
+  ✓  18 specs/group-a.spec.ts:120:1 › TC-R4-4 p10_h99, p10_h100 → INVALID, OK (4.6s)
+  ✓  19 specs/group-a.spec.ts:126:1 › TC-PRI-1 p90_w61 → INVALID (6.5s)
+  ✓  20 specs/group-a.spec.ts:131:1 › TC-PRI-2 p90_s99 → INVALID (4.5s)
+  ✓  21 specs/group-a.spec.ts:136:1 › TC-PRI-3 p90_w60 → ALERT, p35_w60 → WARN (4.5s)
+  ✓  22 specs/group-a.spec.ts:142:1 › TC-SUM-1 p10, p45, p72, p90 → batch summary (4.7s)
+  ✘  23 specs/group-a.spec.ts:160:1 › TC-SUM-2 p80 ties and poison error → top three by seq (4.8s)
+(node:13122) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  24 specs/group-a.spec.ts:194:1 › TC-MOCK-1 house → default p10 OK (4.2s)
+  ✓  25 specs/group-a.spec.ts:202:1 › TC-ANS-1 p49, p50, p101 → parsed labels, probabilities and summaries (4.8s)
+  ✓  26 specs/group-b-queue.spec.ts:105:1 › TC-G1-1 ขนาดชุด 0 · 1 · 2 · 29 · 30 · 31 (4.7s)
+  ✓  27 specs/group-b-queue.spec.ts:154:1 › TC-G2-1 ขนาดไฟล์ 5,242,879 · 5,242,880 · 5,242,881 ไบต์ (3.7s)
+  ✓  28 specs/group-b-queue.spec.ts:179:1 › TC-G2-2 ชนิดไฟล์ตาม magic bytes · ผิดไฟล์เดียวปฏิเสธทั้งชุด (3.8s)
+  ✓  29 specs/group-b-queue.spec.ts:205:1 › TC-G3-1 ชุดด่วน 4 · 5 · 6 (2.6s)
+  ✓  30 specs/group-b-queue.spec.ts:237:1 › TC-G4-1 ลำดับ 4 : 1 ของ Dispatcher (data-seq) (11.8s)
+  ✘  31 specs/group-b-queue.spec.ts:301:1 › TC-G5-1 ลองซ้ำ ≤ 3 · fail2 · poison · ส่งใหม่ได้ (17.9s)
+(node:13601) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  32 specs/group-b-queue.spec.ts:334:1 › TC-G6-1 เพดาน 200 · รายการที่ 201 ได้ 429 · ด่วนยังรับ (9.9s)
+  ✓  33 specs/group-b-queue.spec.ts:389:1 › TC-G6-2 สูตร Retry-After ตามจำนวนส่วนเกิน (5.3s)
+TC-TEL-1 round 1: 3.4 s · data-upstream ตัวอย่าง 172.19.0.2:8000
+TC-TEL-1 round 2: 3.4 s · data-upstream ตัวอย่าง 172.19.0.3:8000
+TC-TEL-1 round 3: 3.4 s · data-upstream ตัวอย่าง 172.19.0.2:8000
+  ✓  34 specs/group-b-queue.spec.ts:415:1 › TC-TEL-1 ชุด 30 ภาพเสร็จ ≤ 60 วินาที + กระจาย 2 upstream (3 รอบ) (28.9s)
+  ✓  35 specs/group-c.spec.ts:131:1 › TC-LOGIN-1 health, 4 accounts, build-stamp, session cookie, and p10 result (8.1s)
+  ✓  36 specs/group-c.spec.ts:168:1 › TC-LOGIN-2 rejects bad credentials, anonymous access, and invalid test keys (5.3s)
+  ✘  37 specs/group-c.spec.ts:202:1 › TC-RES-1 results rows expose attributes, newest first, and batch link (5.0s)
+(node:14213) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  38 specs/group-c.spec.ts:228:1 › TC-G8-1 override reason boundaries, trim, Thai code points, and original status (5.7s)
+(node:14352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  39 specs/group-c.spec.ts:265:1 › TC-G9-1 daily report counts final statuses and reflects override (13.5s)
+  ✓  40 specs/group-c.spec.ts:299:1 › TC-G10-1 report rounding and red threshold at 6.25, 49.49, 50.0, and 50.51 (24.0s)
+  ✓  41 specs/group-c.spec.ts:322:1 › TC-G10-2 49.9 and 50.1 threshold with 335 rows on one results page (1.2m)
+  ✓  42 specs/group-c.spec.ts:343:1 › TC-G11-1 downloaded CSV columns and values match report rows (12.1s)
+  ✓  43 specs/group-c.spec.ts:387:1 › TC-G12-1 staff2 cannot access staff1 results or batch (5.4s)
+  ✓  44 specs/group-c.spec.ts:413:1 › TC-G12-2 admin has telemetry access but cannot submit or override (7.1s)
+  ✓  45 specs/group-c.spec.ts:446:1 › TC-G12-3 staff cannot access reports or override, reviewer sees both units (6.4s)
+  ✓  46 specs/smoke.spec.ts:4:1 › health endpoint responds and staff1 can sign in (1.1s)
+
+
+  1) specs/group-a.spec.ts:160:1 › TC-SUM-2 p80 ties and poison error → top three by seq ───────────
+
+    Error: ERROR row must not expose data-p-pct
+
+    expect(received).toBeNull()
+
+    Received: ""
+
+      167 |   expect(poison['data-status']).toBe('ERROR');
+      168 |   expect(poison['data-attempts']).toBe('3');
+    > 169 |   expect.soft(poison['data-p-pct'], 'ERROR row must not expose data-p-pct').toBeNull();
+          |                                                                             ^
+      170 |   expect.soft(poison['data-label'], 'ERROR row must not expose data-label').toBeNull();
+      171 |
+      172 |   const tiedRows = await Promise.all(files.slice(0, 4).map(item => readRowData(page, item)));
+        at /workspace/plans/stormeye-test/work/test/e2e/specs/group-a.spec.ts:169:77
+
+    Error: ERROR row must not expose data-label
+
+    expect(received).toBeNull()
+
+    Received: ""
+
+      168 |   expect(poison['data-attempts']).toBe('3');
+      169 |   expect.soft(poison['data-p-pct'], 'ERROR row must not expose data-p-pct').toBeNull();
+    > 170 |   expect.soft(poison['data-label'], 'ERROR row must not expose data-label').toBeNull();
+          |                                                                             ^
+      171 |
+      172 |   const tiedRows = await Promise.all(files.slice(0, 4).map(item => readRowData(page, item)));
+      173 |   const expectedItems = files.slice(0, 4)
+        at /workspace/plans/stormeye-test/work/test/e2e/specs/group-a.spec.ts:170:77
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/group-a-TC-SUM-2-p80-ties--7847e-on-error-→-top-three-by-seq/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/group-a-TC-SUM-2-p80-ties--7847e-on-error-→-top-three-by-seq/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/group-a-TC-SUM-2-p80-ties--7847e-on-error-→-top-three-by-seq/error-context.md
+
+  2) specs/group-b-queue.spec.ts:301:1 › TC-G5-1 ลองซ้ำ ≤ 3 · fail2 · poison · ส่งใหม่ได้ ──────────
+
+    Error: แถว ERROR ไม่มี data-p-pct
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      314 |   expect.soft(poison.status).toBe('ERROR');
+      315 |   expect.soft(poison.attempts).toBe('3');
+    > 316 |   expect.soft(poison.hasPPct, 'แถว ERROR ไม่มี data-p-pct').toBe(false);
+          |                                                             ^
+      317 |   expect.soft(poison.hasLabel, 'แถว ERROR ไม่มี data-label').toBe(false);
+      318 |
+      319 |   await page.waitForTimeout(10_000);
+        at /workspace/plans/stormeye-test/work/test/e2e/specs/group-b-queue.spec.ts:316:61
+
+    Error: แถว ERROR ไม่มี data-label
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      315 |   expect.soft(poison.attempts).toBe('3');
+      316 |   expect.soft(poison.hasPPct, 'แถว ERROR ไม่มี data-p-pct').toBe(false);
+    > 317 |   expect.soft(poison.hasLabel, 'แถว ERROR ไม่มี data-label').toBe(false);
+          |                                                              ^
+      318 |
+      319 |   await page.waitForTimeout(10_000);
+      320 |   await page.reload();
+        at /workspace/plans/stormeye-test/work/test/e2e/specs/group-b-queue.spec.ts:317:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/group-b-queue-TC-G5-1-ลองซ-b3211-fail2-·-poison-·-ส่งใหม่ได้/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/group-b-queue-TC-G5-1-ลองซ-b3211-fail2-·-poison-·-ส่งใหม่ได้/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/group-b-queue-TC-G5-1-ลองซ-b3211-fail2-·-poison-·-ส่งใหม่ได้/error-context.md
+
+  3) specs/group-c.spec.ts:202:1 › TC-RES-1 results rows expose attributes, newest first, and batch link 
+
+    Error: visible label undamaged
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "undamaged"
+    Received string:    "p45.png	u1	-	warn	45	สรุปจำลอง p45	3	ดูชุด"
+
+      215 |     const label = await row.getAttribute('data-label');
+      216 |     expect(label).not.toBeNull();
+    > 217 |     expect.soft((await row.innerText()).toLowerCase(), `visible label ${label}`).toContain((label ?? '').toLowerCase());
+          |                                                                                  ^
+      218 |     expect(await row.getAttribute('data-p-pct')).not.toBeNull();
+      219 |     await expect(row).toContainText('สรุปจำลอง');
+      220 |   }
+        at /workspace/plans/stormeye-test/work/test/e2e/specs/group-c.spec.ts:217:82
+
+    Error: visible label damaged
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "damaged"
+    Received string:    "p70.png	u1	-	alert	70	สรุปจำลอง p70	2	ดูชุด"
+
+      215 |     const label = await row.getAttribute('data-label');
+      216 |     expect(label).not.toBeNull();
+    > 217 |     expect.soft((await row.innerText()).toLowerCase(), `visible label ${label}`).toContain((label ?? '').toLowerCase());
+          |                                                                                  ^
+      218 |     expect(await row.getAttribute('data-p-pct')).not.toBeNull();
+      219 |     await expect(row).toContainText('สรุปจำลอง');
+      220 |   }
+        at /workspace/plans/stormeye-test/work/test/e2e/specs/group-c.spec.ts:217:82
+
+    Error: visible label undamaged
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "undamaged"
+    Received string:    "p34.png	u1	-	ok	34	สรุปจำลอง p34	1	ดูชุด"
+
+      215 |     const label = await row.getAttribute('data-label');
+      216 |     expect(label).not.toBeNull();
+    > 217 |     expect.soft((await row.innerText()).toLowerCase(), `visible label ${label}`).toContain((label ?? '').toLowerCase());
+          |                                                                                  ^
+      218 |     expect(await row.getAttribute('data-p-pct')).not.toBeNull();
+      219 |     await expect(row).toContainText('สรุปจำลอง');
+      220 |   }
+        at /workspace/plans/stormeye-test/work/test/e2e/specs/group-c.spec.ts:217:82
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/group-c-TC-RES-1-results-r-25c86-newest-first-and-batch-link/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/group-c-TC-RES-1-results-r-25c86-newest-first-and-batch-link/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/group-c-TC-RES-1-results-r-25c86-newest-first-and-batch-link/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/group-c-TC-RES-1-results-r-25c86-newest-first-and-batch-link/error-context.md
+
+  4) specs/group-c.spec.ts:228:1 › TC-G8-1 override reason boundaries, trim, Thai code points, and original status 
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected substring: "reviewer1"
+    Received string:    "{\"ok\":true,\"item\":{\"id\":\"f5359692-5a3b-4d01-b60e-f292ece509d1\",\"item\":\"p45.png\",\"unit\":\"U1\",\"status\":\"OK\",\"original_status\":\"WARN\",\"status_before\":\"WARN\"}}"
+
+      245 |   expect(acceptedOverride.ok()).toBeTruthy();
+      246 |   const overrideResult = await acceptedOverride.json();
+    > 247 |   expect.soft(JSON.stringify(overrideResult)).toContain('reviewer1');
+          |                                               ^
+      248 |   expect.soft(JSON.stringify(overrideResult)).toMatch(/\d{4}-\d\d-\d\d|\d\d:\d\d/);
+      249 |   const p72Row = reviewer.page.getByTestId('result-row').filter({ hasText: 'p72.png' });
+      250 |   await p72Row.getByTestId('override-open').click();
+        at /workspace/plans/stormeye-test/work/test/e2e/specs/group-c.spec.ts:247:47
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /\d{4}-\d\d-\d\d|\d\d:\d\d/
+    Received string:  "{\"ok\":true,\"item\":{\"id\":\"f5359692-5a3b-4d01-b60e-f292ece509d1\",\"item\":\"p45.png\",\"unit\":\"U1\",\"status\":\"OK\",\"original_status\":\"WARN\",\"status_before\":\"WARN\"}}"
+
+      246 |   const overrideResult = await acceptedOverride.json();
+      247 |   expect.soft(JSON.stringify(overrideResult)).toContain('reviewer1');
+    > 248 |   expect.soft(JSON.stringify(overrideResult)).toMatch(/\d{4}-\d\d-\d\d|\d\d:\d\d/);
+          |                                               ^
+      249 |   const p72Row = reviewer.page.getByTestId('result-row').filter({ hasText: 'p72.png' });
+      250 |   await p72Row.getByTestId('override-open').click();
+      251 |   const statusOptions = await reviewer.page.getByTestId('override-status').locator('option').allTextContents();
+        at /workspace/plans/stormeye-test/work/test/e2e/specs/group-c.spec.ts:248:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/group-c-TC-G8-1-override-r-75ef6--points-and-original-status/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/group-c-TC-G8-1-override-r-75ef6--points-and-original-status/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/group-c-TC-G8-1-override-r-75ef6--points-and-original-status/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/group-c-TC-G8-1-override-r-75ef6--points-and-original-status/error-context.md
+
+  4 failed
+    specs/group-a.spec.ts:160:1 › TC-SUM-2 p80 ties and poison error → top three by seq ────────────
+    specs/group-b-queue.spec.ts:301:1 › TC-G5-1 ลองซ้ำ ≤ 3 · fail2 · poison · ส่งใหม่ได้ ───────────
+    specs/group-c.spec.ts:202:1 › TC-RES-1 results rows expose attributes, newest first, and batch link 
+    specs/group-c.spec.ts:228:1 › TC-G8-1 override reason boundaries, trim, Thai code points, and original status 
+  42 passed (6.2m)

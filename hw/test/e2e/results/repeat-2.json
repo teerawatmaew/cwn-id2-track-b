@@ -1,0 +1,2552 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/stormeye-test/work/test/e2e/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/workspace/plans/stormeye-test/work/test/e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/stormeye-test/work/test/e2e/specs",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/workspace/plans/stormeye-test/work/test/e2e/lib/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/stormeye-test/work/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/plans/stormeye-test/work/test/e2e/specs",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/stormeye-test/work/test/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/workspace/plans/stormeye-test/work/test/e2e/specs",
+        "snapshotDir": "/workspace/plans/stormeye-test/work/test/e2e/specs",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://localhost:3430",
+          "viewport": {
+            "width": 960,
+            "height": 540
+          },
+          "screenshot": "on",
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 960,
+              "height": 540
+            }
+          },
+          "launchOptions": {
+            "chromiumSandbox": false
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/workspace/plans/stormeye-test/work/test/e2e/results/repeat-2.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "group-a.spec.ts",
+      "file": "group-a.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R1-1 p39 → WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4182,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:24:22.337Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R1-1-p39-→-WARN/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R1-1-p39-→-WARN/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-335315d826dce9a0ebdb",
+          "file": "group-a.spec.ts",
+          "line": 31,
+          "column": 1
+        },
+        {
+          "title": "TC-R1-2 p40 → WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8046,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:24:26.645Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R1-2-p40-→-WARN/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R1-2-p40-→-WARN/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-6c3002b15b0ea3f956e6",
+          "file": "group-a.spec.ts",
+          "line": 36,
+          "column": 1
+        },
+        {
+          "title": "TC-R1-3 p41 → WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4099,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:24:34.709Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R1-3-p41-→-WARN/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R1-3-p41-→-WARN/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-86fabdd50e0c296522b8",
+          "file": "group-a.spec.ts",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "TC-R1-4 p69 → WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4065,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:24:38.821Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R1-4-p69-→-WARN/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R1-4-p69-→-WARN/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-ed3b36e0427ed7001afc",
+          "file": "group-a.spec.ts",
+          "line": 46,
+          "column": 1
+        },
+        {
+          "title": "TC-R1-5 p70 → ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4101,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:24:42.895Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R1-5-p70-→-ALERT/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R1-5-p70-→-ALERT/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-aeda7a251d3aef9b06ba",
+          "file": "group-a.spec.ts",
+          "line": 51,
+          "column": 1
+        },
+        {
+          "title": "TC-R1-6 p71 → ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4038,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:24:47.005Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R1-6-p71-→-ALERT/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R1-6-p71-→-ALERT/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-fe963675307c227335af",
+          "file": "group-a.spec.ts",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "TC-R1-7 p0, p100, p65, p66 → OK, ALERT, WARN, WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4662,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:24:51.055Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R1-7-p0-p100-p65-p66-→-OK-ALERT-WARN-WARN/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R1-7-p0-p100-p65-p66-→-OK-ALERT-WARN-WARN/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-ac34c77045c59a8e6952",
+          "file": "group-a.spec.ts",
+          "line": 61,
+          "column": 1
+        },
+        {
+          "title": "TC-R2-1 p34 → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4539,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:24:55.728Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R2-1-p34-→-OK/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R2-1-p34-→-OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-e669cb9eaf37ee85100b",
+          "file": "group-a.spec.ts",
+          "line": 69,
+          "column": 1
+        },
+        {
+          "title": "TC-R2-2 p35 → WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4055,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:25:00.280Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R2-2-p35-→-WARN/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R2-2-p35-→-WARN/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-02ab033265463689e0d8",
+          "file": "group-a.spec.ts",
+          "line": 74,
+          "column": 1
+        },
+        {
+          "title": "TC-R2-3 p36 → WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4049,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:25:04.346Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R2-3-p36-→-WARN/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R2-3-p36-→-WARN/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-51cc39b06fefb2c4d4d2",
+          "file": "group-a.spec.ts",
+          "line": 79,
+          "column": 1
+        },
+        {
+          "title": "TC-R3-1 p10_w59 → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4560,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:25:08.405Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R3-1-p10-w59-→-OK/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R3-1-p10-w59-→-OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-6a3c8cf65951dd9d2bd1",
+          "file": "group-a.spec.ts",
+          "line": 84,
+          "column": 1
+        },
+        {
+          "title": "TC-R3-2 p10_w60 → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5620,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:25:12.975Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R3-2-p10-w60-→-OK/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R3-2-p10-w60-→-OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-169c6363ee863bb71e63",
+          "file": "group-a.spec.ts",
+          "line": 89,
+          "column": 1
+        },
+        {
+          "title": "TC-R3-3 p10_w61 → INVALID",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4068,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:25:18.604Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R3-3-p10-w61-→-INVALID/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R3-3-p10-w61-→-INVALID/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-93b0f2efc1992aebf9c2",
+          "file": "group-a.spec.ts",
+          "line": 94,
+          "column": 1
+        },
+        {
+          "title": "TC-R3-4 p10_c230, p10_c229 → INVALID, OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4567,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:25:22.682Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R3-4-p10-c230-p10-c229-→-INVALID-OK/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R3-4-p10-c230-p10-c229-→-INVALID-OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-03615c268f6eb5068bea",
+          "file": "group-a.spec.ts",
+          "line": 99,
+          "column": 1
+        },
+        {
+          "title": "TC-R4-1 p10_s99 → INVALID",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6633,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:25:27.257Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R4-1-p10-s99-→-INVALID/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R4-1-p10-s99-→-INVALID/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-fa6f15c06f58a749e8af",
+          "file": "group-a.spec.ts",
+          "line": 105,
+          "column": 1
+        },
+        {
+          "title": "TC-R4-2 p10_s100 → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4537,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:25:33.898Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R4-2-p10-s100-→-OK/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R4-2-p10-s100-→-OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-4cc9ab3f341d5dde9582",
+          "file": "group-a.spec.ts",
+          "line": 110,
+          "column": 1
+        },
+        {
+          "title": "TC-R4-3 p10_s101 → OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4080,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:25:38.443Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R4-3-p10-s101-→-OK/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R4-3-p10-s101-→-OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-5bfbf680d5f2df496435",
+          "file": "group-a.spec.ts",
+          "line": 115,
+          "column": 1
+        },
+        {
+          "title": "TC-R4-4 p10_h99, p10_h100 → INVALID, OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4604,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:25:42.533Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R4-4-p10-h99-p10-h100-→-INVALID-OK/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-R4-4-p10-h99-p10-h100-→-INVALID-OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-f7a9de21a2c52e0f044e",
+          "file": "group-a.spec.ts",
+          "line": 120,
+          "column": 1
+        },
+        {
+          "title": "TC-PRI-1 p90_w61 → INVALID",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7174,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:25:47.145Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-PRI-1-p90-w61-→-INVALID/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-PRI-1-p90-w61-→-INVALID/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-a4c7d04b5cbe39c0cf99",
+          "file": "group-a.spec.ts",
+          "line": 126,
+          "column": 1
+        },
+        {
+          "title": "TC-PRI-2 p90_s99 → INVALID",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4051,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:25:54.328Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-PRI-2-p90-s99-→-INVALID/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-PRI-2-p90-s99-→-INVALID/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-454137daf0a364af8202",
+          "file": "group-a.spec.ts",
+          "line": 131,
+          "column": 1
+        },
+        {
+          "title": "TC-PRI-3 p90_w60 → ALERT, p35_w60 → WARN",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4089,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:25:58.386Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-PRI-3-p90-w60-→-ALERT-p35-w60-→-WARN/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-PRI-3-p90-w60-→-ALERT-p35-w60-→-WARN/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-bcbd75b003f4ba096af6",
+          "file": "group-a.spec.ts",
+          "line": 136,
+          "column": 1
+        },
+        {
+          "title": "TC-SUM-1 p10, p45, p72, p90 → batch summary",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4214,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:26:02.485Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-SUM-1-p10-p45-p72-p90-→-batch-summary/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-SUM-1-p10-p45-p72-p90-→-batch-summary/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-85323e90271d88331c58",
+          "file": "group-a.spec.ts",
+          "line": 142,
+          "column": 1
+        },
+        {
+          "title": "TC-SUM-2 p80 ties and poison error → top three by seq",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4325,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:26:06.713Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-SUM-2-p80-ties--7847e-on-error-→-top-three-by-seq/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-SUM-2-p80-ties--7847e-on-error-→-top-three-by-seq/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-e258af7a43ed700e104c",
+          "file": "group-a.spec.ts",
+          "line": 160,
+          "column": 1
+        },
+        {
+          "title": "TC-MOCK-1 house → default p10 OK",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4522,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:26:11.050Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-MOCK-1-house-→-default-p10-OK/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-MOCK-1-house-→-default-p10-OK/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-7a87e223aa55db578ab5",
+          "file": "group-a.spec.ts",
+          "line": 194,
+          "column": 1
+        },
+        {
+          "title": "TC-ANS-1 p49, p50, p101 → parsed labels, probabilities and summaries",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4146,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:26:15.584Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-ANS-1-p49-p50-p-3d810-probabilities-and-summaries/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-a-TC-ANS-1-p49-p50-p-3d810-probabilities-and-summaries/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bba5318d3f99e90b84d9-36d6af71f21234c13d10",
+          "file": "group-a.spec.ts",
+          "line": 202,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "group-b-queue.spec.ts",
+      "file": "group-b-queue.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G1-1 ขนาดชุด 0 · 1 · 2 · 29 · 30 · 31",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6789,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:26:19.755Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G1-1-ขนาดชุด-0-·-1-·-2-·-29-·-30-·-31/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G1-1-ขนาดชุด-0-·-1-·-2-·-29-·-30-·-31/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48238056d70794384977-123445976d3adbebe5c8",
+          "file": "group-b-queue.spec.ts",
+          "line": 105,
+          "column": 1
+        },
+        {
+          "title": "TC-G2-1 ขนาดไฟล์ 5,242,879 · 5,242,880 · 5,242,881 ไบต์",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3152,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:26:26.551Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G2-1-ขนาด-e6683--5-242-880-·-5-242-881-ไบต์/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G2-1-ขนาด-e6683--5-242-880-·-5-242-881-ไบต์/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48238056d70794384977-670d58d1d05f46274760",
+          "file": "group-b-queue.spec.ts",
+          "line": 154,
+          "column": 1
+        },
+        {
+          "title": "TC-G2-2 ชนิดไฟล์ตาม magic bytes · ผิดไฟล์เดียวปฏิเสธทั้งชุด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3331,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:26:29.713Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G2-2-ชนิด-2e936-·-ผิดไฟล์เดียวปฏิเสธทั้งชุด/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G2-2-ชนิด-2e936-·-ผิดไฟล์เดียวปฏิเสธทั้งชุด/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48238056d70794384977-061941b2150dd1e0d702",
+          "file": "group-b-queue.spec.ts",
+          "line": 179,
+          "column": 1
+        },
+        {
+          "title": "TC-G3-1 ชุดด่วน 4 · 5 · 6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4875,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:26:33.053Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G3-1-ชุดด่วน-4-·-5-·-6/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G3-1-ชุดด่วน-4-·-5-·-6/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48238056d70794384977-c03ab56368b750a51ac3",
+          "file": "group-b-queue.spec.ts",
+          "line": 205,
+          "column": 1
+        },
+        {
+          "title": "TC-G4-1 ลำดับ 4 : 1 ของ Dispatcher (data-seq)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11384,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:26:37.937Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G4-1-ลำดับ-4-1-ของ-Dispatcher-data-seq-/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G4-1-ลำดับ-4-1-ของ-Dispatcher-data-seq-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48238056d70794384977-e6b2dbc4c7ebe26b9558",
+          "file": "group-b-queue.spec.ts",
+          "line": 237,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-1 ลองซ้ำ ≤ 3 · fail2 · poison · ส่งใหม่ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19833,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:26:49.332Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G5-1-ลองซ-b3211-fail2-·-poison-·-ส่งใหม่ได้/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G5-1-ลองซ-b3211-fail2-·-poison-·-ส่งใหม่ได้/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48238056d70794384977-6e425f25fcf5ecd72de2",
+          "file": "group-b-queue.spec.ts",
+          "line": 301,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-1 เพดาน 200 · รายการที่ 201 ได้ 429 · ด่วนยังรับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10290,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:27:09.173Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G6-1-เพดา-9ccf5-ี่-201-ได้-429-·-ด่วนยังรับ/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G6-1-เพดา-9ccf5-ี่-201-ได้-429-·-ด่วนยังรับ/video.webm"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G6-1-เพดา-9ccf5-ี่-201-ได้-429-·-ด่วนยังรับ/test-finished-2.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48238056d70794384977-32b977a88cc5667a8613",
+          "file": "group-b-queue.spec.ts",
+          "line": 334,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-2 สูตร Retry-After ตามจำนวนส่วนเกิน",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5204,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:27:19.476Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G6-2-สูตร-Retry-After-ตามจำนวนส่วนเกิน/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G6-2-สูตร-Retry-After-ตามจำนวนส่วนเกิน/video.webm"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-G6-2-สูตร-Retry-After-ตามจำนวนส่วนเกิน/test-finished-2.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48238056d70794384977-6f7b6212080e68c535b5",
+          "file": "group-b-queue.spec.ts",
+          "line": 389,
+          "column": 1
+        },
+        {
+          "title": "TC-TEL-1 ชุด 30 ภาพเสร็จ ≤ 60 วินาที + กระจาย 2 upstream (3 รอบ)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 480000,
+              "annotations": [
+                {
+                  "type": "TC-TEL-1 รอบ 1",
+                  "description": "3.4 วินาที"
+                },
+                {
+                  "type": "TC-TEL-1 รอบ 2",
+                  "description": "3.4 วินาที"
+                },
+                {
+                  "type": "TC-TEL-1 รอบ 3",
+                  "description": "3.4 วินาที"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 35459,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "TC-TEL-1 round 1: 3.4 s · data-upstream ตัวอย่าง 172.19.0.2:8000\n"
+                    },
+                    {
+                      "text": "TC-TEL-1 round 2: 3.4 s · data-upstream ตัวอย่าง 172.19.0.2:8000\n"
+                    },
+                    {
+                      "text": "TC-TEL-1 round 3: 3.4 s · data-upstream ตัวอย่าง 172.19.0.2:8000\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:27:24.690Z",
+                  "annotations": [
+                    {
+                      "type": "TC-TEL-1 รอบ 1",
+                      "description": "3.4 วินาที"
+                    },
+                    {
+                      "type": "TC-TEL-1 รอบ 2",
+                      "description": "3.4 วินาที"
+                    },
+                    {
+                      "type": "TC-TEL-1 รอบ 3",
+                      "description": "3.4 วินาที"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "tel-1-seconds.json",
+                      "contentType": "application/json",
+                      "body": "eyJzZWNvbmRzIjpbMy4zOTQsMy40NDIsMy4zNzhdfQ=="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-TEL-1-ชุด-e8b52-ที-กระจาย-2-upstream-3-รอบ-/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-TEL-1-ชุด-e8b52-ที-กระจาย-2-upstream-3-รอบ-/video.webm"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-b-queue-TC-TEL-1-ชุด-e8b52-ที-กระจาย-2-upstream-3-รอบ-/test-finished-2.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48238056d70794384977-9eabad51ce3c3570a234",
+          "file": "group-b-queue.spec.ts",
+          "line": 415,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "group-c.spec.ts",
+      "file": "group-c.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-LOGIN-1 health, 4 accounts, build-stamp, session cookie, and p10 result",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12605,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:28:00.166Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-LOGIN-1-health--755af-ssion-cookie-and-p10-result/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-LOGIN-1-health--755af-ssion-cookie-and-p10-result/test-finished-2.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-LOGIN-1-health--755af-ssion-cookie-and-p10-result/video.webm"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-LOGIN-1-health--755af-ssion-cookie-and-p10-result/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-LOGIN-1-health--755af-ssion-cookie-and-p10-result/test-finished-5.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-LOGIN-1-health--755af-ssion-cookie-and-p10-result/test-finished-4.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "595e6426bd97caf2b177-34c10773bbbaf5e172f3",
+          "file": "group-c.spec.ts",
+          "line": 131,
+          "column": 1
+        },
+        {
+          "title": "TC-LOGIN-2 rejects bad credentials, anonymous access, and invalid test keys",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5281,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:28:12.782Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-LOGIN-2-rejects-41e3a-ccess-and-invalid-test-keys/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-LOGIN-2-rejects-41e3a-ccess-and-invalid-test-keys/test-finished-2.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-LOGIN-2-rejects-41e3a-ccess-and-invalid-test-keys/video.webm"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-LOGIN-2-rejects-41e3a-ccess-and-invalid-test-keys/test-finished-3.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "595e6426bd97caf2b177-13ec9053efd8db02c878",
+          "file": "group-c.spec.ts",
+          "line": 168,
+          "column": 1
+        },
+        {
+          "title": "TC-RES-1 results rows expose attributes, newest first, and batch link",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4885,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:28:18.076Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-RES-1-results-r-25c86-newest-first-and-batch-link/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-RES-1-results-r-25c86-newest-first-and-batch-link/test-finished-2.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-RES-1-results-r-25c86-newest-first-and-batch-link/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "595e6426bd97caf2b177-6c6d17eb779163d3a7ac",
+          "file": "group-c.spec.ts",
+          "line": 202,
+          "column": 1
+        },
+        {
+          "title": "TC-G8-1 override reason boundaries, trim, Thai code points, and original status",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5538,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:28:22.971Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G8-1-override-r-75ef6--points-and-original-status/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G8-1-override-r-75ef6--points-and-original-status/test-finished-2.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G8-1-override-r-75ef6--points-and-original-status/video.webm"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G8-1-override-r-75ef6--points-and-original-status/test-finished-3.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "595e6426bd97caf2b177-35ed80d9e15944158309",
+          "file": "group-c.spec.ts",
+          "line": 228,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-1 daily report counts final statuses and reflects override",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12735,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:28:28.519Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G9-1-daily-repo-7c0be-tuses-and-reflects-override/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G9-1-daily-repo-7c0be-tuses-and-reflects-override/test-finished-2.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G9-1-daily-repo-7c0be-tuses-and-reflects-override/video.webm"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G9-1-daily-repo-7c0be-tuses-and-reflects-override/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G9-1-daily-repo-7c0be-tuses-and-reflects-override/test-finished-5.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G9-1-daily-repo-7c0be-tuses-and-reflects-override/test-finished-4.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "595e6426bd97caf2b177-a7bfc985bf724c3545c7",
+          "file": "group-c.spec.ts",
+          "line": 265,
+          "column": 1
+        },
+        {
+          "title": "TC-G10-1 report rounding and red threshold at 6.25, 49.49, 50.0, and 50.51",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21277,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:28:41.266Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G10-1-report-ro-fb4e5-t-6-25-49-49-50-0-and-50-51/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G10-1-report-ro-fb4e5-t-6-25-49-49-50-0-and-50-51/test-finished-2.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G10-1-report-ro-fb4e5-t-6-25-49-49-50-0-and-50-51/video.webm"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G10-1-report-ro-fb4e5-t-6-25-49-49-50-0-and-50-51/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G10-1-report-ro-fb4e5-t-6-25-49-49-50-0-and-50-51/test-finished-4.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "595e6426bd97caf2b177-2515737af755129d2b12",
+          "file": "group-c.spec.ts",
+          "line": 299,
+          "column": 1
+        },
+        {
+          "title": "TC-G10-2 49.9 and 50.1 threshold with 335 rows on one results page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 73125,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:29:02.553Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G10-2-49-9-and--6bad4-35-rows-on-one-results-page/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G10-2-49-9-and--6bad4-35-rows-on-one-results-page/test-finished-2.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G10-2-49-9-and--6bad4-35-rows-on-one-results-page/video.webm"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G10-2-49-9-and--6bad4-35-rows-on-one-results-page/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G10-2-49-9-and--6bad4-35-rows-on-one-results-page/test-finished-4.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "595e6426bd97caf2b177-83be79b66bd2bb7f2215",
+          "file": "group-c.spec.ts",
+          "line": 322,
+          "column": 1
+        },
+        {
+          "title": "TC-G11-1 downloaded CSV columns and values match report rows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9942,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:30:15.685Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G11-1-downloade-7e780-nd-values-match-report-rows/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G11-1-downloade-7e780-nd-values-match-report-rows/test-finished-2.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G11-1-downloade-7e780-nd-values-match-report-rows/video.webm"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G11-1-downloade-7e780-nd-values-match-report-rows/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G11-1-downloade-7e780-nd-values-match-report-rows/test-finished-4.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G11-1-downloade-7e780-nd-values-match-report-rows/test-finished-5.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "595e6426bd97caf2b177-585299e5e82a259da4b4",
+          "file": "group-c.spec.ts",
+          "line": 343,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-1 staff2 cannot access staff1 results or batch",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8525,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:30:25.637Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G12-1-staff2-ca-aace1-ess-staff1-results-or-batch/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G12-1-staff2-ca-aace1-ess-staff1-results-or-batch/test-finished-2.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G12-1-staff2-ca-aace1-ess-staff1-results-or-batch/video.webm"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G12-1-staff2-ca-aace1-ess-staff1-results-or-batch/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G12-1-staff2-ca-aace1-ess-staff1-results-or-batch/test-finished-4.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "595e6426bd97caf2b177-da4de6d4a4937f78138f",
+          "file": "group-c.spec.ts",
+          "line": 387,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-2 admin has telemetry access but cannot submit or override",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5364,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:30:34.172Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G12-2-admin-has-14ec0-t-cannot-submit-or-override/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G12-2-admin-has-14ec0-t-cannot-submit-or-override/test-finished-2.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G12-2-admin-has-14ec0-t-cannot-submit-or-override/video.webm"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G12-2-admin-has-14ec0-t-cannot-submit-or-override/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G12-2-admin-has-14ec0-t-cannot-submit-or-override/test-finished-4.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "595e6426bd97caf2b177-b78f8b1e3db352d67a76",
+          "file": "group-c.spec.ts",
+          "line": 413,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-3 staff cannot access reports or override, reviewer sees both units",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5843,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:30:39.545Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G12-3-staff-can-c1e58-de-reviewer-sees-both-units/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G12-3-staff-can-c1e58-de-reviewer-sees-both-units/test-finished-2.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G12-3-staff-can-c1e58-de-reviewer-sees-both-units/video.webm"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G12-3-staff-can-c1e58-de-reviewer-sees-both-units/test-finished-3.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G12-3-staff-can-c1e58-de-reviewer-sees-both-units/test-finished-4.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-c-TC-G12-3-staff-can-c1e58-de-reviewer-sees-both-units/test-finished-5.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "595e6426bd97caf2b177-52d92d1c5e250732384c",
+          "file": "group-c.spec.ts",
+          "line": 446,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "group-d-train.spec.ts",
+      "file": "group-d-train.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-FR16-1 train_lora.py --dry-run สร้างไฟล์ผลและหยุดด้วย time guard",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 361,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:30:45.403Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-d-train-TC-FR16-1-tr-3586d-ฟล์ผลและหยุดด้วย-time-guard/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-d-train-TC-FR16-1-tr-3586d-ฟล์ผลและหยุดด้วย-time-guard/test-finished-2.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-d-train-TC-FR16-1-tr-3586d-ฟล์ผลและหยุดด้วย-time-guard/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc4fc322c9d5790c8780-bec2d016e4940efa51d0",
+          "file": "group-d-train.spec.ts",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "TC-FR16-2 eval_val.py --self-test ตรงตัวอย่าง TP4 FN1 FP2 TN3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 232,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:30:45.774Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-d-train-TC-FR16-2-ev-4d86d-ตรงตัวอย่าง-TP4-FN1-FP2-TN3/test-finished-2.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-d-train-TC-FR16-2-ev-4d86d-ตรงตัวอย่าง-TP4-FN1-FP2-TN3/test-finished-1.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/group-d-train-TC-FR16-2-ev-4d86d-ตรงตัวอย่าง-TP4-FN1-FP2-TN3/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc4fc322c9d5790c8780-feaa9764f02626b0328a",
+          "file": "group-d-train.spec.ts",
+          "line": 69,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke.spec.ts",
+      "file": "smoke.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "health endpoint responds and staff1 can sign in",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 688,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T06:30:46.019Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/smoke-health-endpoint-responds-and-staff1-can-sign-in/test-finished-1.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/smoke-health-endpoint-responds-and-staff1-can-sign-in/test-finished-2.png"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/stormeye-test/work/test/e2e/test-results/smoke-health-endpoint-responds-and-staff1-can-sign-in/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-c2d8c6ba7c06a67c5f7d",
+          "file": "smoke.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-12T06:24:21.913Z",
+    "duration": 384902.93100000004,
+    "expected": 48,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

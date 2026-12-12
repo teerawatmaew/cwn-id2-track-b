@@ -1,0 +1,34 @@
+{
+ "history": [
+  {
+   "run_id": "stormeye-test-20261212-022517",
+   "started": "2026-12-12T09:25:17+07:00",
+   "detach": true,
+   "accounts": [
+    "cyolo2",
+    "yolo1"
+   ],
+   "note": "ระยะ D (T01–T10) · team.py --threshold 98 · เขียนกราฟเอง (d_graph_b.py) · พื้นที่ทำงานแยกไม่มีซอร์สและไม่มี BUGS-SECRET"
+  },
+  {
+   "run_id": "stormeye-test2-20261212-040910",
+   "started": "2026-12-12T11:09:11+07:00",
+   "detach": true,
+   "accounts": [
+    "cyolo2",
+    "yolo1"
+   ],
+   "note": "ระยะ D รอบ 2 (R01–R04) หลังแก้เว็บ 4 ข้อ · เพิ่ม TC FR-16 · รันซ้ำ 3 รอบ · ล่าบั๊กใหม่"
+  },
+  {
+   "run_id": "stormeye-test3-20261212-061542",
+   "started": "2026-12-12T13:15:43+07:00",
+   "detach": true,
+   "accounts": [
+    "cyolo2",
+    "yolo1"
+   ],
+   "note": "ระยะ D รอบ 3 (R05–R06): สคริปต์ TC-SUM-2 ตรวจ toBeNull แต่ได้ undefined = สคริปต์ผิด · แก้ + รันซ้ำ 3 รอบ + ล่าบั๊กใหม่"
+  }
+ ]
+}

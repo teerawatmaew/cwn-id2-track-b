@@ -1,0 +1,40 @@
+[
+ {
+  "id": "R01",
+  "title": "เพิ่ม TC ของ FR-16 ให้ Traceability ครบ (D2c)",
+  "skill": "yolo",
+  "depends_on": [],
+  "output": "test/TEST-PLAN.md",
+  "done": "TEST-PLAN.md มี TC-FR16-1 และ TC-FR16-2 · Traceability ทุก FR-01…FR-18 และทุก BR มี TC ≥ 1 · Exit Criteria ตัวเลขตรงกับจำนวน TC ใหม่ · PLAN-REVIEW.md PR-1 มีผลการแก้รอบ 2"
+ },
+ {
+  "id": "R02",
+  "title": "สคริปต์ TC-FR16-* + แก้เครื่องมือ GIF และไฟล์ผล",
+  "skill": "cyolo",
+  "depends_on": [
+   "R01"
+  ],
+  "output": "test/e2e/specs/group-d-train.spec.ts",
+  "done": "group-d ผ่าน 2/2 · to_gif.sh ให้ GIF < 3,000,000 ไบต์ ≤ 20 วินาที กว้าง 960 · README.md อธิบายการรันไม่ให้เขียนทับ results.json"
+ },
+ {
+  "id": "R03",
+  "title": "รันทุก TC 3 รอบ (E7) + GIF + TEST-REPORT.md รอบ 2 (D4)",
+  "skill": "cyolo",
+  "depends_on": [
+   "R02"
+  ],
+  "output": "test/TEST-REPORT.md",
+  "done": "ทุก TC ใน TEST-PLAN.md มีผลใน TEST-REPORT.md และมี GIF < 3,000,000 ไบต์ ≤ 20 วินาที · จำนวนในรายงานตรงกับ results.json · มี repeat-2.json repeat-3.json · ทุกข้อที่ไม่ผ่านมีการจัดสาเหตุ"
+ },
+ {
+  "id": "R04",
+  "title": "ล่าบั๊กกับเว็บ BUG_MODE=1 รอบ 2 แบบไม่ดูเฉลย (D5)",
+  "skill": "yolo",
+  "depends_on": [
+   "R03"
+  ],
+  "output": "test/BUG-HUNT.md",
+  "done": "results-bugmode.json และ run-bugmode.log มีจริง · BUG-HUNT.md มี TC ที่จับได้ตรงกับ compare.json · test/e2e/results/results.json ยังเป็นผลชุดเต็มของ R03 · เว็บกลับเป็น BUG_MODE=0 และ smoke ผ่าน"
+ }
+]

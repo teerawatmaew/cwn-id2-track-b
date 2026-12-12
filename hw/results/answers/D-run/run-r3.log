@@ -1,0 +1,22 @@
+▶ run stormeye-test3-20261212-061542 · run directory /workspace/.agent-team/stormeye-test3-20261212-061542
+· บัญชีที่อนุญาต: cyolo2, yolo1
+· ตรวจความพร้อมด้วยการเรียกจริง: cyolo2, yolo1
+· แผน: R05→cyolo2, R06→yolo1
+▶ R05 → cyolo2 (gpt-6-luna/high)
+✔ R05 ← cyolo2 1499.0s in=3361968 out=18351 
+▶ R06 → yolo1 (sonnet/medium)
+✔ R06 ← yolo1 512.9s in=18 out=5756 
+
+## สรุป run stormeye-test3-20261212-061542
+run directory: /workspace/.agent-team/stormeye-test3-20261212-061542
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| R05 | cyolo2 | gpt-6-luna/high | 1499.0 | 3361968 | 18351 | ok |
+| R06 | yolo1 | sonnet/medium | 512.9 | 18 | 5756 | ok |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo2 | week 28% (ข้อมูล 2026-12-12 08:57) |
+| yolo1 | session 1% · week 43% (ข้อมูล 2026-12-12 13:41) |

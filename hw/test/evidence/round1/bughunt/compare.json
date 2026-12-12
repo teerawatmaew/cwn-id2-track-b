@@ -1,0 +1,380 @@
+{
+ "note": "normal = จาก TEST-REPORT.md (results.json โหมดปกติถูกเขียนทับโดยการรัน smoke ท้ายงาน)",
+ "total": 46,
+ "caught": [
+  "TC-G4-1",
+  "TC-PRI-3",
+  "TC-R2-2",
+  "TC-R3-2"
+ ],
+ "rows": [
+  {
+   "tc": "TC-ANS-1",
+   "normal": "passed",
+   "normal_sec": 4.8,
+   "bugmode": "passed",
+   "bugmode_sec": 4.2,
+   "caught": false
+  },
+  {
+   "tc": "TC-G1-1",
+   "normal": "passed",
+   "normal_sec": 4.7,
+   "bugmode": "passed",
+   "bugmode_sec": 4.4,
+   "caught": false
+  },
+  {
+   "tc": "TC-G10-1",
+   "normal": "passed",
+   "normal_sec": 24.0,
+   "bugmode": "passed",
+   "bugmode_sec": 17.9,
+   "caught": false
+  },
+  {
+   "tc": "TC-G10-2",
+   "normal": "passed",
+   "normal_sec": 74.5,
+   "bugmode": "passed",
+   "bugmode_sec": 72.6,
+   "caught": false
+  },
+  {
+   "tc": "TC-G11-1",
+   "normal": "passed",
+   "normal_sec": 12.1,
+   "bugmode": "passed",
+   "bugmode_sec": 14.5,
+   "caught": false
+  },
+  {
+   "tc": "TC-G12-1",
+   "normal": "passed",
+   "normal_sec": 5.4,
+   "bugmode": "passed",
+   "bugmode_sec": 5.0,
+   "caught": false
+  },
+  {
+   "tc": "TC-G12-2",
+   "normal": "passed",
+   "normal_sec": 7.1,
+   "bugmode": "passed",
+   "bugmode_sec": 11.5,
+   "caught": false
+  },
+  {
+   "tc": "TC-G12-3",
+   "normal": "passed",
+   "normal_sec": 6.4,
+   "bugmode": "passed",
+   "bugmode_sec": 5.9,
+   "caught": false
+  },
+  {
+   "tc": "TC-G2-1",
+   "normal": "passed",
+   "normal_sec": 3.7,
+   "bugmode": "passed",
+   "bugmode_sec": 2.7,
+   "caught": false
+  },
+  {
+   "tc": "TC-G2-2",
+   "normal": "passed",
+   "normal_sec": 3.8,
+   "bugmode": "passed",
+   "bugmode_sec": 3.8,
+   "caught": false
+  },
+  {
+   "tc": "TC-G3-1",
+   "normal": "passed",
+   "normal_sec": 2.6,
+   "bugmode": "passed",
+   "bugmode_sec": 2.6,
+   "caught": false
+  },
+  {
+   "tc": "TC-G4-1",
+   "normal": "passed",
+   "normal_sec": 11.8,
+   "bugmode": "failed",
+   "bugmode_sec": 11.5,
+   "caught": true
+  },
+  {
+   "tc": "TC-G5-1",
+   "normal": "failed",
+   "normal_sec": 17.9,
+   "bugmode": "failed",
+   "bugmode_sec": 17.5,
+   "caught": false
+  },
+  {
+   "tc": "TC-G6-1",
+   "normal": "passed",
+   "normal_sec": 9.9,
+   "bugmode": "passed",
+   "bugmode_sec": 9.4,
+   "caught": false
+  },
+  {
+   "tc": "TC-G6-2",
+   "normal": "passed",
+   "normal_sec": 5.3,
+   "bugmode": "passed",
+   "bugmode_sec": 5.8,
+   "caught": false
+  },
+  {
+   "tc": "TC-G8-1",
+   "normal": "failed",
+   "normal_sec": 5.7,
+   "bugmode": "failed",
+   "bugmode_sec": 5.7,
+   "caught": false
+  },
+  {
+   "tc": "TC-G9-1",
+   "normal": "passed",
+   "normal_sec": 13.5,
+   "bugmode": "passed",
+   "bugmode_sec": 10.0,
+   "caught": false
+  },
+  {
+   "tc": "TC-LOGIN-1",
+   "normal": "passed",
+   "normal_sec": 8.1,
+   "bugmode": "passed",
+   "bugmode_sec": 11.4,
+   "caught": false
+  },
+  {
+   "tc": "TC-LOGIN-2",
+   "normal": "passed",
+   "normal_sec": 5.3,
+   "bugmode": "passed",
+   "bugmode_sec": 5.4,
+   "caught": false
+  },
+  {
+   "tc": "TC-MOCK-1",
+   "normal": "passed",
+   "normal_sec": 4.2,
+   "bugmode": "passed",
+   "bugmode_sec": 4.2,
+   "caught": false
+  },
+  {
+   "tc": "TC-PRI-1",
+   "normal": "passed",
+   "normal_sec": 6.5,
+   "bugmode": "passed",
+   "bugmode_sec": 4.6,
+   "caught": false
+  },
+  {
+   "tc": "TC-PRI-2",
+   "normal": "passed",
+   "normal_sec": 4.5,
+   "bugmode": "passed",
+   "bugmode_sec": 4.5,
+   "caught": false
+  },
+  {
+   "tc": "TC-PRI-3",
+   "normal": "passed",
+   "normal_sec": 4.5,
+   "bugmode": "failed",
+   "bugmode_sec": 4.6,
+   "caught": true
+  },
+  {
+   "tc": "TC-R1-1",
+   "normal": "passed",
+   "normal_sec": 5.6,
+   "bugmode": "passed",
+   "bugmode_sec": 4.9,
+   "caught": false
+  },
+  {
+   "tc": "TC-R1-2",
+   "normal": "passed",
+   "normal_sec": 5.6,
+   "bugmode": "passed",
+   "bugmode_sec": 6.7,
+   "caught": false
+  },
+  {
+   "tc": "TC-R1-3",
+   "normal": "passed",
+   "normal_sec": 4.6,
+   "bugmode": "passed",
+   "bugmode_sec": 8.2,
+   "caught": false
+  },
+  {
+   "tc": "TC-R1-4",
+   "normal": "passed",
+   "normal_sec": 4.1,
+   "bugmode": "passed",
+   "bugmode_sec": 4.6,
+   "caught": false
+  },
+  {
+   "tc": "TC-R1-5",
+   "normal": "passed",
+   "normal_sec": 4.1,
+   "bugmode": "passed",
+   "bugmode_sec": 4.6,
+   "caught": false
+  },
+  {
+   "tc": "TC-R1-6",
+   "normal": "passed",
+   "normal_sec": 4.1,
+   "bugmode": "passed",
+   "bugmode_sec": 4.5,
+   "caught": false
+  },
+  {
+   "tc": "TC-R1-7",
+   "normal": "passed",
+   "normal_sec": 4.6,
+   "bugmode": "passed",
+   "bugmode_sec": 4.7,
+   "caught": false
+  },
+  {
+   "tc": "TC-R2-1",
+   "normal": "passed",
+   "normal_sec": 4.1,
+   "bugmode": "passed",
+   "bugmode_sec": 4.1,
+   "caught": false
+  },
+  {
+   "tc": "TC-R2-2",
+   "normal": "passed",
+   "normal_sec": 4.5,
+   "bugmode": "failed",
+   "bugmode_sec": 4.1,
+   "caught": true
+  },
+  {
+   "tc": "TC-R2-3",
+   "normal": "passed",
+   "normal_sec": 4.5,
+   "bugmode": "passed",
+   "bugmode_sec": 4.6,
+   "caught": false
+  },
+  {
+   "tc": "TC-R3-1",
+   "normal": "passed",
+   "normal_sec": 4.5,
+   "bugmode": "passed",
+   "bugmode_sec": 6.8,
+   "caught": false
+  },
+  {
+   "tc": "TC-R3-2",
+   "normal": "passed",
+   "normal_sec": 4.5,
+   "bugmode": "failed",
+   "bugmode_sec": 6.7,
+   "caught": true
+  },
+  {
+   "tc": "TC-R3-3",
+   "normal": "passed",
+   "normal_sec": 4.1,
+   "bugmode": "passed",
+   "bugmode_sec": 4.1,
+   "caught": false
+  },
+  {
+   "tc": "TC-R3-4",
+   "normal": "passed",
+   "normal_sec": 4.1,
+   "bugmode": "passed",
+   "bugmode_sec": 4.1,
+   "caught": false
+  },
+  {
+   "tc": "TC-R4-1",
+   "normal": "passed",
+   "normal_sec": 4.0,
+   "bugmode": "passed",
+   "bugmode_sec": 6.8,
+   "caught": false
+  },
+  {
+   "tc": "TC-R4-2",
+   "normal": "passed",
+   "normal_sec": 4.1,
+   "bugmode": "passed",
+   "bugmode_sec": 4.6,
+   "caught": false
+  },
+  {
+   "tc": "TC-R4-3",
+   "normal": "passed",
+   "normal_sec": 4.5,
+   "bugmode": "passed",
+   "bugmode_sec": 10.7,
+   "caught": false
+  },
+  {
+   "tc": "TC-R4-4",
+   "normal": "passed",
+   "normal_sec": 4.6,
+   "bugmode": "passed",
+   "bugmode_sec": 7.1,
+   "caught": false
+  },
+  {
+   "tc": "TC-RES-1",
+   "normal": "failed",
+   "normal_sec": 5.0,
+   "bugmode": "failed",
+   "bugmode_sec": 4.5,
+   "caught": false
+  },
+  {
+   "tc": "TC-SUM-1",
+   "normal": "passed",
+   "normal_sec": 4.7,
+   "bugmode": "passed",
+   "bugmode_sec": 4.8,
+   "caught": false
+  },
+  {
+   "tc": "TC-SUM-2",
+   "normal": "failed",
+   "normal_sec": 4.8,
+   "bugmode": "failed",
+   "bugmode_sec": 4.9,
+   "caught": false
+  },
+  {
+   "tc": "TC-TEL-1",
+   "normal": "passed",
+   "normal_sec": 28.9,
+   "bugmode": "passed",
+   "bugmode_sec": 33.6,
+   "caught": false
+  },
+  {
+   "tc": "smoke",
+   "normal": "passed",
+   "normal_sec": null,
+   "bugmode": "passed",
+   "bugmode_sec": 0.7,
+   "caught": false
+  }
+ ]
+}
