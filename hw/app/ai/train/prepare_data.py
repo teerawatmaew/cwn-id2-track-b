@@ -8,9 +8,9 @@ import hashlib
 import json
 from pathlib import Path
 
-from datasets import load_dataset
+from datasets import Image as ImageFeature, load_dataset
 
-from common import APP_ROOT, NONCE, SEED, SUMMARY_TEMPLATES, summary_for
+from common import DATA_ROOT, NONCE, RESULTS_ROOT, SEED, SUMMARY_TEMPLATES, summary_for
 
 DATASET_ID = "jonathan-roberts1/Satellite-Images-of-Hurricane-Damage"
 TRAIN_RANGE = range(401, 2401)  # one-based per-label positions, inclusive
@@ -25,16 +25,49 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def write_data_card(output: Path, chosen: dict, positions: dict) -> None:
+    """DATA-CARD.md (M1): counts and distribution per split, selection rule and summary_th templates.
+    Written on the rented machine during `setup`, so its sha256 is in the heartbeat like every results file."""
+    lines = [
+        "# DATA-CARD · StormEye (M1)", "",
+        f"- Dataset: [`{DATASET_ID}`](https://huggingface.co/datasets/{DATASET_ID}) · CC BY 4.0 · split `train`, "
+        f"{sum(positions.values())} rows (label 0 = damaged: {positions[0]}, label 1 = undamaged: {positions[1]})",
+        "- Order: each label is numbered separately in file order (first image of a label = position 1).",
+        "- Train = positions 401–2,400 of each label · Validation = positions 2,401–2,650 of each label.",
+        "- Never used (training, checkpoint selection, prompt tuning): positions 1–400 and 2,651+ of each label.",
+        f"- seed = {SEED} (sha256(nonce)[:8]) · images kept as the original JPEG bytes (sha256 in split.json); "
+        "`id` = 0-based row number in the dataset file.", "",
+        "| split | damaged | undamaged | total |", "|---|---:|---:|---:|",
+    ]
+    for name in ("train", "val"):
+        c = {lab: sum(it["label"] == lab for it in chosen[name]) for lab in SUMMARY_TEMPLATES}
+        lines.append(f"| {name} | {c['damaged']} | {c['undamaged']} | {len(chosen[name])} |")
+    lines += ["", "## summary_th targets", "",
+              "The dataset has no text. Each training target is `{\"label\": ..., \"summary_th\": ...}` where summary_th is "
+              "one of 4 fixed Thai sentences per label, chosen by `row % 4` (no numbers, no confidence):", ""]
+    for lab, temps in SUMMARY_TEMPLATES.items():
+        lines += [f"- `{lab}`: " + " · ".join(temps)]
+    (output / "DATA-CARD.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=APP_ROOT / "results" / "train")
+    parser.add_argument("--output", type=Path, default=RESULTS_ROOT / "train",
+                        help="results folder: split.json + prompt.md (default ~/hw/results/train)")
+    parser.add_argument("--data-dir", type=Path, default=DATA_ROOT,
+                        help="images/ + a copy of split.json and prompt.md for training (default ~/hw/data)")
     parser.add_argument("--cache-dir", type=Path, default=None)
     args = parser.parse_args()
-    output = args.output.resolve()
-    images_dir = output / "images"
+    output = args.output.expanduser().resolve()
+    data_dir = args.data_dir.expanduser().resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    images_dir = data_dir / "images"
     images_dir.mkdir(parents=True, exist_ok=True)
 
     dataset = load_dataset(DATASET_ID, split="train", cache_dir=str(args.cache_dir) if args.cache_dir else None)
+    # Keep the original JPEG bytes: sha256 in split.json is the hash of the dataset's own image file, and the
+    # model sees exactly the published pixels (the 128x128 hidden set is JPG as well).
+    dataset = dataset.cast_column("image", ImageFeature(decode=False))
     if len(dataset) != 10_000:
         raise RuntimeError(f"Expected 10,000 source rows; got {len(dataset)}")
 
@@ -52,13 +85,16 @@ def main() -> None:
             continue
 
         label = "damaged" if raw_label == 0 else "undamaged"
-        image = row["image"]
-        # Dataset image feature decodes to a PIL image. Store a normalized PNG for stable training input.
-        rel_path = Path("images") / f"row-{source_index:05d}-{label}.png"
-        dest = output / rel_path
-        image.convert("RGB").save(dest, format="PNG", optimize=False)
+        image_bytes = row["image"]["bytes"]
+        if not image_bytes:
+            raise RuntimeError(f"source row {source_index} has no embedded image bytes")
+        suffix = ".png" if image_bytes[:8] == b"\x89PNG\r\n\x1a\n" else ".jpg"
+        rel_path = Path("images") / f"row-{source_index:05d}-{label}{suffix}"
+        dest = data_dir / rel_path
+        dest.write_bytes(image_bytes)
         item = {
             "id": str(source_index),
+            "row": source_index,  # 0-based row number in the dataset's train split (file order)
             "source_index": source_index,
             "label": label,
             "label_id": raw_label,
@@ -92,10 +128,14 @@ def main() -> None:
         "summary_templates": SUMMARY_TEMPLATES,
         **chosen,
     }
-    (output / "split.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    prompt_source = Path(__file__).with_name("prompt.md")
-    (output / "prompt.md").write_text(prompt_source.read_text(encoding="utf-8"), encoding="utf-8")
-    print(f"Wrote {output / 'split.json'}: train={len(chosen['train'])}, val={len(chosen['val'])}, seed={SEED}")
+    split_text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    prompt_text = Path(__file__).with_name("prompt.md").read_bytes()
+    for folder in {output, data_dir}:
+        (folder / "split.json").write_text(split_text, encoding="utf-8", newline="\n")
+        (folder / "prompt.md").write_bytes(prompt_text)
+    write_data_card(output, chosen, positions)
+    print(f"Wrote {output / 'split.json'} (+ copy and {len(chosen['train']) + len(chosen['val'])} images in {data_dir}): "
+          f"train={len(chosen['train'])}, val={len(chosen['val'])}, seed={SEED}")
 
 
 if __name__ == "__main__":

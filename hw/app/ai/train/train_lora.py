@@ -2,10 +2,13 @@
 """Train the StormEye LoRA adapter on Qwen/Qwen3-VL-2B-Instruct within the 60-minute `train` phase.
 
 Real run (rented node, 1 or 2 GPUs; DDP via torchrun):
-    torchrun --nproc_per_node 2 ai/train/train_lora.py --data-dir ~/hw/results/train --output ~/hw/results/train
+    torchrun --nproc_per_node 2 ai/train/train_lora.py --data-dir ~/hw/data --output ~/hw/results/train
 
 Dry run (CPU, no model weights; checks data pipeline, target JSON and the time guard):
     NONCE=... python3 ai/train/train_lora.py --dry-run --limit 8
+CPU smoke test of the real loop (real model, 2 optimizer steps, tiny subset; never for the real run):
+    NONCE=... python3 ai/train/train_lora.py --device cpu --max-steps 2 --limit 4 --val-limit 2 \
+        --per-device-batch-size 1 --grad-accum 1 --val-batch-size 1 --num-workers 0 --output /tmp/smoke
 
 Outputs in --output: train-log.csv (every optimizer step) · val-log.csv (every epoch) · train-config.json ·
 curves.png · model-card.json · weights/adapter/ + weights/adapter.tar.gz (selected by validation only).
@@ -34,7 +37,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 try:
-    from common import APP_ROOT, NONCE, ORDER, SEED, SUMMARY_TEMPLATES, summary_for
+    from common import APP_ROOT, DATA_ROOT, NONCE, ORDER, RESULTS_ROOT, SEED, SUMMARY_TEMPLATES, summary_for
 except RuntimeError as nonce_error:  # common.py rejects nonces that are not 12 characters long
     if "--dry-run" not in sys.argv or not os.environ.get("NONCE", "").strip():
         raise
@@ -52,6 +55,7 @@ except RuntimeError as nonce_error:  # common.py rejects nonces that are not 12 
     exec(compile(_src, "common.py", "exec"), _common.__dict__)
     sys.modules["common"] = _common
     ORDER, SUMMARY_TEMPLATES, summary_for = _common.ORDER, _common.SUMMARY_TEMPLATES, _common.summary_for
+    DATA_ROOT, RESULTS_ROOT = _common.DATA_ROOT, _common.RESULTS_ROOT
     print(f"[dry-run] NONCE {NONCE!r} is not 12 chars; SEED computed with the common.py formula", file=sys.stderr)
 
 BASE_MODEL = "Qwen/Qwen3-VL-2B-Instruct"
@@ -67,8 +71,10 @@ DEFAULT_CONFIG = {
     "lora_dropout": 0.05,
     "epochs": 2,
     "batch_size": 16,  # global optimizer batch = per_device_batch_size × gpus × grad_accum
-    "per_device_batch_size": 8,
-    "grad_accum": 1,
+    # 4 × 2 GPUs × 2 = 16. Per-device 8 without gradient checkpointing needs ~22-24 GB (seq ≈ 550 tokens incl.
+    # 196 image tokens + Thai system prompt; logits over a 152k vocab) and can OOM on 24 GB cards.
+    "per_device_batch_size": 4,
+    "grad_accum": 2,
     "learning_rate": 1e-4,
     "warmup_ratio": 0.03,
     "image_size": 448,  # 128×128 source images upscaled (bicubic) before training and serving
@@ -106,6 +112,23 @@ def image_png_bytes(path: Path, image_size: int) -> bytes:
     buf = io.BytesIO()
     load_image(path, image_size).save(buf, format="PNG")
     return buf.getvalue()
+
+
+def image_data_url(path: Path, image_size: int) -> str:
+    """The image exactly as every caller sends it: RGB, bicubic to image_size², lossless PNG, base64."""
+    import base64
+
+    return "data:image/png;base64," + base64.b64encode(image_png_bytes(path, image_size)).decode("ascii")
+
+
+def request_messages(system_prompt: str, data_url: str) -> list[dict]:
+    """OpenAI chat messages used by eval_val.py, eval_hidden.py, loadgen.py and the web Dispatcher
+    (web/dispatcher/index.ts requestBody): system prompt, then [image, USER_TEXT] — same order as training."""
+    return [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": [{"type": "image_url", "image_url": {"url": data_url}},
+                                     {"type": "text", "text": USER_TEXT}]},
+    ]
 
 
 def read_system_prompt(data_dir: Path) -> str:
@@ -600,10 +623,15 @@ def train(args) -> int:
     rank = int(os.environ.get("RANK", "0"))
     local_rank = int(os.environ.get("LOCAL_RANK", "0"))
     distributed = world_size > 1
+    on_cuda = args.device == "cuda"
     if distributed:
-        dist.init_process_group("nccl")
-    torch.cuda.set_device(local_rank)
-    device = torch.device("cuda", local_rank)
+        dist.init_process_group("nccl" if on_cuda else "gloo")
+    if on_cuda:
+        torch.cuda.set_device(local_rank)
+        device = torch.device("cuda", local_rank)
+    else:  # CPU smoke test only (--device cpu --max-steps 2); never used for the real run
+        device = torch.device("cpu")
+    amp_device = "cuda" if on_cuda else "cpu"
     is_main = rank == 0
 
     def log(msg: str) -> None:
@@ -622,7 +650,8 @@ def train(args) -> int:
     random.seed(SEED)
     np.random.seed(SEED % (2**32))
     torch.manual_seed(SEED)
-    torch.cuda.manual_seed_all(SEED)
+    if on_cuda:
+        torch.cuda.manual_seed_all(SEED)
     set_seed(SEED)
 
     out_dir = args.output.resolve()
@@ -734,11 +763,17 @@ def train(args) -> int:
             dist.all_reduce(t)
         return t.tolist()
 
-    def stop_now() -> bool:
-        flag = torch.tensor([1 if guard.should_stop() else 0], device=device)
+    def rank0_decides(value: bool) -> bool:
+        flag = torch.tensor([1 if value else 0], device=device)
         if distributed:
-            dist.broadcast(flag, src=0)  # rank 0 decides so all ranks stop at the same step
+            dist.broadcast(flag, src=0)  # rank 0 decides so all ranks take the same branch (no NCCL hang)
         return bool(flag.item())
+
+    def stop_now() -> bool:
+        if args.max_steps is not None and step >= args.max_steps:
+            guard.stop_reason = guard.stop_reason or f"--max-steps {args.max_steps} reached (smoke test)"
+            return rank0_decides(True)
+        return rank0_decides(guard.should_stop())
 
     @torch.no_grad()
     def validate() -> tuple[float, float]:
@@ -746,7 +781,7 @@ def train(args) -> int:
         loss_sum = tok_sum = tp = fp = fn = 0.0
         for batch in val_loader:
             inputs = model_inputs(batch)
-            with torch.autocast("cuda", dtype=torch.bfloat16):
+            with torch.autocast(amp_device, dtype=torch.bfloat16):
                 out = core(**inputs)
             logits = out.logits  # bf16; only the target rows are upcast to keep memory small
             shift_labels = inputs["labels"][:, 1:]
@@ -785,7 +820,7 @@ def train(args) -> int:
             inputs = model_inputs(batch)
             sync = (micro + 1) % cfg["grad_accum"] == 0
             ctx = model.no_sync() if distributed and not sync else _nullcontext()
-            with ctx, torch.autocast("cuda", dtype=torch.bfloat16):
+            with ctx, torch.autocast(amp_device, dtype=torch.bfloat16):
                 loss = model(**inputs).loss / cfg["grad_accum"]
                 loss.backward()
             accum_loss += loss.item()
@@ -803,14 +838,14 @@ def train(args) -> int:
                 train_log.write({"tag": student_tag(), "ts_utc": utc_now(), "step": step,
                                  "epoch": f"{step / steps_per_epoch:.4f}", "train_loss": f"{mean_loss:.5f}",
                                  "lr": f"{scheduler.get_last_lr()[0]:.3e}",
-                                 "gpu_mem_mb": int(torch.cuda.max_memory_allocated(device) / 2**20)})
+                                 "gpu_mem_mb": int(torch.cuda.max_memory_allocated(device) / 2**20) if on_cuda else 0})
             accum_loss, micro = 0.0, 0
             t_step = time.monotonic()
 
         if stopped and step == epoch_start_step:  # stopped before any step of this epoch: nothing new
             log(guard.stop_reason or "stopped by time guard")
             break
-        if step == 0 or not guard.can_validate():
+        if step == 0 or not rank0_decides(guard.can_validate()):
             log("skipping validation: not enough time left")
             break
         t_val = time.monotonic()
@@ -862,8 +897,10 @@ class _nullcontext:
 
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--data-dir", type=Path, default=None, help="folder with split.json, images/, prompt.md (prepare_data.py output)")
-    p.add_argument("--output", type=Path, default=None, help="results folder (default results/train; dry-run: results/train-dryrun)")
+    p.add_argument("--data-dir", type=Path, default=None,
+                   help="folder with split.json, images/, prompt.md (prepare_data.py --data-dir; default ~/hw/data)")
+    p.add_argument("--output", type=Path, default=None,
+                   help="results folder (default ~/hw/results/train; --dry-run: ~/hw/results/train-dryrun)")
     p.add_argument("--model", default=BASE_MODEL)
     p.add_argument("--config", default=None, help="JSON file overriding DEFAULT_CONFIG")
     p.add_argument("--lora-rank", dest="lora_rank", type=int, default=None)
@@ -884,11 +921,15 @@ def parse_args(argv=None):
                    help=f"soft budget for the whole run incl. loading/val/save (capped at {TIME_LIMIT_MAX_MIN})")
     p.add_argument("--hard-limit-min", type=float, default=58.0, help="watchdog kills the run at this point (< 60)")
     p.add_argument("--dry-run", action="store_true", help="CPU smoke test without model weights")
+    p.add_argument("--device", choices=("cuda", "cpu"), default="cuda", help="cpu = smoke test of the real loop only")
+    p.add_argument("--max-steps", type=int, default=None, help="smoke test: stop after N optimizer steps (default: no cap)")
     p.add_argument("--dry-run-step-seconds", type=float, default=300.0, help="virtual seconds per step in --dry-run")
     p.add_argument("--tokenizer", default=None, help="dry-run: optional local tokenizer path to count target tokens")
     args = p.parse_args(argv)
     if args.output is None:
-        args.output = APP_ROOT / "results" / ("train-dryrun" if args.dry_run else "train")
+        args.output = RESULTS_ROOT / ("train-dryrun" if args.dry_run else "train")
+    if args.data_dir is None and not args.dry_run:
+        args.data_dir = DATA_ROOT
     args.time_budget_min = min(args.time_budget_min, TIME_LIMIT_MAX_MIN)
     args.hard_limit_min = min(args.hard_limit_min, TIME_LIMIT_MAX_MIN + 1.0)
     return args

@@ -1,0 +1,11 @@
+[2026-12-12T16:32:53.109Z] loading Qwen/Qwen3-VL-2B-Instruct on 1 GPU(s); SEED=3464132331; train=4 val=2
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights:  13%|█▎        | 82/625 [00:00<00:00, 815.24it/s]Loading weights:  28%|██▊       | 172/625 [00:00<00:00, 862.26it/s]Loading weights:  41%|████▏     | 259/625 [00:00<00:00, 854.15it/s]Loading weights:  56%|█████▌    | 348/625 [00:00<00:00, 867.54it/s]Loading weights:  78%|███████▊  | 486/625 [00:00<00:00, 1050.97it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 1228.94it/s]
+trainable params: 17,432,576 || all params: 2,144,964,608 || trainable%: 0.8127
+[2026-12-12T16:32:54.679Z] start training: 8 planned steps, budget 52.0 min
+/usr/local/lib/python3.11/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen3-VL-2B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+[2026-12-12T16:33:47.170Z] epoch 1: step 2 val_loss 0.7184 val f1_damaged 0.0000 -> epoch-1
+[2026-12-12T16:33:47.170Z] --max-steps 2 reached (smoke test)
+[2026-12-12T16:33:51.527Z] done in 1.0 min; selected epoch-1 (step 2, val f1_damaged 0.0000)
+EXIT=0

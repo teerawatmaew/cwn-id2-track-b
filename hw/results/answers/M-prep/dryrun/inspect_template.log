@@ -1,0 +1,12 @@
+=== prompt_text (repr tail) ===
+ 'นึ่งประโยค อธิบายสิ่งที่เห็นอย่างกระชับ ห้ามใส่ตัวเลขความมั่นใจหรือข้อความนอก JSON<|im_end|>\n<|im_start|>user\n<|vision_start|><|image_pad|><|vision_end|>ประเมินภาพนี้ ตอบ JSON {"label": "damaged|undamaged", "summary_th": "..."}<|im_end|>\n<|im_start|>assistant\n'
+has <think>: False | vision tokens: 1 1
+asst ids [151644, 77091, 198] | damaged toks ['{"', 'label', '":', ' "', 'dam', 'aged'] | undamaged toks ['{"', 'label', '":', ' "', 'und', 'amaged'] | k 4
+batch keys ['input_ids', 'attention_mask', 'mm_token_type_ids', 'pixel_values', 'image_grid_thw'] input_ids (4, 462) pixel_values (3136, 1536) grid [[1, 28, 28], [1, 28, 28], [1, 28, 28], [1, 28, 28]]
+image tokens per sample: [196, 196, 196, 196]
+row 0: seq 462, loss tokens 37, prefix_ok True, label tok at pos 429 = 'dam', target = '{"label": "damaged", "summary_th": "ภาพแสดงพื้นที่อาคารที่ได้รับความเสียหายจากพายุ"}<|im_end|>'
+row 1: seq 457, loss tokens 32, prefix_ok True, label tok at pos 429 = 'und', target = '{"label": "undamaged", "summary_th": "ภาพแสดงพื้นที่อาคารที่ยังคงสภาพปกติ"}<|im_end|>'
+row 2: seq 454, loss tokens 29, prefix_ok True, label tok at pos 429 = 'dam', target = '{"label": "damaged", "summary_th": "พบอาคารที่มีร่องรอยความเสียหายในภาพ"}<|im_end|>'
+row 3: seq 459, loss tokens 34, prefix_ok True, label tok at pos 429 = 'und', target = '{"label": "undamaged", "summary_th": "ไม่พบร่องรอยความเสียหายชัดเจนในบริเวณอาคาร"}<|im_end|>'
+OpenAI-shaped messages render identical prompt: True
+system prompt tokens: 190 | target max tokens: 39

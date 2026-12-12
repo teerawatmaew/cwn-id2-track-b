@@ -6,8 +6,12 @@ import hashlib
 import os
 from pathlib import Path
 
-APP_ROOT = Path(__file__).resolve().parents[2]
-NONCE_FILE = APP_ROOT / "hw" / "nonce.txt"
+APP_ROOT = Path(__file__).resolve().parents[2]  # hw/app
+NONCE_FILE = APP_ROOT.parent / "nonce.txt"  # hw/nonce.txt (optional; NONCE env wins)
+# Rental layout (README "ระบบหลักฐาน"): results are written live under ~/hw/results; the dataset images live
+# outside it (~/hw/data) so the recorder does not hash 4,500 images and they are never committed.
+RESULTS_ROOT = Path(os.environ.get("HW_RESULTS", "~/hw/results")).expanduser()
+DATA_ROOT = Path(os.environ.get("HW_DATA", "~/hw/data")).expanduser()
 
 
 def get_nonce() -> str:

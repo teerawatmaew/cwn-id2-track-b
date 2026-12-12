@@ -1,0 +1,7 @@
+== print c1
+CUDA_VISIBLE_DEVICES=0 vllm serve Qwen/Qwen3-VL-2B-Instruct --host 127.0.0.1 --port 8001 --served-model-name base --enable-lora --max-loras 1 --max-lora-rank 16 --lora-modules stormeye=/work/out/train-dryrun/weights/adapter --max-num-seqs 1 --gpu-memory-utilization 0.90 --max-model-len 4096 --limit-mm-per-prompt \{\"image\":1\,\"video\":0\}
+== print c2
+CUDA_VISIBLE_DEVICES=0 vllm serve Qwen/Qwen3-VL-2B-Instruct --host 127.0.0.1 --port 8001 --served-model-name base --enable-lora --max-loras 1 --max-lora-rank 16 --lora-modules stormeye=/work/out/train-dryrun/weights/adapter --max-num-seqs 256 --gpu-memory-utilization 0.90 --max-model-len 4096 --limit-mm-per-prompt \{\"image\":1\,\"video\":0\}
+== print c3
+CUDA_VISIBLE_DEVICES=0 vllm serve Qwen/Qwen3-VL-2B-Instruct --host 127.0.0.1 --port 8001 --served-model-name base --enable-lora --max-loras 1 --max-lora-rank 16 --lora-modules stormeye=/work/out/train-dryrun/weights/adapter --max-num-seqs 256 --gpu-memory-utilization 0.90 --max-model-len 4096 --limit-mm-per-prompt \{\"image\":1\,\"video\":0\}
+CUDA_VISIBLE_DEVICES=1 vllm serve Qwen/Qwen3-VL-2B-Instruct --host 127.0.0.1 --port 8002 --served-model-name base --enable-lora --max-loras 1 --max-lora-rank 16 --lora-modules stormeye=/work/out/train-dryrun/weights/adapter --max-num-seqs 256 --gpu-memory-utilization 0.90 --max-model-len 4096 --limit-mm-per-prompt \{\"image\":1\,\"video\":0\}

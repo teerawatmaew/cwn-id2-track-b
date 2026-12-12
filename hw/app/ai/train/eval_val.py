@@ -2,7 +2,8 @@
 """Score the 500-image validation split through vLLM behind NGINX, for the baseline and the trained adapter.
 
     AI_API_KEY=... python3 ai/train/eval_val.py --base-url http://127.0.0.1:8080 \
-        --data-dir ~/hw/results/train --output ~/hw/results/train/val_predictions.jsonl
+        --data-dir ~/hw/data --train-config ~/hw/results/train/train-config.json \
+        --output ~/hw/results/train/val_predictions.jsonl            # these are also the defaults
 
 One request per image per model (no rotation/flip/averaging): system prompt from prompt.md, image upscaled to
 image_size from train-config.json, temperature 0, max_tokens 128, logprobs + top_logprobs 1. Each line follows
@@ -147,17 +148,13 @@ def iso_ms(ts: float) -> str:
 
 
 def call_one(args, tag: str, system_prompt: str, image_size: int, item: dict, model: str) -> dict:
-    from train_lora import USER_TEXT, MAX_TOKENS, image_png_bytes
+    from train_lora import MAX_TOKENS, image_data_url, request_messages
 
-    data_url = "data:image/png;base64," + base64.b64encode(image_png_bytes(Path(item["image_path"]), image_size)).decode()
+    data_url = image_data_url(Path(item["image_path"]), image_size)
     body = {
         "model": MODELS[model], "temperature": 0, "max_tokens": MAX_TOKENS, "logprobs": True, "top_logprobs": 1,
         "stream": False,
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": [{"type": "image_url", "image_url": {"url": data_url}},
-                                         {"type": "text", "text": USER_TEXT}]},
-        ],
+        "messages": request_messages(system_prompt, data_url),
     }
     req = urllib.request.Request(args.base_url.rstrip("/") + "/v1/chat/completions", data=json.dumps(body).encode(),
                                  method="POST", headers={"Content-Type": "application/json",
@@ -171,6 +168,8 @@ def call_one(args, tag: str, system_prompt: str, image_size: int, item: dict, mo
             row["request_id"] = resp.headers.get("X-Request-Id")
             row["x_upstream"] = resp.headers.get("X-Upstream")
             payload = json.loads(resp.read().decode("utf-8"))
+        if time.time() - t_send > args.timeout:  # whole reply later than 60 s counts as a timeout
+            status, payload, error = 0, None, f"timeout: reply after {time.time() - t_send:.1f} s"
     except urllib.error.HTTPError as exc:
         status = exc.code
         row["request_id"] = exc.headers.get("X-Request-Id")
@@ -273,11 +272,11 @@ def main(argv=None) -> int:
         rows = [json.loads(line) for line in args.metrics_only.read_text(encoding="utf-8").splitlines() if line.strip()]
         report(rows, args.metrics_out)
         return 0
-    if args.data_dir is None:
-        from train_lora import APP_ROOT
+    from common import DATA_ROOT, RESULTS_ROOT
 
-        args.data_dir = APP_ROOT / "results" / "train"
-    args.output = args.output or args.data_dir / "val_predictions.jsonl"
+    args.data_dir = args.data_dir or DATA_ROOT
+    args.train_config = args.train_config or RESULTS_ROOT / "train" / "train-config.json"
+    args.output = args.output or RESULTS_ROOT / "train" / "val_predictions.jsonl"
     return run(args)
 
 

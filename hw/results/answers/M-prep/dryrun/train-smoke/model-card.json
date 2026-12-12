@@ -1,0 +1,13 @@
+{
+  "tag": "hw-2b-dryrun",
+  "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "train_seconds": 59.0,
+  "best_epoch": 1,
+  "files": [
+    {
+      "name": "adapter.tar.gz",
+      "sha256": "b07b0fd4bd926e93e696c12c148700d6faed3a06cb0c119029649dccf4acee90",
+      "bytes": 62614582
+    }
+  ]
+}

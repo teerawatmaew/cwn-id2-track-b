@@ -1,0 +1,33 @@
+== stop-rule test (SLO forced to fail, levels 1,2,4 -> must stop after 2; runs auto-numbered 2)
+{"n": 1, "run": 2, "requests": 14, "errors": 0, "error_rate_pct": 0.0, "throughput_rps": 3.5, "ttft_p95_ms": 45.0, "speed_p5_tps": 117.3913, "tokens_per_s": 104.0, "pass": false, "config": "c3", "level_start": "2026-12-12T16:37:36.979Z", "all_requests": 21}
+{"n": 2, "run": 2, "requests": 28, "errors": 0, "error_rate_pct": 0.0, "throughput_rps": 7.0, "ttft_p95_ms": 46.0, "speed_p5_tps": 114.5038, "tokens_per_s": 208.0, "pass": false, "config": "c3", "level_start": "2026-12-12T16:37:43.037Z", "all_requests": 42}
+Stopping after two consecutive failed SLO levels
+== failover (real 90 s timeline, capacity 4 -> N_f 2)
+[failover] t0 2026-12-12T16:37:50.969Z · 2 users · run 1
+[2026-12-12T16:38:23.988Z] stopped :8002 (process group 1908)
+[failover] stopped 127.0.0.1:8002 at 2026-12-12T16:38:20.968Z (t+33.0 s)
+[2026-12-12T16:39:21Z] GPU 1 :8002 max-num-seqs 256
+ready :8002 after 4 s · models: base,stormeye
+{
+  "n_users": 2,
+  "requests_0_30": 210,
+  "errors_0_30": 0,
+  "stream_broken_0_30": 0,
+  "requests_30_40": 68,
+  "errors_30_40": 0,
+  "stream_broken_30_40": 0,
+  "requests_40_90": 341,
+  "errors_40_90": 0,
+  "stream_broken_40_90": 0,
+  "pass": true
+}
+{
+  "tag": "hw-2b-dryrun",
+  "t0_utc": "2026-12-12T16:37:50.969Z",
+  "stop_utc": "2026-12-12T16:38:20.968Z",
+  "restart_utc": "2026-12-12T16:39:21.210Z",
+  "stopped_upstreams": [
+    "127.0.0.1:8002"
+  ],
+  "n_users": 2
+}

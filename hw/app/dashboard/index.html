@@ -1,33 +1,72 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StormEye · Live Training</title>
+<meta charset="utf-8"><meta name="viewport" content="width=1280,initial-scale=1">
+<title>StormEye · Live Training Dashboard</title>
 <style>
-:root{color-scheme:dark;--bg:#080e18;--panel:#111b2a;--line:#24364b;--muted:#91a4bb;--cyan:#54d8e8;--green:#70e0ac;--orange:#ffbb70;--red:#ff7785}
-*{box-sizing:border-box}html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--bg);color:#eef5ff;font:15px/1.4 Inter,ui-sans-serif,system-ui,"Noto Sans Thai",sans-serif}
-main{width:1280px;height:720px;padding:24px 30px;display:grid;grid-template-rows:68px 94px 1fr 24px;gap:16px;background:radial-gradient(ellipse at 10% 0%,#123044 0,transparent 43%),var(--bg)}
-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,#55dbe5,#3586db);display:grid;place-items:center;color:#071321;font-size:21px;font-weight:900}.title{font-size:23px;font-weight:750;letter-spacing:.2px}.subtitle{font-size:12px;color:var(--muted)}.live{color:var(--green);font-size:13px;font-weight:700;letter-spacing:1.5px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 12px var(--green)}
-.summary{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px}.card,.panel{background:linear-gradient(155deg,#142236,#101927);border:1px solid var(--line);border-radius:14px}.card{padding:15px 19px;display:flex;flex-direction:column;justify-content:center}.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.value{font-size:23px;font-weight:720;margin-top:5px}.tag{font-variant-numeric:tabular-nums;letter-spacing:.35px}.phase{color:var(--cyan);text-transform:uppercase}.loss{color:var(--orange);font-variant-numeric:tabular-nums}
-.content{display:grid;grid-template-columns:1fr 360px;gap:16px;min-height:0}.panel{padding:17px 19px;min-height:0}.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.paneltitle{font-size:15px;font-weight:700}.hint{color:var(--muted);font-size:11px}.chart{height:calc(100% - 31px);width:100%;display:block}.gpu-list{display:grid;grid-template-rows:1fr 1fr;gap:12px;height:calc(100% - 31px)}.gpu{border:1px solid #293c52;background:#0e1724;border-radius:12px;padding:15px 16px;display:flex;flex-direction:column;justify-content:space-between}.gpu-top{display:flex;justify-content:space-between;gap:10px}.gpu-name{font-weight:700}.gpu-id{color:var(--cyan);font-size:12px}.util{font-size:22px;font-weight:750;color:var(--green);font-variant-numeric:tabular-nums}.bar{height:7px;background:#263549;border-radius:9px;overflow:hidden;margin:7px 0 5px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#3cbccf,#70e0ac);border-radius:9px;transition:width .4s}.memrow{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.empty{color:var(--muted);font-size:13px;align-self:center;text-align:center;padding:20px}.foot{color:#73869d;font-size:11px;display:flex;justify-content:space-between;align-items:center;padding:0 3px}
+:root{color-scheme:dark;--bg:#0b111b;--panel:#121b29;--line:#24354a;--muted:#93a5bb;--ink:#eef4fb;--train:#54d8e8;--val:#ffb36b;--metric:#8be3a5;--bad:#ff7785}
+*{box-sizing:border-box}html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--bg);color:var(--ink);font:13px/1.35 Inter,ui-sans-serif,system-ui,"Noto Sans Thai",sans-serif}
+main{width:1280px;height:720px;padding:12px 16px;display:grid;grid-template-rows:44px 1fr;gap:10px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.title{font-size:18px;font-weight:700}.title span{color:var(--muted);font-weight:500;font-size:13px;margin-left:8px}
+.corner{display:flex;gap:16px;align-items:baseline;font-variant-numeric:tabular-nums}.corner b{font-weight:600}.k{color:var(--muted);font-size:11px;margin-right:4px}
+#clock{font-size:17px;font-weight:700}#phase{color:var(--train);text-transform:uppercase;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;min-height:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:0;display:flex;flex-direction:column}
+.ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.pt{font-weight:700;font-size:14px}.hint{color:var(--muted);font-size:11px}
+#vastbox{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#0a0f17;border-radius:6px;overflow:hidden}
+#vast{max-width:100%;max-height:100%;display:none}#vastph{color:var(--muted);text-align:center;padding:12px}
+.gpus{flex:1;display:grid;grid-template-rows:1fr 1fr;gap:8px}.gpu{border:1px solid #2a3c52;border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.row{display:flex;justify-content:space-between}.util{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:#263548;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--train)}.bar.mem i{background:var(--val)}
+canvas{flex:1;min-height:0;width:100%}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500;font-size:11px}
+.prog{height:6px;background:#263548;border-radius:3px;overflow:hidden;margin-top:3px}.prog i{display:block;height:100%;background:var(--metric)}
+.err{color:var(--bad)}.muted{color:var(--muted)}
 </style></head>
 <body><main>
-<header><div class="brand"><div class="mark">S</div><div><div class="title">StormEye <span style="color:var(--cyan)">Training Monitor</span></div><div class="subtitle">Live model training · Qwen3-VL-2B-Instruct · LoRA</div></div></div><div class="live"><span class="dot"></span>LIVE</div></header>
-<section class="summary"><div class="card"><div class="label">Student machine</div><div id="tag" class="value tag">Loading…</div></div><div class="card"><div class="label">Current phase</div><div id="phase" class="value phase">TRAIN</div></div><div class="card"><div class="label">Latest loss <span id="loss-kind" class="hint">· train</span></div><div id="loss" class="value loss">—</div></div></section>
-<section class="content"><div class="panel"><div class="panelhead"><div class="paneltitle">Training &amp; validation loss</div><div class="hint">from train-log.csv · val-log.csv</div></div><canvas id="chart" class="chart" aria-label="Loss graph"></canvas></div><div class="panel"><div class="panelhead"><div class="paneltitle">GPU telemetry</div><div class="hint">nvidia-smi · live</div></div><div id="gpus" class="gpu-list"><div class="empty">Waiting for GPU telemetry…</div></div></div></section>
-<footer class="foot"><span>StormEye · Live Training Dashboard</span><span id="updated">Waiting for first update</span></footer>
+<header>
+  <div class="title">StormEye · Live Training Dashboard<span>Qwen3-VL-2B-Instruct + LoRA · <b id="tag">…</b></span></div>
+  <div class="corner"><span><span class="k">UTC</span><b id="clock">--:--:--</b></span><span><span class="k">nonce</span><b id="nonce">…</b></span>
+    <span><span class="k">evidence</span><b id="sha">…</b></span><span><span class="k">phase</span><b id="phase">…</b></span></div>
+</header>
+<section class="grid">
+  <div class="panel"><div class="ph"><span class="pt">1 · Vast.ai Instances</span><span class="hint" id="vastts">captured on our machine (email, balance, API key blurred)</span></div>
+    <div id="vastbox"><img id="vast" alt="Vast.ai instances page"><div id="vastph">Waiting for the Vast.ai screenshot from capture.js…</div></div></div>
+  <div class="panel"><div class="ph"><span class="pt">2 · nvidia-smi</span><span class="hint" id="gpuhint">rented machine · every 2 s</span></div><div class="gpus" id="gpus"></div></div>
+  <div class="panel"><div class="ph"><span class="pt">3 · Train loss · Val loss · Val f1_damaged</span><span class="hint" id="losshint">train-log.csv · val-log.csv</span></div><canvas id="chart"></canvas></div>
+  <div class="panel"><div class="ph"><span class="pt">4 · Eval progress</span><span class="hint">val_predictions · baseline_predictions · predictions</span></div>
+    <table><thead><tr><th>file / model</th><th>answered / total</th><th>errors</th><th>answers per upstream</th></tr></thead><tbody id="evalrows"><tr><td colspan="4" class="muted">No eval file yet.</td></tr></tbody></table></div>
+</section>
 </main><script>
 const $=id=>document.getElementById(id),num=v=>{const n=Number(v);return Number.isFinite(n)?n:null};
-function draw(train,val){const c=$("chart"),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;const x=c.getContext('2d');x.scale(d,d);const w=r.width,h=r.height,p={l:52,r:16,t:12,b:32},cw=w-p.l-p.r,ch=h-p.t-p.b;
- x.clearRect(0,0,w,h);const series=[{rows:train,key:'train_loss',color:'#54d8e8',name:'Train'},{rows:val,key:'val_loss',color:'#ffbb70',name:'Validation'}].map(s=>({...s,pts:s.rows.map(a=>({x:num(a.step)||num(a.epoch),y:num(a[s.key])})).filter(a=>a.x!==null&&a.y!==null)}));
- const all=series.flatMap(s=>s.pts);if(!all.length){x.fillStyle='#91a4bb';x.font='14px system-ui';x.fillText('Loss data will appear when training logs are written.',p.l+12,h/2);return}
- let xmin=Math.min(...all.map(a=>a.x)),xmax=Math.max(...all.map(a=>a.x)),ymin=Math.min(...all.map(a=>a.y)),ymax=Math.max(...all.map(a=>a.y));if(xmin===xmax)xmax=xmin+1;if(ymin===ymax){ymin=Math.max(0,ymin-.1);ymax+=.1}const yp=(ymax-ymin)*.12;ymin=Math.max(0,ymin-yp);ymax+=yp;
- x.font='11px system-ui';x.strokeStyle='#26364a';x.fillStyle='#91a4bb';x.lineWidth=1;for(let i=0;i<=4;i++){let yy=p.t+ch*i/4,v=ymax-(ymax-ymin)*i/4;x.beginPath();x.moveTo(p.l,yy);x.lineTo(w-p.r,yy);x.stroke();x.fillText(v.toFixed(3),2,yy+4)}
- x.fillText('step',w/2,h-5);for(const s of series){if(!s.pts.length)continue;const stride=Math.max(1,Math.ceil(s.pts.length/500));x.beginPath();s.pts.filter((_,i)=>i%stride===0||i===s.pts.length-1).forEach((a,i)=>{let xx=p.l+(a.x-xmin)/(xmax-xmin)*cw,yy=p.t+(ymax-a.y)/(ymax-ymin)*ch;i?x.lineTo(xx,yy):x.moveTo(xx,yy)});x.strokeStyle=s.color;x.lineWidth=2.5;x.stroke()}
- let lx=p.l;for(const s of series){x.fillStyle=s.color;x.fillRect(lx,p.t,12,3);x.fillStyle='#c3d0df';x.fillText(s.name,lx+17,p.t+5);lx+=76}
-}
-function safeText(node,value){node.textContent=String(value)}
-function renderGpus(devices){const box=$("gpus");box.replaceChildren();for(let i=0;i<2;i++){const g=devices[i];if(!g){const e=document.createElement('div');e.className='gpu empty';e.textContent=`GPU ${i}: not detected`;box.append(e);continue}const card=document.createElement('div');card.className='gpu';const pct=Math.max(0,Math.min(100,Number(g.util)||0)),mem=Math.max(0,Number(g.used)||0),total=Math.max(0,Number(g.total)||0);card.innerHTML=`<div class="gpu-top"><div><div class="gpu-id">GPU ${i}</div><div class="gpu-name"></div></div><div class="util"></div></div><div><div class="bar"><i></i></div><div class="memrow"><span>VRAM</span><span class="mem"></span></div></div>`;card.querySelector('.gpu-name').textContent=g.name||'NVIDIA GPU';card.querySelector('.util').textContent=`${pct}%`;card.querySelector('.bar i').style.width=`${pct}%`;card.querySelector('.mem').textContent=`${mem.toLocaleString()} / ${total.toLocaleString()} MiB`;box.append(card)}}
-async function refresh(){try{const response=await fetch('/api/status',{cache:'no-store'});if(!response.ok)throw Error(response.status);const data=await response.json();safeText($('tag'),data.tag||'unavailable');safeText($('phase'),data.phase||'train');const train=data.train||[],val=data.validation||[],lastTrain=train.at(-1),lastVal=val.at(-1),value=lastTrain?.train_loss,kind='train';const shown=value??lastVal?.val_loss;safeText($('loss'),shown==null?'—':Number(shown).toFixed(5));safeText($('loss-kind'),shown==null?'· waiting':`· ${value==null?'validation':'train'}`);draw(train,val);renderGpus(data.gpus||[]);safeText($('updated'),`Updated ${new Date(data.updated).toLocaleTimeString()}`)}catch(e){safeText($('updated'),'Dashboard data temporarily unavailable')}}
-refresh();setInterval(refresh,2000);window.addEventListener('resize',refresh);
+let offset=0;
+function tick(){const d=new Date(Date.now()+offset);$('clock').textContent=d.toISOString().slice(11,19)}
+setInterval(tick,250);
+function bar(cls,pct){return `<div class="bar ${cls}"><i style="width:${Math.max(0,Math.min(100,pct))}%"></i></div>`}
+function gpus(list){const box=$('gpus');box.replaceChildren();for(let i=0;i<2;i++){const g=list.find(x=>x.index===i);const el=document.createElement('div');el.className='gpu';
+ if(!g){el.innerHTML=`<div class="muted">GPU ${i}: no data</div>`}else{const mp=g.total?100*g.used/g.total:0;
+ el.innerHTML=`<div class="row"><span><b>GPU ${i}</b> <span class="muted"></span></span><span class="util">${g.util}%</span></div>${bar('',g.util)}<div class="row muted"><span>memory</span><span>${g.used.toLocaleString()} / ${g.total.toLocaleString()} MiB</span></div>${bar('mem',mp)}`;
+ el.querySelector('.muted').textContent=g.name}box.append(el)}}
+function chart(train,val){const c=$('chart'),r=c.getBoundingClientRect();c.width=r.width;c.height=r.height;const x=c.getContext('2d'),w=r.width,h=r.height,p={l:44,r:44,t:18,b:22},cw=w-p.l-p.r,ch=h-p.t-p.b;
+ x.clearRect(0,0,w,h);const tl=train.map(a=>({s:num(a.step),y:num(a.train_loss)})).filter(a=>a.s!==null&&a.y!==null),vl=val.map(a=>({s:num(a.step),y:num(a.val_loss),m:num(a.val_metric)})).filter(a=>a.s!==null);
+ x.font='11px system-ui';if(!tl.length){x.fillStyle='#93a5bb';x.fillText('Waiting for train-log.csv …',p.l+8,h/2);return}
+ const smax=Math.max(...tl.map(a=>a.s),...vl.map(a=>a.s),1),ys=[...tl.map(a=>a.y),...vl.map(a=>a.y).filter(v=>v!==null)],ymax=Math.max(...ys)*1.08||1,X=s=>p.l+s/smax*cw,Y=v=>p.t+(1-v/ymax)*ch,M=v=>p.t+(1-v)*ch;
+ x.strokeStyle='#24354a';x.fillStyle='#93a5bb';for(let i=0;i<=4;i++){const yy=p.t+ch*i/4;x.beginPath();x.moveTo(p.l,yy);x.lineTo(w-p.r,yy);x.stroke();x.fillText((ymax*(1-i/4)).toFixed(2),4,yy+4);x.fillText((1-i/4).toFixed(2),w-p.r+6,yy+4)}
+ x.fillText('loss',4,10);x.fillText('f1',w-p.r+6,10);x.fillText(`step (max ${smax})`,w/2-30,h-4);
+ x.strokeStyle='#54d8e8';x.lineWidth=1.5;x.beginPath();tl.forEach((a,i)=>i?x.lineTo(X(a.s),Y(a.y)):x.moveTo(X(a.s),Y(a.y)));x.stroke();
+ const dots=(pts,f,col)=>{x.strokeStyle=col;x.fillStyle=col;x.lineWidth=2;x.beginPath();pts.forEach((a,i)=>i?x.lineTo(X(a.s),f(a)):x.moveTo(X(a.s),f(a)));x.stroke();pts.forEach(a=>{x.beginPath();x.arc(X(a.s),f(a),3.5,0,7);x.fill()})};
+ const vv=vl.filter(a=>a.y!==null),vm=vl.filter(a=>a.m!==null);if(vv.length)dots(vv,a=>Y(a.y),'#ffb36b');if(vm.length){dots(vm,a=>M(a.m),'#8be3a5');const last=vm.at(-1);x.fillStyle='#8be3a5';x.fillText(last.m.toFixed(3),X(last.s)-14,M(last.m)-8)}
+ let lx=p.l+6;for(const [n,col] of [['train loss','#54d8e8'],['val loss','#ffb36b'],['val f1_damaged','#8be3a5']]){x.fillStyle=col;x.fillRect(lx,4,12,3);x.fillStyle='#c9d6e4';x.fillText(n,lx+16,9);lx+=x.measureText(n).width+34}
+ const lt=tl.at(-1);$('losshint').textContent=`step ${lt.s} · train loss ${lt.y.toFixed(4)}`+(vv.length?` · val loss ${vv.at(-1).y.toFixed(4)}`:'')}
+function evalRows(rows){const tb=$('evalrows');if(!rows.length){tb.innerHTML='<tr><td colspan="4" class="muted">No eval file yet.</td></tr>';return}tb.replaceChildren();
+ for(const r of rows){const tr=document.createElement('tr');const pct=r.total?100*r.answered/r.total:0;
+  tr.innerHTML=`<td></td><td>${r.answered}${r.total?' / '+r.total:''}<div class="prog"><i style="width:${pct}%"></i></div></td><td class="${r.errors?'err':''}">${r.errors}</td><td></td>`;
+  tr.children[0].textContent=`${r.file} · ${r.model}`;tr.children[3].textContent=Object.entries(r.upstreams).map(([k,v])=>`${k} ${v}`).join(' · ');tb.append(tr)}}
+async function refresh(){try{const d=await (await fetch('/api/status',{cache:'no-store'})).json();offset=new Date(d.utc).getTime()-Date.now();tick();
+ $('tag').textContent=d.tag;$('nonce').textContent=d.nonce;$('sha').textContent=d.evidence_sha;$('phase').textContent=d.phase;gpus(d.gpus||[]);chart(d.train||[],d.validation||[]);evalRows(d.eval||[])}
+ catch(e){$('gpuhint').textContent='data temporarily unavailable'}}
+// capture.js calls this with the latest Vast.ai screenshot (data URL) before each frame.
+window.setVastShot=(url,when)=>new Promise(res=>{const img=$('vast');img.onload=()=>{img.style.display='block';$('vastph').style.display='none';res(true)};img.onerror=()=>res(false);img.src=url;$('vastts').textContent='Vast.ai captured '+when});
+refresh();setInterval(refresh,2000);
 </script></body></html>

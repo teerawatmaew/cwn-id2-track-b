@@ -1,0 +1,7 @@
+[2026-12-12T16:34:18Z] GPU 0 :8001 max-num-seqs 256
+[2026-12-12T16:34:18Z] GPU 1 :8002 max-num-seqs 256
+ready :8001 after 4 s · models: base,stormeye
+ready :8002 after 4 s · models: base,stormeye
+nginx: the configuration file /root/hw/run/nginx_active.conf syntax is ok
+nginx: configuration file /root/hw/run/nginx_active.conf test is successful
+nginx started with nginx.conf

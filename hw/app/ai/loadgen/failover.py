@@ -1,95 +1,104 @@
 #!/usr/bin/env python3
-"""Run a 90-second failover load, stopping GPU 1 at second 30."""
+"""Failover test on config c3 (README "Failover"): N_f closed-loop users for 90 s, no warm-up; second 0 = the
+moment the users start; at second 30 the whole GPU 1 group (vLLM on :8002) is stopped and stays down until 90 s.
+
+    NONCE=... STUDENT_TAG=hw-2b-<nonce6> AI_API_KEY=... python3 ai/loadgen/failover.py --capacity <c3 capacity> \
+        --manifest ~/hidden_eval/manifest.csv --images ~/hidden_eval \
+        --stop-command "bash ai/serve/start_vllm.sh kill 8002" \
+        --start-command "bash ai/serve/start_vllm.sh start-port 8002"
+
+The load runs in this process (loadgen.Runner/run_level), so t0_utc is exactly the failover level_start in
+loadgen_raw.jsonl (config "failover") and the stop is scheduled from that same clock.
+failover_timeline.json: tag · t0_utc · stop_utc · restart_utc · stopped_upstreams · n_users.
+"""
 
 from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
 import os
-import signal
 import subprocess
 import sys
+import threading
 import time
-from datetime import datetime, timezone
 from pathlib import Path
 
-APP_ROOT = Path(__file__).resolve().parents[2]
-NONCE_PATH = APP_ROOT / "hw" / "nonce.txt"
-LEVELS = (1, 2, 4, 8, 16, 32, 64, 128, 256, 512)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from loadgen import RESULTS_ROOT, Runner, iso, next_run, order_ids, read_nonce, run_level  # noqa: E402
 
 
-def now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
-
-
-def nonce() -> str:
-    value = os.getenv("NONCE", "").strip()
-    if not value and NONCE_PATH.is_file():
-        value = NONCE_PATH.read_text(encoding="utf-8").strip()
-    if not value:
-        raise RuntimeError("Set NONCE or provide hw/nonce.txt")
-    return value
+def write_json(path: Path, obj: dict) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--images", type=Path, required=True)
-    parser.add_argument("--raw", type=Path, default=APP_ROOT / "results" / "serving" / "loadgen_raw.jsonl")
-    parser.add_argument("--timeline", type=Path, default=APP_ROOT / "results" / "serving" / "failover_timeline.json")
-    parser.add_argument("--capacity", type=int, required=True, help="measured c3 capacity")
+    parser.add_argument("--raw", type=Path, default=RESULTS_ROOT / "serving" / "loadgen_raw.jsonl")
+    parser.add_argument("--timeline", type=Path, default=RESULTS_ROOT / "serving" / "failover_timeline.json")
+    parser.add_argument("--capacity", type=int, required=True, help="measured c3 capacity (summary.json c3.capacity)")
     parser.add_argument("--api", default="http://127.0.0.1:8080")
     parser.add_argument("--api-key", default=os.getenv("AI_API_KEY", "hw-mock-key"))
-    parser.add_argument("--stop-command", required=True, help="shell command to stop GPU 1 vLLM (port 8002)")
-    parser.add_argument("--start-command", help="optional shell command to start GPU 1 again after 90 seconds")
+    parser.add_argument("--model", default="stormeye")
+    parser.add_argument("--stop-command", required=True, help="shell command that stops the GPU 1 group (port 8002)")
+    parser.add_argument("--start-command", help="optional shell command run after the 90 s to start GPU 1 again")
+    parser.add_argument("--stopped-upstream", default="127.0.0.1:8002")
+    parser.add_argument("--duration", type=float, default=90.0, help="(dry run only) total seconds, default 90")
+    parser.add_argument("--stop-at", type=float, default=30.0, help="(dry run only) stop second, default 30")
+    parser.add_argument("--max-tokens", type=int, default=128)
     parser.add_argument("--timeout", type=float, default=60)
+    parser.add_argument("--image-size", type=int, default=None)
+    parser.add_argument("--train-config", type=Path, default=RESULTS_ROOT / "train" / "train-config.json")
     args = parser.parse_args()
-    n_users = max(1, args.capacity // 2)
-    stopped: list[str] = []
-    t0_wall, t0_mono = time.time(), time.monotonic()
-    timeline = {"tag": os.getenv("STUDENT_TAG", ""), "t0_utc": now_iso(),
-                "stop_utc": None, "restart_utc": None, "stopped_upstreams": stopped,
-                "n_users": n_users}
+    args.output = args.raw
+
+    n_users = max(1, args.capacity // 2)  # N_f = max(1, floor(capacity of c3 × 0.5))
+    with args.manifest.open(newline="", encoding="utf-8") as stream:
+        ids = order_ids([row["id"] for row in csv.DictReader(stream)], read_nonce())
+    runner = Runner(args, ids, args.images)  # images are encoded before second 0
+    run = next_run(args.raw, "failover", n_users)
+    timeline = {"tag": runner.tag, "t0_utc": None, "stop_utc": None, "restart_utc": None,
+                "stopped_upstreams": [], "n_users": n_users}
     args.timeline.parent.mkdir(parents=True, exist_ok=True)
-    # Start the specified CLI and inject a supervisor interrupt at t=30 +/- 2 sec.
-    command = [sys.executable, str(Path(__file__).with_name("loadgen.py")),
-        "--manifest", str(args.manifest), "--images", str(args.images), "--output", str(args.raw),
-        "--api", args.api, "--api-key", args.api_key, "--config", "failover",
-        "--levels", str(n_users), "--warmup", "0", "--duration", "90", "--timeout", str(args.timeout)]
-    process = subprocess.Popen(command)
-    try:
-        delay = max(0.0, 30.0 - (time.monotonic() - t0_mono))
-        time.sleep(delay)
+    stop_errors: list[str] = []
+
+    def stopper(level_start: float) -> None:
+        time.sleep(max(0.0, level_start + args.stop_at - time.time()))
+        timeline["stop_utc"] = iso(time.time())
         completed = subprocess.run(args.stop_command, shell=True, check=False)
         if completed.returncode:
-            raise RuntimeError(f"GPU 1 stop command exited {completed.returncode}")
-        timeline["stop_utc"] = now_iso()
-        # The assignment's GPU 1 endpoint is the 8002 replica.
-        stopped.append("127.0.0.1:8002")
-        args.timeline.write_text(json.dumps(timeline, indent=2) + "\n", encoding="utf-8")
-        remaining = max(0.0, 90.0 - (time.monotonic() - t0_mono))
-        time.sleep(remaining)
+            stop_errors.append(f"stop command exited {completed.returncode}")
+        timeline["stopped_upstreams"] = [args.stopped_upstream]
+        write_json(args.timeline, timeline)
+        print(f"[failover] stopped {args.stopped_upstream} at {timeline['stop_utc']} "
+              f"(t+{time.time() - level_start:.1f} s)", flush=True)
+
+    def on_start(level_start: float) -> None:
+        timeline["t0_utc"] = iso(level_start)
+        write_json(args.timeline, timeline)
+        print(f"[failover] t0 {timeline['t0_utc']} · {n_users} users · run {run}", flush=True)
+        threading.Thread(target=stopper, args=(level_start,), daemon=True).start()
+
+    try:
+        level_start, rows = run_level(runner, "failover", n_users, run, 0.0, args.duration, on_start=on_start)
     finally:
-        if process.poll() is None:
-            try:
-                # loadgen starts its own 90-second window just after the supervisor;
-                # let that measured window finish before using the interrupt fallback.
-                process.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                process.send_signal(signal.SIGINT)
-                try:
-                    process.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    process.kill()
-                    process.wait()
-        if args.start_command:
-            subprocess.run(args.start_command, shell=True, check=False)
-        timeline["restart_utc"] = now_iso()
-        args.timeline.write_text(json.dumps(timeline, indent=2) + "\n", encoding="utf-8")
-    if process.returncode not in (0, -signal.SIGINT):
-        raise SystemExit(process.returncode)
+        runner.close()
+    if args.start_command:
+        timeline["restart_utc"] = iso(time.time())
+        subprocess.run(args.start_command, shell=True, check=False)
+    write_json(args.timeline, timeline)
+
+    from summarize import summarize_failover
+
+    result = summarize_failover(rows, level_start)
+    print(json.dumps({"n_users": n_users, **result}, indent=2))
+    if stop_errors:
+        raise SystemExit("; ".join(stop_errors))
 
 
 if __name__ == "__main__":

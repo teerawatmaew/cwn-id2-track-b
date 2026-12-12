@@ -1,0 +1,4 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/10000 [00:00<?, ? examples/s]Generating train split:  40%|████      | 4000/10000 [00:00<00:00, 26813.60 examples/s]Generating train split: 100%|██████████| 10000/10000 [00:00<00:00, 40945.49 examples/s]
+Wrote /root/hw/results/train/split.json (+ copy and 4500 images in /root/hw/data): train=4000, val=500, seed=3464132331
+EXIT=0

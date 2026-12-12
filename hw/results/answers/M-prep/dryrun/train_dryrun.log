@@ -1,0 +1,8 @@
+[dry-run] NONCE=dryrun000000 SEED=3464132331 tag=hw-2b-dryrun train=12 val=4
+[dry-run] system prompt: 419 chars · user text: ประเมินภาพนี้ ตอบ JSON {"label": "damaged|undamaged", "summary_th": "..."}
+[dry-run] sample target: {"label": "damaged", "summary_th": "ภาพแสดงพื้นที่อาคารที่ได้รับความเสียหายจากพายุ"}
+[dry-run] longest target 191 UTF-8 bytes (token count checked in real runs, limit 128)
+[dry-run] steps=6 virtual elapsed=40.0 min stopped_by_guard=True
+[dry-run] time guard: elapsed 40.00 min + step 300.0s + reserve 390s > budget 52.0 min
+[dry-run] wrote /work/out/train-dryrun/train-log.csv val-log.csv train-config.json curves.png model-card.json weights/
+[dry-run] OK

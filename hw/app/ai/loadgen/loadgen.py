@@ -1,37 +1,51 @@
 #!/usr/bin/env python3
-"""Closed-loop streaming load generator for the Track B serving protocol."""
+"""Closed-loop streaming load generator for the Track B serving protocol (README "การวัด Serving").
+
+    NONCE=... STUDENT_TAG=hw-2b-<nonce6> AI_API_KEY=... python3 ai/loadgen/loadgen.py --config c1 \
+        --manifest ~/hidden_eval/manifest.csv --images ~/hidden_eval
+
+* Always through NGINX (http://127.0.0.1:8080). Levels 1,2,4,...,512; each level = warm-up 10 s + measured 60 s;
+  stop after 2 consecutive levels that fail the SLO (ttft p95 <= 2000 ms, speed p5 >= 15 tok/s, error < 1 %).
+* N users, closed loop, zero think time: user u sends request j (from 0) with ORDER[(u + j) % len(ORDER)] and
+  sends the next one as soon as the previous one ends. New requests start only before level_start + 70 s
+  (wall clock); requests still running then are allowed to finish.
+* Request = the real system prompt + [image, USER_TEXT] exactly like the Dispatcher / eval scripts, model
+  "stormeye", stream true, temperature 0, max_tokens 128, stream_options.include_usage. Images are encoded
+  once (RGB, bicubic to image_size from train-config.json, PNG) before the first level.
+* Every request (warm-up and errors included) is appended to loadgen_raw.jsonl at once. t_first = first byte
+  of the response body, completion_tokens from the usage chunk. Error = HTTP != 200, connect failure,
+  > 60 s to the last chunk, stream ended before [DONE] (stream_broken), or completion_tokens < 2.
+* `run` is numbered automatically per (config, n): 1 + the highest run already in the raw file.
+"""
 
 from __future__ import annotations
 
 import argparse
-import base64
 import csv
-import datetime
 import hashlib
 import json
 import os
-import statistics
+import sys
 import threading
 import time
 import urllib.error
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 APP_ROOT = Path(__file__).resolve().parents[2]
-NONCE_PATH = APP_ROOT / "hw" / "nonce.txt"
+NONCE_PATH = APP_ROOT.parent / "nonce.txt"
 PROMPT_PATH = APP_ROOT / "ai" / "train" / "prompt.md"
+RESULTS_ROOT = Path(os.environ.get("HW_RESULTS", "~/hw/results")).expanduser()
 LEVELS = (1, 2, 4, 8, 16, 32, 64, 128, 256, 512)
+sys.path.insert(0, str(APP_ROOT / "ai" / "train"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 
 def iso(ts: float) -> str:
+    """UTC ISO 8601 with milliseconds (truncated), e.g. 2026-12-20T08:15:30.123Z."""
     return datetime.fromtimestamp(ts, timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
-
-
-def epoch(value: str) -> float:
-    return datetime.datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
 
 
 def read_nonce() -> str:
@@ -47,29 +61,39 @@ def order_ids(ids: list[str], nonce: str) -> list[str]:
     return sorted(ids, key=lambda item_id: hashlib.sha256(f"{nonce}:{item_id}".encode()).hexdigest())
 
 
-def encode_image(path: Path) -> str:
-    try:
-        from PIL import Image
-        import io
-        with Image.open(path) as image:
-            image = image.convert("RGB")
-            buffer = io.BytesIO()
-            image.save(buffer, format="JPEG", quality=95)
-            data = buffer.getvalue()
-        mime = "image/jpeg"
-    except ImportError:
-        data = path.read_bytes()
-        mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
-    return f"data:{mime};base64,{base64.b64encode(data).decode('ascii')}"
+def image_size_from(args: argparse.Namespace) -> int:
+    if args.image_size:
+        return int(args.image_size)
+    config = json.loads(Path(args.train_config).expanduser().read_text(encoding="utf-8"))
+    return int(config["image_size"])
 
 
 class Runner:
     def __init__(self, args: argparse.Namespace, ids: list[str], images: Path):
+        from train_lora import MAX_TOKENS, image_data_url, request_messages
+
         self.args, self.ids, self.images = args, ids, images
-        self.prompt = PROMPT_PATH.read_text(encoding="utf-8").strip()
-        self.tag = os.getenv("STUDENT_TAG", "")
+        self.tag = os.getenv("STUDENT_TAG", "").strip()
         if not self.tag:
             raise RuntimeError("Set STUDENT_TAG (for example hw-2b-<nonce6>)")
+        if args.max_tokens != MAX_TOKENS:
+            print(f"warning: --max-tokens {args.max_tokens} differs from the problem's {MAX_TOKENS}", file=sys.stderr)
+        prompt = PROMPT_PATH.read_text(encoding="utf-8").strip()
+        size = image_size_from(args)
+        self.url = args.api.rstrip("/") + "/v1/chat/completions"
+        self.headers = {"Authorization": f"Bearer {args.api_key}", "Content-Type": "application/json"}
+        # Encode every image once, so the measurement is not limited by PIL/base64 work in the client.
+        self.bodies: dict[str, bytes] = {}
+        self.missing: dict[str, str] = {}
+        for item_id in dict.fromkeys(ids):
+            try:
+                path = self.item_path(item_id)
+                body = {"model": args.model, "messages": request_messages(prompt, image_data_url(path, size)),
+                        "temperature": 0, "max_tokens": args.max_tokens, "stream": True,
+                        "stream_options": {"include_usage": True}}
+                self.bodies[item_id] = json.dumps(body, ensure_ascii=False).encode("utf-8")
+            except Exception as exc:  # recorded as an error on every request for this id
+                self.missing[item_id] = f"{type(exc).__name__}: {exc}"
         self.lock = threading.Lock()
         args.output.parent.mkdir(parents=True, exist_ok=True)
         self.out = args.output.open("a", encoding="utf-8")
@@ -83,30 +107,21 @@ class Runner:
             return matches[0]
         raise FileNotFoundError(f"Could not resolve image for id {item_id}")
 
-    def request(self, config: str, n: int, run: int, user: int, seq: int,
-                level_start: float, phase_start: float | None = None,
-                phase_end: float | None = None) -> None:
+    def request(self, config: str, n: int, run: int, user: int, seq: int, level_start: float) -> dict[str, Any]:
         item_id = self.ids[(user + seq) % len(self.ids)]
-        start_wall, start = time.time(), time.monotonic()
-        result: dict[str, Any] = {"tag": self.tag, "request_id": None, "x_upstream": None,
-            "status": 0, "error": None, "config": config, "n": n, "run": run,
-            "user": user, "item_id": item_id, "level_start": iso(level_start),
-            "t_start": iso(start_wall), "t_first": None, "t_end": None,
-            "completion_tokens": 0, "stream_broken": False}
+        result: dict[str, Any] = {"tag": self.tag, "config": config, "n": n, "run": run, "user": user,
+                                  "item_id": item_id, "level_start": iso(level_start), "request_id": None,
+                                  "x_upstream": None, "status": 0, "t_start": None, "t_first": None, "t_end": None,
+                                  "completion_tokens": None, "stream_broken": False, "error": None}
+        timeout = self.args.timeout
+        t_start = time.time()
+        result["t_start"] = iso(t_start)
+        got_done = False
         try:
-            path = self.item_path(item_id)
-            body = {"model": "stormeye", "messages": [
-                {"role": "system", "content": self.prompt},
-                {"role": "user", "content": [{"type": "text", "text": "ประเมินภาพและตอบ JSON หนึ่งก้อน"},
-                    {"type": "image_url", "image_url": {"url": encode_image(path)}}]},
-            ], "temperature": 0, "max_tokens": self.args.max_tokens, "stream": True,
-                "stream_options": {"include_usage": True}}
-            req = urllib.request.Request(self.args.api.rstrip("/") + "/v1/chat/completions",
-                data=json.dumps(body, ensure_ascii=False).encode(), method="POST",
-                headers={"Authorization": f"Bearer {self.args.api_key}", "Content-Type": "application/json",
-                         "X-Item-Filename": path.name})
-            got_done = False
-            with urllib.request.urlopen(req, timeout=self.args.timeout) as response:
+            if item_id in self.missing:
+                raise RuntimeError(self.missing[item_id])
+            req = urllib.request.Request(self.url, data=self.bodies[item_id], method="POST", headers=self.headers)
+            with urllib.request.urlopen(req, timeout=timeout) as response:
                 result["status"] = response.status
                 result["request_id"] = response.headers.get("X-Request-Id")
                 result["x_upstream"] = response.headers.get("X-Upstream")
@@ -115,125 +130,130 @@ class Runner:
                     if not line:
                         break
                     if result["t_first"] is None:
-                        result["t_first"] = iso(time.time())
-                    line = line.decode("utf-8", errors="replace").strip()
-                    if not line.startswith("data:"):
+                        result["t_first"] = iso(time.time())  # first byte of the response body
+                    if time.time() - t_start > timeout:
+                        raise TimeoutError(f"no last chunk within {timeout:.0f} s")
+                    if not line.startswith(b"data:"):
                         continue
                     data = line[5:].strip()
-                    if data == "[DONE]":
+                    if data == b"[DONE]":
                         got_done = True
                         break
-                    try:
-                        chunk = json.loads(data)
-                    except json.JSONDecodeError:
-                        continue
-                    if chunk.get("usage"):
-                        result["completion_tokens"] = int(chunk["usage"].get("completion_tokens", 0))
-            if result["status"] != 200:
-                result["error"] = f"HTTP {result['status']}"
-            elif not got_done:
-                result["stream_broken"] = True
-                result["error"] = "stream ended before [DONE]"
-            elif result["completion_tokens"] < 2:
-                result["error"] = "completion_tokens < 2"
+                    if b'"usage"' in data and b'"completion_tokens"' in data:
+                        usage = (json.loads(data).get("usage") or {})
+                        if usage.get("completion_tokens") is not None:
+                            result["completion_tokens"] = int(usage["completion_tokens"])
+                    elif data.startswith(b'{"error"') or (b'"error"' in data and b'"choices"' not in data):
+                        result["error"] = "error event in stream: " + data[:200].decode("utf-8", "replace")
+            if result["error"] is None:
+                if result["status"] != 200:
+                    result["error"] = f"HTTP {result['status']}"
+                elif not got_done:
+                    result["stream_broken"] = result["t_first"] is not None
+                    result["error"] = "stream ended before [DONE]"
+                elif (result["completion_tokens"] or 0) < 2:
+                    result["error"] = f"completion_tokens < 2 ({result['completion_tokens']})"
         except urllib.error.HTTPError as exc:
             result["status"] = exc.code
             result["request_id"] = exc.headers.get("X-Request-Id") if exc.headers else None
             result["x_upstream"] = exc.headers.get("X-Upstream") if exc.headers else None
             result["error"] = f"HTTP {exc.code}"
-        except Exception as exc:
-            result["error"] = str(exc) or type(exc).__name__
-            if result["t_first"] is not None:
-                result["stream_broken"] = True
+        except Exception as exc:  # connect refused, socket timeout, broken chunked stream, ...
+            timed_out = isinstance(exc, TimeoutError) or "timed out" in str(exc)
+            result["error"] = ("timeout: " if timed_out else "") + (f"{type(exc).__name__}: {exc}")
+            if result["t_first"] is not None and not got_done and not timed_out:
+                result["stream_broken"] = True  # the stream had started and broke before [DONE]
         result["t_end"] = iso(time.time())
-        if result["error"] is None:
-            first = datetime.fromisoformat(result["t_first"].replace("Z", "+00:00")).timestamp()
-            result["ttft_ms"] = (first - start_wall) * 1000
-            elapsed = max(time.time() - first, 0.001)
-            result["speed_tps"] = (result["completion_tokens"] - 1) / elapsed
-        else:
-            result["ttft_ms"] = None
-            result["speed_tps"] = None
         with self.lock:
             self.out.write(json.dumps(result, ensure_ascii=False) + "\n")
             self.out.flush()
+        return result
 
     def close(self) -> None:
         self.out.close()
 
 
-def percentile(values: list[float], q: float) -> float | None:
-    if not values:
-        return None
-    values.sort()
-    import math
-    return values[math.ceil(q * len(values)) - 1]
+def next_run(path: Path, config: str, n: int) -> int:
+    """1 + highest run already recorded for this (config, n); the checker uses run 1."""
+    highest = 0
+    if path.is_file():
+        with path.open(encoding="utf-8") as fh:
+            for line in fh:
+                if f'"config": "{config}"' not in line:
+                    continue
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if row.get("config") == config and int(row.get("n", -1)) == n:
+                    highest = max(highest, int(row.get("run") or 0))
+    return highest + 1
 
 
-def run_level(runner: Runner, config: str, n: int, run: int, warmup: float,
-              duration: float, phase: str = "load") -> dict[str, Any]:
+def run_level(runner: Runner, config: str, n: int, run: int, warmup: float, duration: float,
+              on_start: Callable[[float], None] | None = None) -> tuple[float, list[dict[str, Any]]]:
+    """n closed-loop users; returns (level_start epoch seconds, rows of this level)."""
+    rows: list[dict[str, Any]] = []
+    rows_lock = threading.Lock()
     level_start = time.time()
-    phase_begin = time.monotonic()
-    phase_end = phase_begin + warmup + duration
-    lock = threading.Lock()
-    seqs = [0] * n
-    while time.monotonic() < phase_end:
-        with ThreadPoolExecutor(max_workers=n) as pool:
-            futures = []
-            for user in range(n):
-                seq = seqs[user]
-                seqs[user] += 1
-                futures.append(pool.submit(runner.request, config, n, run, user, seq, level_start))
-            for future in futures:
-                future.result()
-    # Summary is computed by re-reading raw records using exact level_start and measured window.
-    return {"n": n, "run": run, "level_start": iso(level_start), "phase": phase,
-            "window_start": iso(level_start + warmup), "window_end": iso(level_start + warmup + duration)}
+    stop_at = level_start + warmup + duration
+
+    def user_loop(user: int) -> None:
+        seq = 0
+        while time.time() < stop_at:
+            row = runner.request(config, n, run, user, seq, level_start)
+            with rows_lock:
+                rows.append(row)
+            seq += 1
+
+    threads = [threading.Thread(target=user_loop, args=(u,), daemon=True, name=f"user-{u}") for u in range(n)]
+    for thread in threads:
+        thread.start()
+    if on_start is not None:
+        on_start(level_start)
+    for thread in threads:
+        thread.join()
+    return level_start, rows
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    from summarize import summarize_level
+
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--images", type=Path, required=True)
-    parser.add_argument("--output", type=Path, default=APP_ROOT / "results" / "serving" / "loadgen_raw.jsonl")
+    parser.add_argument("--output", type=Path, default=RESULTS_ROOT / "serving" / "loadgen_raw.jsonl")
     parser.add_argument("--api", default="http://127.0.0.1:8080")
     parser.add_argument("--api-key", default=os.getenv("AI_API_KEY", "hw-mock-key"))
-    parser.add_argument("--config", choices=("c1", "c2", "c3", "failover"), default="c3")
+    parser.add_argument("--model", default="stormeye", help="served model name (the trained adapter)")
+    parser.add_argument("--config", choices=("c1", "c2", "c3"), default="c3")
     parser.add_argument("--levels", default=",".join(map(str, LEVELS)))
     parser.add_argument("--warmup", type=float, default=10)
     parser.add_argument("--duration", type=float, default=60)
     parser.add_argument("--max-tokens", type=int, default=128)
     parser.add_argument("--timeout", type=float, default=60)
-    parser.add_argument("--run", type=int, default=1)
+    parser.add_argument("--image-size", type=int, default=None, help="default: image_size of train-config.json")
+    parser.add_argument("--train-config", type=Path, default=RESULTS_ROOT / "train" / "train-config.json")
+    parser.add_argument("--run", type=int, default=None, help="default: automatic (1 + highest run in the raw file)")
     parser.add_argument("--ttft-slo-ms", type=float, default=2000)
     parser.add_argument("--speed-slo-tps", type=float, default=15)
     args = parser.parse_args()
     with args.manifest.open(newline="", encoding="utf-8") as stream:
         ids = order_ids([row["id"] for row in csv.DictReader(stream)], read_nonce())
     runner = Runner(args, ids, args.images)
+    if runner.missing:
+        print(f"warning: {len(runner.missing)} ids have no image: {list(runner.missing)[:5]}", file=sys.stderr)
     try:
-        prior_failures = 0
+        failures_in_a_row = 0
         for n in (int(part) for part in args.levels.split(",") if part.strip()):
-            level = run_level(runner, args.config, n, args.run, args.warmup, args.duration)
-            # Evaluate exactly the requests whose t_start falls inside this stage's measured window.
-            raw_lines = args.output.read_text(encoding="utf-8").splitlines()
-            stage = [json.loads(line) for line in raw_lines if line.strip()]
-            stage = [row for row in stage if row["config"] == args.config and row["n"] == n
-                     and row["run"] == args.run and row["level_start"] == level["level_start"]
-                     and level["window_start"] <= row["t_start"] < level["window_end"]]
-            ok = [row for row in stage if row["error"] is None]
-            error_rate = (len(stage) - len(ok)) / len(stage) * 100 if stage else 100
-            ttft = sorted(row["ttft_ms"] for row in ok if row["ttft_ms"] is not None)
-            speed = sorted(row["speed_tps"] for row in ok if row["speed_tps"] is not None)
-            p95 = ttft[__import__("math").ceil(.95 * len(ttft)) - 1] if ttft else None
-            p5 = speed[__import__("math").ceil(.05 * len(speed)) - 1] if speed else None
-            passed = bool(stage) and error_rate < 1 and p95 is not None and p95 <= args.ttft_slo_ms \
-                and p5 is not None and p5 >= args.speed_slo_tps
-            level.update({"requests": len(stage), "error_rate_pct": error_rate,
-                          "ttft_p95_ms": p95, "speed_p5_tps": p5, "pass": passed})
-            print(json.dumps(level))
-            prior_failures = 0 if passed else prior_failures + 1
-            if prior_failures >= 2:
+            run = args.run or next_run(args.output, args.config, n)
+            level_start, rows = run_level(runner, args.config, n, run, args.warmup, args.duration)
+            level = summarize_level(rows, args.warmup, args.duration, args.ttft_slo_ms, args.speed_slo_tps,
+                                    level_start=level_start)
+            level.update({"config": args.config, "level_start": iso(level_start), "all_requests": len(rows)})
+            print(json.dumps(level), flush=True)
+            failures_in_a_row = 0 if level["pass"] else failures_in_a_row + 1
+            if failures_in_a_row >= 2:
                 print("Stopping after two consecutive failed SLO levels", file=sys.stderr)
                 break
     finally:

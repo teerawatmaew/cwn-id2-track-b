@@ -1,0 +1,3 @@
+users per level == n: OK · overlapping requests per user: 0 · item != ORDER[(u+j)%len]: 0 · think time max 2.0 ms, mean 0.16 ms
+nginx request_ids found: 1440 / 1440
+loadgen request_ids present in nginx_access.log: 1440

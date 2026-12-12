@@ -1,0 +1,29 @@
+[2026-12-12T16:35:40.820Z] stopped :8001 (process group 1411)
+[2026-12-12T16:35:43.845Z] stopped :8002 (process group 1421)
+[2026-12-12T16:35:43Z] GPU 0 :8001 max-num-seqs 1
+ready :8001 after 4 s · models: base,stormeye
+nginx: the configuration file /root/hw/run/nginx_active.conf syntax is ok
+nginx: configuration file /root/hw/run/nginx_active.conf test is successful
+2026/12/12 16:35:47 [notice] 1728#1728: signal process started
+nginx reloaded with nginx_c1.conf
+{"n": 1, "run": 1, "requests": 35, "errors": 0, "error_rate_pct": 0.0, "throughput_rps": 3.5, "ttft_p95_ms": 46.0, "speed_p5_tps": 116.8831, "tokens_per_s": 104.0, "pass": true, "config": "c1", "level_start": "2026-12-12T16:35:50.732Z", "all_requests": 46}
+{"n": 2, "run": 1, "requests": 35, "errors": 0, "error_rate_pct": 0.0, "throughput_rps": 3.5, "ttft_p95_ms": 339.0, "speed_p5_tps": 117.9039, "tokens_per_s": 103.7, "pass": true, "config": "c1", "level_start": "2026-12-12T16:36:03.971Z", "all_requests": 47}
+[2026-12-12T16:36:20.400Z] stopped :8001 (process group 1679)
+[2026-12-12T16:36:20Z] GPU 0 :8001 max-num-seqs 256
+ready :8001 after 4 s · models: base,stormeye
+nginx: the configuration file /root/hw/run/nginx_active.conf syntax is ok
+nginx: configuration file /root/hw/run/nginx_active.conf test is successful
+2026/12/12 16:36:24 [notice] 1847#1847: signal process started
+nginx reloaded with nginx_c2.conf
+{"n": 1, "run": 1, "requests": 35, "errors": 0, "error_rate_pct": 0.0, "throughput_rps": 3.5, "ttft_p95_ms": 46.0, "speed_p5_tps": 117.647, "tokens_per_s": 104.0, "pass": true, "config": "c2", "level_start": "2026-12-12T16:36:27.447Z", "all_requests": 46}
+{"n": 2, "run": 1, "requests": 66, "errors": 0, "error_rate_pct": 0.0, "throughput_rps": 6.6, "ttft_p95_ms": 48.0, "speed_p5_tps": 111.5703, "tokens_per_s": 196.5, "pass": true, "config": "c2", "level_start": "2026-12-12T16:36:40.682Z", "all_requests": 88}
+port 8001 already serving
+[2026-12-12T16:36:53Z] GPU 1 :8002 max-num-seqs 256
+ready :8001 after 0 s · models: base,stormeye
+ready :8002 after 5 s · models: base,stormeye
+nginx: the configuration file /root/hw/run/nginx_active.conf syntax is ok
+nginx: configuration file /root/hw/run/nginx_active.conf test is successful
+2026/12/12 16:36:58 [notice] 1961#1961: signal process started
+nginx reloaded with nginx.conf
+{"n": 1, "run": 1, "requests": 34, "errors": 0, "error_rate_pct": 0.0, "throughput_rps": 3.4, "ttft_p95_ms": 59.0, "speed_p5_tps": 115.3846, "tokens_per_s": 101.2, "pass": true, "config": "c3", "level_start": "2026-12-12T16:37:01.052Z", "all_requests": 45}
+{"n": 2, "run": 1, "requests": 70, "errors": 0, "error_rate_pct": 0.0, "throughput_rps": 7.0, "ttft_p95_ms": 45.0, "speed_p5_tps": 117.9039, "tokens_per_s": 208.0, "pass": true, "config": "c3", "level_start": "2026-12-12T16:37:14.159Z", "all_requests": 92}

@@ -1,0 +1,8 @@
+/root/hw/results/quality/baseline_predictions.jsonl [baseline] rows=30 answers=26 errors=4 upstreams={'127.0.0.1:8001': 14, '127.0.0.1:8002': 16} problems=none
+/root/hw/results/quality/predictions.jsonl [trained] rows=30 answers=30 errors=0 upstreams={'127.0.0.1:8002': 14, '127.0.0.1:8001': 16} problems=none
+/root/hw/results/train/val_predictions.jsonl [baseline] rows=40 answers=37 errors=3 upstreams={'127.0.0.1:8001': 27, '127.0.0.1:8002': 13} problems=none
+/root/hw/results/train/val_predictions.jsonl [trained] rows=40 answers=40 errors=0 upstreams={'127.0.0.1:8002': 19, '127.0.0.1:8001': 21} problems=none
+first 4 sends are ORDER[0:4]: True
+example error row: {"id": "4e92276658", "status": 200, "answer": null, "error": "Expecting value: line 1 column 1 (char 0)"}
+upstream saw: {('base', (448, 448), 'data:image/png;base64', ('image_url', 'text'), 0, 128, True, 1, False): 70, ('stormeye', (448, 448), 'data:image/png;base64', ('image_url', 'text'), 0, 128, True, 1, False): 70}
+user texts: {'ประเมินภาพนี้ ตอบ JSON {"label": "damaged|undamaged", "summary_th": "..."}'} sys_len: {419}

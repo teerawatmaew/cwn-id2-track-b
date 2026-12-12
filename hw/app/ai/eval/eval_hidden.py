@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""Evaluate base and StormEye against the hidden manifest through NGINX."""
+"""Evaluate base and StormEye against the hidden manifest through NGINX (README "การวัดคุณภาพบนชุดวัดผลลับ").
+
+    NONCE=... STUDENT_TAG=hw-2b-<nonce6> AI_API_KEY=... python3 ai/eval/eval_hidden.py \
+        --manifest ~/hidden_eval/manifest.csv --images ~/hidden_eval
+
+1 request per item in ORDER, 4 concurrent, temperature 0, max_tokens 128, logprobs + top_logprobs 1, no retries.
+Same system prompt / user text / image encoding as training and the web Dispatcher (train_lora.request_messages).
+Rows are appended live (completion order) to ~/hw/results/quality/{baseline_predictions,predictions}.jsonl.
+"""
 
 from __future__ import annotations
 
@@ -18,10 +26,14 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+import sys
+import threading
 
 APP_ROOT = Path(__file__).resolve().parents[2]
 PROMPT_PATH = APP_ROOT / "ai" / "train" / "prompt.md"
-NONCE_PATH = APP_ROOT / "hw" / "nonce.txt"
+NONCE_PATH = APP_ROOT.parent / "nonce.txt"
+RESULTS_ROOT = Path(os.environ.get("HW_RESULTS", "~/hw/results")).expanduser()
+sys.path.insert(0, str(APP_ROOT / "ai" / "train"))
 
 
 def utc_now() -> str:
@@ -52,14 +64,21 @@ def parse_answer(content: str, token_logprobs: list[dict[str, Any]]) -> tuple[di
     match = re.search(r'"label"\s*:\s*"([^"]+)"', content)
     if not match:
         raise ValueError("label span not found in response text")
+    lo, hi = match.span(1)  # the label VALUE only (README: tokens that form the main answer field value)
     label_tokens: list[dict[str, Any]] = []
     offset = 0
+    joined = ""
     for entry in token_logprobs:
+        if offset >= hi:
+            break
         token = str(entry.get("token", ""))
         end = offset + len(token)
-        if end > match.start() and offset < match.end():
+        joined += token
+        if end > lo and offset < hi:
             label_tokens.append({"token": token, "logprob": float(entry["logprob"])})
         offset = end
+    if label_tokens and joined[:hi] != content[:hi]:
+        raise ValueError("logprobs do not align with the response text")
     # The bundled mock emits the label token alone (without surrounding JSON tokens).
     if not label_tokens and len(token_logprobs) == 1 and token_logprobs[0].get("token") == value["label"]:
         label_tokens = [{"token": value["label"], "logprob": float(token_logprobs[0]["logprob"])}]
@@ -72,25 +91,10 @@ def parse_answer(content: str, token_logprobs: list[dict[str, Any]]) -> tuple[di
     return answer, label_tokens
 
 
-def image_data(path: Path, size: int | None) -> str:
-    try:
-        from PIL import Image
-    except ImportError:
-        if size:
-            raise RuntimeError("Pillow is required when --image-size is set")
-        payload = path.read_bytes()
-        mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
-    else:
-        import io
+def image_data(path: Path, size: int) -> str:
+    from train_lora import image_data_url  # same RGB + bicubic resize + PNG as training and the Dispatcher
 
-        with Image.open(path) as image:
-            image = image.convert("RGB")
-            if size:
-                image = image.resize((size, size))
-            buffer = io.BytesIO()
-            image.save(buffer, format="JPEG", quality=95)
-            payload, mime = buffer.getvalue(), "image/jpeg"
-    return f"data:{mime};base64,{base64.b64encode(payload).decode('ascii')}"
+    return image_data_url(path, size)
 
 
 def request_one(item: dict[str, str], image_root: Path, api: str, key: str, model: str,
@@ -107,12 +111,11 @@ def request_one(item: dict[str, str], image_root: Path, api: str, key: str, mode
     raw: dict[str, Any] = {"text": None, "logprobs": [], "completion_tokens": 0}
     answer, error = None, None
     try:
+        from train_lora import request_messages
+
         body = {
             "model": model,
-            "messages": [{"role": "system", "content": prompt}, {"role": "user", "content": [
-                {"type": "text", "text": "ประเมินภาพและตอบตามรูปแบบ JSON ที่กำหนด"},
-                {"type": "image_url", "image_url": {"url": image_data(image_path, image_size)}},
-            ]}],
+            "messages": request_messages(prompt, image_data(image_path, image_size)),
             "temperature": 0,
             "max_tokens": 128,
             "logprobs": True,
@@ -126,13 +129,16 @@ def request_one(item: dict[str, str], image_root: Path, api: str, key: str, mode
             request_id = response.headers.get("X-Request-Id")
             upstream = response.headers.get("X-Upstream")
             payload = json.loads(response.read())
+        if time.monotonic() - started > timeout:  # whole reply later than 60 s = timeout (status 0)
+            status = 0
+            raise TimeoutError(f"reply after {time.monotonic() - started:.1f} s > {timeout:.0f} s")
         if status != 200:
             raise RuntimeError(f"HTTP {status}")
         choice = payload["choices"][0]
         content = choice["message"]["content"]
-        logprobs = choice.get("logprobs", {}).get("content") or []
-        completion_tokens = int(payload.get("usage", {}).get("completion_tokens", 0))
-        raw = {"text": content, "logprobs": logprobs, "completion_tokens": completion_tokens}
+        logprobs = (choice.get("logprobs") or {}).get("content") or []
+        completion_tokens = int((payload.get("usage") or {}).get("completion_tokens") or 0)
+        raw = {"text": content, "logprobs": [], "completion_tokens": completion_tokens}  # label tokens only
         answer, label_tokens = parse_answer(content, logprobs)
         raw["logprobs"] = label_tokens
     except urllib.error.HTTPError as exc:
@@ -151,18 +157,21 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True, help="hidden_eval/manifest.csv")
     parser.add_argument("--images", type=Path, required=True, help="directory containing hidden image files")
-    parser.add_argument("--output-dir", type=Path, default=APP_ROOT / "results" / "quality")
+    parser.add_argument("--output-dir", type=Path, default=RESULTS_ROOT / "quality")
     parser.add_argument("--api", default="http://127.0.0.1:8080")
     parser.add_argument("--api-key", default=os.getenv("AI_API_KEY", "hw-mock-key"))
     parser.add_argument("--image-size", type=int, default=None)
-    parser.add_argument("--train-config", type=Path, default=APP_ROOT / "results" / "train" / "train-config.json")
+    parser.add_argument("--train-config", type=Path, default=RESULTS_ROOT / "train" / "train-config.json")
     parser.add_argument("--timeout", type=float, default=60)
+    parser.add_argument("--models", default="baseline,trained", help="baseline -> served name 'base', trained -> 'stormeye'")
     args = parser.parse_args()
     if args.image_size is None and args.train_config.is_file():
         config = json.loads(args.train_config.read_text(encoding="utf-8"))
         configured_size = config.get("image_size")
         if configured_size:
             args.image_size = int(configured_size)
+    if not args.image_size:
+        raise SystemExit("image_size unknown: pass --image-size or --train-config (must equal training image_size)")
     nonce = get_nonce()
     tag = os.getenv("STUDENT_TAG", "").strip()
     if not tag:
@@ -172,20 +181,25 @@ def main() -> None:
     ordered = [manifest[item_id] for item_id in order_ids(list(manifest), nonce)]
     prompt = PROMPT_PATH.read_text(encoding="utf-8").strip()
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    wanted = {m.strip() for m in args.models.split(",") if m.strip()}
     for api_model, output_name, model_name in (("base", "baseline_predictions.jsonl", "baseline"),
                                                 ("stormeye", "predictions.jsonl", "trained")):
+        if model_name not in wanted:
+            continue
         results: dict[str, dict[str, Any]] = {}
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        output = args.output_dir / output_name
+        lock = threading.Lock()
+        # Written live, one line per finished request (the dashboard counts progress from this file).
+        with output.open("w", encoding="utf-8") as stream, ThreadPoolExecutor(max_workers=4) as pool:
             futures = [pool.submit(request_one, item, args.images, args.api, args.api_key, api_model,
                                    prompt, args.image_size, args.timeout, tag, model_name) for item in ordered]
             for future in as_completed(futures):
                 row = future.result()
-                results[row["id"]] = row
-        output = args.output_dir / output_name
-        with output.open("w", encoding="utf-8") as stream:
-            for item in ordered:
-                row = results[item["id"]]
-                stream.write(json.dumps(row, ensure_ascii=False) + "\n")
+                with lock:
+                    results[row["id"]] = row
+                    stream.write(json.dumps(row, ensure_ascii=False) + "\n")
+                    stream.flush()
+        assert len(results) == len(manifest), (len(results), len(manifest))
         print(f"{output}: {len(results)} predictions ({sum(r['error'] is not None for r in results.values())} errors)")
 
 

@@ -1,0 +1,3 @@
+rows 1440 schema problems 0
+failover stop offset s: 30.0 level_start == t0: True n_users 2 == max(1, floor(c3 cap*0.5))?
+checked 97 values, mismatches 0
