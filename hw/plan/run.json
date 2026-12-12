@@ -1,0 +1,25 @@
+{
+ "history": [
+  {
+   "run_id": "stormeye-20261211-080610",
+   "started": "2026-12-11T15:06:10+07:00",
+   "detach": true,
+   "accounts": [
+    "cyolo2",
+    "yolo1"
+   ],
+   "note": "graph.json แก้ขอบเขตไฟล์ + B02 Pillow (บทเรียนจากข้อ 1) · team.py --threshold 98 (ผู้สอบอนุญาตใช้โควตา Claude เต็ม) · เลขเวลาในชื่อเป็น UTC"
+  },
+  {
+   "run_id": "stormeye-20261211-080610",
+   "started": "2026-12-11T18:52:23+07:00",
+   "detach": true,
+   "accounts": [
+    "cyolo2",
+    "yolo1"
+   ],
+   "note": "resume หลังโควตา Claude รอบ 5 ชม. รีเซ็ต (B05 · B07 failed เพราะโควตา · B13 blocked)"
+  }
+ ],
+ "run_id": "stormeye-20261211-080610"
+}

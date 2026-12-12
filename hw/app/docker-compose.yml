@@ -1,0 +1,66 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-stormeye}
+      POSTGRES_USER: ${POSTGRES_USER:-stormeye}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-stormeye-dev-only}
+      TZ: ${TZ:-Asia/Bangkok}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  web:
+    build:
+      context: ./web
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-stormeye}:${POSTGRES_PASSWORD:-stormeye-dev-only}@db:5432/${POSTGRES_DB:-stormeye}
+      AI_MODE: ${AI_MODE:-mock}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_API_KEY: ${AI_API_KEY:-hw-mock-key}
+      AI_MODEL: ${AI_MODEL:-stormeye}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-1}
+      TEST_KEY: ${TEST_KEY:-hw-test-key}
+      BUG_MODE: ${BUG_MODE:-0}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-2b-<nonce6>}
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+      TZ: ${TZ:-Asia/Bangkok}
+    ports:
+      - "3430:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  mock-ai-0:
+    build:
+      context: ./mock-ai
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      AI_API_KEY: ${AI_API_KEY:-hw-mock-key}
+      MOCK_INSTANCE: mock-ai-0
+
+  mock-ai-1:
+    build:
+      context: ./mock-ai
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      AI_API_KEY: ${AI_API_KEY:-hw-mock-key}
+      MOCK_INSTANCE: mock-ai-1
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./logs:/var/log/nginx
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+
+volumes:
+  pgdata:

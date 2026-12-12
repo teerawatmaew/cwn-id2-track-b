@@ -11,6 +11,7 @@
 | A4 Test Data + Bug Mode | 2026-12-11T05:23Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/A4-test-data-bugs.md](results/answers/A4-test-data-bugs.md) |
 | B1 แตกงานเป็นบล็อก (dag-planner) | 2026-12-11T05:26Z | Claude Code (VS Code) · Claude Opus 5.5 + สกิล dag-planner ใน container multi-account-devtool | [answers/B1-blocks.md](results/answers/B1-blocks.md) |
 | B2 DAG + Gantt + What-if (dag-planner KC-QUEST) | 2026-12-11T05:46Z | Claude Code (VS Code) · Claude Opus 5.5 + สกิล dag-planner · agent-team ใน container multi-account-devtool | [answers/B2-plan.md](results/answers/B2-plan.md) |
+| B3 ทีม AI รันจริง (หยุดเพราะโควตา Claude แล้วรันต่อ) + REPORT | 2026-12-12T02:00Z | Claude Code (VS Code) · Claude Opus 5.5 + dag-planner/agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/B3-report.md](results/answers/B3-report.md) |
 
 ---
 
@@ -70,3 +71,11 @@
 งานที่สั่งต่อให้ AI ทำ:
 
 > ตรวจความพร้อมเฉพาะบัญชีของผู้สอบ (team.py check --workers yolo1,cyolo2) · วางแผน KC-QUEST จากโควตาจริง (dagplan.py plan stormeye --accounts yolo1,cyolo2) → PLAN.md · dag.png · gantt-plan.png · What-if บัญชีหนึ่งโควตาหมด (--accounts yolo1,cyolo2:10) แล้วรันแผนจริงซ้ำเพื่อคืนค่า · เพิ่มใน PLAN.md: ทีม (งานเดี่ยว) · บล็อกที่เสี่ยงที่สุดพร้อมเหตุผล · ผล What-if และแผนรับมือ · ยังไม่ export/run (ใช้โทเค็น)
+
+## B3 · ทีม AI รันจริง (หยุดเพราะโควตา Claude แล้วรันต่อ) + REPORT
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "แก้ blocks ข้อ 6 แล้วรัน B3 ต่อเลย / รอผลแล้วทำ report ต่อเลย"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> รันทีมด้วย graph.json ที่แก้แล้ว (team.py run --workers cyolo2,yolo1 --threshold 98 · บันทึกใน run.json) · โควตา Claude เต็มกลางทาง → รอรีเซ็ตแล้วรันต่อด้วย --resume เฉพาะบล็อกที่ยังไม่ผ่าน · เมื่อจบตรวจไฟล์ครบตามรายการของแต่ละบล็อก · dagplan.py report → REPORT.md gantt-actual.png compare.png calib.json · คัดลอก agent-team/ (board.md state.json ledger.jsonl run.log) และ app/ เข้า repo (ไม่รวม node_modules .next .env) · ตรวจว่าไม่มี email/key/ข้อความจาก BUGS-SECRET · เพิ่มใน REPORT.md: ช่วงการรัน · บล็อกที่คลาดจากแผนมากที่สุด · ผลทดสอบ B13

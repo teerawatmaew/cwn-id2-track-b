@@ -1,0 +1,116 @@
+===== stormeye-20261211-080610
+▶ run stormeye-20261211-080610 · run directory /workspace/.agent-team/stormeye-20261211-080610
+· บัญชีที่อนุญาต: cyolo2, yolo1
+· ใช้ผลตรวจความพร้อม (เรียกจริง) จาก cache ≤10 นาที: cyolo2=พร้อม@15:05:46, yolo1=พร้อม@15:05:48
+· แผน: B01→cyolo2, B02→cyolo2, B04→cyolo2, B08→cyolo2, B10→cyolo2, B03→yolo/cyolo, B09→yolo/cyolo, B11→cyolo2, B05→yolo/cyolo, B06→yolo1, B12→cyolo2, B07→yolo1, B13→cyolo2
+▶ B01 → cyolo2 (gpt-6-luna/medium)
+▶ B02 → cyolo2 (gpt-6-luna/low)
+✔ B02 ← cyolo2 29.1s in=43887 out=1247 
+✔ B01 ← cyolo2 104.1s in=232601 out=4014 
+▶ B10 → cyolo2 (gpt-6-luna/medium)
+▶ B08 → cyolo2 (gpt-6-luna/medium)
+▶ B04 → cyolo2 (gpt-6-luna/medium)
+▶ B03#w1 → yolo1 (opus/high)
+✔ B04 ← cyolo2 81.9s in=167812 out=3740 
+✔ B08 ← cyolo2 108.1s in=376920 out=4636 
+▶ B09#w1 → yolo1 (opus/high)
+✔ B10 ← cyolo2 113.5s in=256473 out=5165 
+▶ B11 → cyolo2 (gpt-6-luna/high)
+✔ B03#w1 ← yolo1 344.9s in=52 out=38833 
+▶ B03#r1 → cyolo2 (gpt-6-luna/high)
+✔ B03#r1 ← cyolo2 77.1s in=424120 out=2572 
+✔ B03 APPROVED ในรอบ 1
+▶ B06 → yolo1 (opus/high)
+▶ B05#w1 → yolo1 (opus/high)
+✔ B09#w1 ← yolo1 362.9s in=44 out=43138 
+▶ B09#r1 → cyolo2 (gpt-6-luna/high)
+✔ B09#r1 ← cyolo2 62.0s in=273512 out=2549 
+✔ B09 APPROVED ในรอบ 1
+▶ B12 → cyolo2 (gpt-6-luna/medium)
+✔ B11 ← cyolo2 492.9s in=1182611 out=18669 
+✔ B12 ← cyolo2 136.8s in=296038 out=6682 
+✔ B05#w1 ← yolo1 443.6s in=58 out=50538 
+▶ B05#r1 → cyolo2 (gpt-6-luna/high)
+⏸ yolo1 หยุดรับงานใหม่: โควตา 98% ≥ เกณฑ์ 98%
+↪ ย้ายงาน B07: yolo1 → None (บัญชี yolo1 หยุดรับงาน: โควตา 98% ≥ เกณฑ์ 98%)
+✔ B06 ← yolo1 495.5s in=76 out=41926 
+✘ B07: ไม่มีบัญชีที่พร้อมสำหรับ yolo (kind=None)
+⛔ B13 ถูกบล็อกเพราะ B07
+✔ B05#r1 ← cyolo2 64.7s in=238460 out=2725 
+✘ B05: ไม่มีบัญชีที่พร้อมสำหรับ yolo (kind=None)
+
+## สรุป run stormeye-20261211-080610
+run directory: /workspace/.agent-team/stormeye-20261211-080610
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| B01 | cyolo2 | gpt-6-luna/medium | 104.2 | 232601 | 4014 | ok |
+| B02 | cyolo2 | gpt-6-luna/low | 29.1 | 43887 | 1247 | ok (PNG ตรวจ signature แล้ว: /workspace/plans/stormeye/app/web/public/logo.png) |
+| B04 | cyolo2 | gpt-6-luna/medium | 81.9 | 167812 | 3740 | ok |
+| B08 | cyolo2 | gpt-6-luna/medium | 108.1 | 376920 | 4636 | ok |
+| B10 | cyolo2 | gpt-6-luna/medium | 113.5 | 256473 | 5165 | ok |
+| B03 | cyolo2,yolo1 | gpt-6-luna/high,opus/high | 422.1 | 424172 | 41405 | ok (APPROVED รอบ 1 โดย cyolo2) |
+| B09 | cyolo2,yolo1 | gpt-6-luna/high,opus/high | 424.9 | 273556 | 45687 | ok (APPROVED รอบ 1 โดย cyolo2) |
+| B11 | cyolo2 | gpt-6-luna/high | 492.9 | 1182611 | 18669 | ok |
+| B05 | cyolo2,yolo1 | gpt-6-luna/high,opus/high | 508.4 | 238518 | 53263 | failed: ไม่มีบัญชีที่พร้อมสำหรับ yolo (kind=None) |
+| B06 | yolo1 | opus/high | 495.6 | 76 | 41926 | ok |
+| B12 | cyolo2 | gpt-6-luna/medium | 136.9 | 296038 | 6682 | ok |
+| B07 | - | - | 0 | 0 | 0 | failed: ไม่มีบัญชีที่พร้อมสำหรับ yolo (kind=None) |
+| B13 | cyolo2 | - | 0 | 0 | 0 | blocked: งานที่ต้องรอ B07 ล้ม/ไม่ผ่าน จึงไม่รัน |
+
+การย้ายงานลูกทีม:
+| งาน | จาก | ไป | เหตุผล | เวลา |
+|---|---|---|---|---|
+| B07 | yolo1 |  | บัญชี yolo1 หยุดรับงาน: โควตา 98% ≥ เกณฑ์ 98% | 15:23:21 |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo2 | week 17% (ข้อมูล 2026-12-11 14:33) |
+| yolo1 | session 98% · week 34% (ข้อมูล 2026-12-11 15:22) |
+===== resume stormeye-20261211-080610
+▶ resume stormeye-20261211-080610: รันใหม่เฉพาะ B05, B07, B13 (งานที่สำเร็จแล้วไม่รันซ้ำ)
+· ตรวจความพร้อมด้วยการเรียกจริง: cyolo2, yolo1
+▶ B07 → yolo1 (sonnet/medium)
+▶ B05#w1 → yolo1 (opus/high)
+✔ B05#w1 ← yolo1 83.0s in=20 out=3491 
+▶ B05#r1 → cyolo2 (gpt-6-luna/high)
+✔ B07 ← yolo1 157.1s in=22 out=14823 
+✔ B05#r1 ← cyolo2 50155.8s in=392617 out=3588 
+▶ B05#w2 → yolo1 (opus/high)
+✔ B05#w2 ← yolo1 56.1s in=22 out=3893 
+▶ B05#r2 → cyolo2 (gpt-6-luna/high)
+✔ B05#r2 ← cyolo2 63.9s in=313209 out=2461 
+✔ B05 APPROVED ในรอบ 2
+▶ B13 → cyolo2 (gpt-6-luna/medium)
+✔ B13 ← cyolo2 275.4s in=1569772 out=8244 
+
+## สรุป run stormeye-20261211-080610
+run directory: /workspace/.agent-team/stormeye-20261211-080610
+
+| งาน | บัญชี | รุ่น/effort | เวลา s | input tokens | output tokens | สถานะ |
+|---|---|---|---|---|---|---|
+| B01 | cyolo2 | gpt-6-luna/medium | 104.2 | 232601 | 4014 | ok |
+| B02 | cyolo2 | gpt-6-luna/low | 29.1 | 43887 | 1247 | ok (PNG ตรวจ signature แล้ว: /workspace/plans/stormeye/app/web/public/logo.png) |
+| B04 | cyolo2 | gpt-6-luna/medium | 81.9 | 167812 | 3740 | ok |
+| B08 | cyolo2 | gpt-6-luna/medium | 108.1 | 376920 | 4636 | ok |
+| B10 | cyolo2 | gpt-6-luna/medium | 113.5 | 256473 | 5165 | ok |
+| B03 | cyolo2,yolo1 | gpt-6-luna/high,opus/high | 422.1 | 424172 | 41405 | ok (APPROVED รอบ 1 โดย cyolo2) |
+| B09 | cyolo2,yolo1 | gpt-6-luna/high,opus/high | 424.9 | 273556 | 45687 | ok (APPROVED รอบ 1 โดย cyolo2) |
+| B11 | cyolo2 | gpt-6-luna/high | 492.9 | 1182611 | 18669 | ok |
+| B05 | cyolo2,yolo1 | gpt-6-luna/high,opus/high | 50358.9 | 944386 | 66696 | ok (APPROVED รอบ 2 โดย cyolo2) |
+| B06 | yolo1 | opus/high | 495.6 | 76 | 41926 | ok |
+| B12 | cyolo2 | gpt-6-luna/medium | 136.9 | 296038 | 6682 | ok |
+| B07 | yolo1 | sonnet/medium | 157.1 | 22 | 14823 | ok |
+| B13 | cyolo2 | gpt-6-luna/medium | 275.4 | 1569772 | 8244 | ok |
+
+การย้ายงานลูกทีม:
+| งาน | จาก | ไป | เหตุผล | เวลา |
+|---|---|---|---|---|
+| B07 | yolo1 |  | บัญชี yolo1 หยุดรับงาน: โควตา 98% ≥ เกณฑ์ 98% | 15:23:21 |
+
+โควตาของบัญชีที่ใช้:
+| บัญชี | โควตาล่าสุด |
+|---|---|
+| cyolo2 | week 24% (ข้อมูล 2026-12-11 15:24) |
+| yolo1 | session 8% · week 36% (ข้อมูล 2026-12-12 08:50) |

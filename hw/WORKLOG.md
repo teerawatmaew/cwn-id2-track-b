@@ -14,3 +14,6 @@
 | 8 | 2026-12-11T05:23:17Z | A4 | สคริปต์ตรวจตัวเลขทุกค่า TOTAL BAD = 0 (รวม PNG จริง) | [A4-verify.txt](results/answers/A4-verify.txt) |
 | 9 | 2026-12-11T05:26:15Z | B1 | ตรวจความพร้อม dag-planner (doctor) · แตก 13 บล็อก · dag ผ่าน | [answers/B1-blocks.md](results/answers/B1-blocks.md) · [plan/dag.png](plan/dag.png) · commit B1 |
 | 10 | 2026-12-11T05:46:53Z | B2 | ตรวจบัญชี yolo1 + cyolo2 · วางแผน KC-QUEST · What-if cyolo2 10% · เขียนบล็อกเสี่ยงสุด | [answers/B2-plan.md](results/answers/B2-plan.md) · [plan/PLAN.md](plan/PLAN.md) · commit B2 |
+| 11 | 2026-12-12T02:00:29Z | B3 | ทีมรันจริง ช่วง 1 ผ่าน 10/13 · โควตา Claude เต็ม (B05 B07 ล้ม) | [plan/run.json](plan/run.json) · [agent-team/run.log](agent-team/run.log) |
+| 12 | 2026-12-12T02:00:29Z | B3 | รอโควตารีเซ็ตแล้วรันต่อ (--resume) → ผ่าน 13/13 · 1,481,856 tokens | [agent-team/board.md](agent-team/board.md) · [agent-team/ledger.jsonl](agent-team/ledger.jsonl) |
+| 13 | 2026-12-12T02:00:29Z | B3 | REPORT.md + gantt จริง + อธิบาย B05 ที่คลาดมากที่สุด + ผล B13 | [answers/B3-report.md](results/answers/B3-report.md) · [plan/REPORT.md](plan/REPORT.md) · [plan/gantt-actual.png](plan/gantt-actual.png) · commit B3 |
