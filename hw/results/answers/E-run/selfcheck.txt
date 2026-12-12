@@ -1,0 +1,36 @@
+# ตรวจตัวเองก่อนส่ง (ไม่ใช่ hw_checker · เครื่องมือ precheck ของผู้สอนแจกวัน T0)
+# 2026-12-12 · โค้ดจาก git archive ของ commit a780407 + แก้ lib/test-api.ts (ลำดับล็อกของ reset) · เปิดใหม่ในโฟลเดอร์ว่าง: cp .env.example .env && docker compose up -d --build (COMPOSE_PROJECT_NAME=freshb)
+# /api/health = 200 หลังเริ่ม 94 วินาที (เกณฑ์ ≤ 600 วินาที)
+# ครั้งแรกก่อนแก้: reset ตอบ 500 (deadlock) 1 ครั้ง ทำให้ข้อ G2 ล้มตาม · หลังแก้: reset ขณะมีงานค้าง 15/15 = 200
+PASS | health | คาด 200 | ได้ 200
+PASS | login staff1 | คาด 200 | ได้ 200
+PASS | login staff2 | คาด 200 | ได้ 200
+PASS | login reviewer1 | คาด 200 | ได้ 200
+PASS | login admin1 | คาด 200 | ได้ 200
+PASS | รหัสผิด hw-test-pass | คาด True | ได้ True
+PASS | reset | คาด 200 | ได้ 200
+PASS | ส่งชุด 1 | คาด True | ได้ True
+PASS | ส่งชุด 2 | คาด True | ได้ True
+PASS | ค่าขอบ p39.png | คาด WARN | ได้ WARN
+PASS | ค่าขอบ p40.png | คาด WARN | ได้ WARN
+PASS | ค่าขอบ p41.png | คาด WARN | ได้ WARN
+PASS | ค่าขอบ p69.png | คาด WARN | ได้ WARN
+PASS | ค่าขอบ p70.png | คาด ALERT | ได้ ALERT
+PASS | ค่าขอบ p71.png | คาด ALERT | ได้ ALERT
+PASS | ค่าขอบ p34.png | คาด OK | ได้ OK
+PASS | ค่าขอบ p35.png | คาด WARN | ได้ WARN
+PASS | ค่าขอบ p36.png | คาด WARN | ได้ WARN
+PASS | ค่าขอบ p10_w59.png | คาด OK | ได้ OK
+PASS | ค่าขอบ p10_w60.png | คาด OK | ได้ OK
+PASS | ค่าขอบ p10_w61.png | คาด INVALID | ได้ INVALID
+PASS | ค่าขอบ p10_s99.png | คาด INVALID | ได้ INVALID
+PASS | ค่าขอบ p10_s100.png | คาด OK | ได้ OK
+PASS | ค่าขอบ p10_s101.png | คาด OK | ได้ OK
+PASS | ค่าขอบ p90_w61.png | คาด INVALID | ได้ INVALID
+PASS | ค่าขอบ p90_s99.png | คาด INVALID | ได้ INVALID
+PASS | ค่าขอบ house.png | คาด OK | ได้ OK
+PASS | reset | คาด 200 | ได้ 200
+PASS | G2 ขนาด 5,242,880 ไบต์ รับ=True | คาด True | ได้ True
+PASS | G2 ขนาด 5,242,881 ไบต์ รับ=False | คาด False | ได้ False
+PASS | G2 ผลของ p10_sz5242880.jpg | คาด OK | ได้ OK
+SUMMARY PASS 31 / 31

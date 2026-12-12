@@ -24,3 +24,5 @@
 | 18 | 2026-12-12T11:14:08Z | D1-D5 | ทีมทดสอบรอบ 2 ok 4/4 · เพิ่ม TC FR-16 · ผ่าน 46/47 · ตรวจพบ TC-SUM-2 เป็นสคริปต์ผิด | [D-run/run-r2.log](results/answers/D-run/run-r2.log) · [D-run/agent-team/](results/answers/D-run/agent-team/) |
 | 19 | 2026-12-12T11:14:08Z | D1-D5 | ทีมทดสอบรอบ 3 ok 2/2 · ผ่าน 47/47 × 3 การรัน · GIF 47 ไฟล์ใต้เพดาน · ล่าบั๊กจับได้ 4 TC | [test/TEST-REPORT.md](test/TEST-REPORT.md) · [test/BUG-HUNT.md](test/BUG-HUNT.md) · commit d08e20a |
 | 20 | 2026-12-12T11:14:08Z | D1-D5 | เทียบ BUGS-SECRET หลัง commit ผล: จับได้ 3 จาก 3 · สรุประยะ D | [answers/D-final.md](results/answers/D-final.md) · commit D เทียบเฉลย |
+| 21 | 2026-12-12T16:30:00Z | E | ตรวจตัวเองแทน precheck: เปิดจากโค้ดที่ commit ในโฟลเดอร์ใหม่ · health 94 วินาที · ผ่าน 31/31 (พบและแก้ reset deadlock) | [answers/E-run/selfcheck.txt](results/answers/E-run/selfcheck.txt) |
+| 22 | 2026-12-12T16:30:00Z | E | DELIVERY.md ฉบับระหว่างทาง: ตาราง US → Requirement → TC → ผล · ผล Serving รอระยะ C · ข้อสรุปตาม Exit Criteria | [DELIVERY.md](DELIVERY.md) · [answers/E-delivery.md](results/answers/E-delivery.md) · commit E |

@@ -15,6 +15,7 @@
 | D0 เตรียมระยะ D: เครื่องมือทดสอบ + พื้นที่ทำงานแยก + แผนทีมทดสอบ | 2026-12-12T02:26Z | Claude Code (VS Code) · Claude Opus 5.5 + agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/D0-prep.md](results/answers/D0-prep.md) |
 | D1-D5 รอบ 1 ทีมทดสอบรอบ 1 + แก้เว็บตามข้อบกพร่องที่พบ | 2026-12-12T04:10Z | Claude Code (VS Code) · Claude Opus 5.5 + agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/D-round1.md](results/answers/D-round1.md) |
 | D1-D5 ทีมทดสอบรอบ 2–3 · สรุประยะ D · เทียบเฉลยบั๊ก | 2026-12-12T11:14Z | Claude Code (VS Code) · Claude Opus 5.5 + agent-team · ทีม: yolo1 (Claude) + cyolo2 (Codex) | [answers/D-final.md](results/answers/D-final.md) |
+| E ระยะ E ฉบับระหว่างทาง · DELIVERY.md · ตรวจตัวเอง | 2026-12-12T16:30Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/E-delivery.md](results/answers/E-delivery.md) |
 
 ---
 
@@ -106,3 +107,11 @@
 งานที่สั่งต่อให้ AI ทำ:
 
 > ตรวจผลรอบ 2 (R01–R04) · พบ TC-SUM-2 เป็นสคริปต์ผิดแต่จัดเป็นเว็บผิด → รอบ 3 (R05–R06) แก้ assertion รันซ้ำ 3 ครั้ง แก้รายงานและล่าบั๊กใหม่ · ตรวจผล/GIF/traceability · คัดลอกเข้า repo · สแกนข้อมูลลับ · commit ผลแบบไม่ดูเฉลยก่อน แล้วเติมการเทียบ BUGS-SECRET
+
+## E · ระยะ E ฉบับระหว่างทาง · DELIVERY.md · ตรวจตัวเอง
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "เริ่มระยะ E กับ DELIVERY.md ต่อเลย"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> อ่านข้อกำหนดระยะ E และเกณฑ์ E3a/E3b · สร้างตาราง US → Requirement → TC → ผลด้วยสคริปต์ · เขียน DELIVERY.md · ตรวจตัวเองจาก clone ใหม่แทน hw_checker ที่ยังไม่ได้แจก · บันทึกขั้นที่ยังทำไม่ได้
