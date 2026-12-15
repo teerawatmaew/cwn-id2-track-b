@@ -30,3 +30,4 @@
 | 24 | 2026-12-12T17:30:00Z | M-prep | คู่มือรันวันเช่าเครื่องตามระยะ setup → teardown | [M-prep/RUNBOOK.md](results/answers/M-prep/RUNBOOK.md) |
 | 25 | 2026-12-13T02:00:00Z | PUB | repository เป็น public · push main 8be4782 · ตรวจข้อมูลลับก่อน push และตรวจเปิดได้จากภายนอก | [answers/PUB-public-repo.md](results/answers/PUB-public-repo.md) · https://github.com/teerawatmaew/cwn-id2-track-b |
 | 26 | 2026-12-15T00:00:00Z | T0-nonce | ได้ nonce `hnatbhhwby9n` · ป้าย `hw-2b-hnatbh` · SEED 1780708236 · ใส่ใน .env.example และ submission.json · สร้างและ push branch evidence-live (TAG) | [answers/T0-nonce.md](results/answers/T0-nonce.md) |
+| 27 | 2026-12-15T05:00:00Z | C-prep-1 | ตรวจเว็บจากโค้ดบน GitHub ด้วยป้าย `hw-2b-hnatbh` · พบและแก้ป้ายในล็อก NGINX โหมดจำลอง · ชุดทดสอบเต็มผ่าน 48/48 | [answers/C-prep-1-fresh-github.md](results/answers/C-prep-1-fresh-github.md) |
