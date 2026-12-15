@@ -64,6 +64,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         </header>
         <main>{children}</main>
         <footer
+          className={stamp.mode === 'gpu' ? 'stamp-sticky' : undefined}
           data-testid="build-stamp"
           data-tag={stamp.tag}
           data-ai-mode={stamp.mode}

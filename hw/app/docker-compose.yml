@@ -28,6 +28,8 @@ services:
       BUG_MODE: ${BUG_MODE:-0}
       STUDENT_TAG: ${STUDENT_TAG:-hw-2b-${NONCE:-}}
       VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+      # short commit for build-stamp: GIT_COMMIT=$(git rev-parse --short HEAD) docker compose up -d (or set it in .env)
+      GIT_COMMIT: ${GIT_COMMIT:-dev}
       TZ: ${TZ:-Asia/Bangkok}
     ports:
       - "3430:3000"

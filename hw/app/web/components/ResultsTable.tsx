@@ -28,12 +28,15 @@ export default function ResultsTable({
   refresh,
   pollMs = 0,
   onChanged,
+  showTrace = false,
 }: {
   initial: Row[];
   canOverride: boolean;
   refresh: () => Promise<Row[] | null>;
   pollMs?: number;
   onChanged?: () => void;
+  /** AI_MODE=gpu: print upstream · request_id under the file name (GPU scene gpu-e2e checks them in nginx_access.log). */
+  showTrace?: boolean;
 }) {
   const [rows, setRows] = useState(initial);
   const [target, setTarget] = useState<Row | null>(null);
@@ -87,7 +90,14 @@ export default function ResultsTable({
               data-p-pct={r.p_pct ?? undefined}
               data-label={r.label ?? undefined}
             >
-              <td>{r.item}</td>
+              <td>
+                {r.item}
+                {showTrace && r.request_id && (
+                  <div className="mono muted">
+                    {r.upstream} · {r.request_id}
+                  </div>
+                )}
+              </td>
               <td>{r.unit}</td>
               <td>{r.urgent ? 'ด่วน' : '-'}</td>
               <td>

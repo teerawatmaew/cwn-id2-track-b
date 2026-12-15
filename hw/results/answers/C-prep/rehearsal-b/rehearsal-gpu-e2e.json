@@ -1,0 +1,140 @@
+{
+  "scene": "gpu-e2e",
+  "base_url": "http://127.0.0.1:23430",
+  "batch_id": "45b8c30f-528f-4bc3-9524-4a04f4579ab4",
+  "gif": "/tmp/gpub-scenes/rehearsal/rehearsal-gpu-e2e.gif",
+  "from": "2026-12-15T05:02:15.050Z",
+  "to": "2026-12-15T05:02:32.066Z",
+  "summary": "สรุปชุดงาน\nOK 6 · WARN 0 · ALERT 4 · INVALID 0 · ERROR 0\n\nประมวลผลครบแล้ว (10/10)\n\ndb8e81973e.jpg · p 86% · พบอาคารที่มีร่องรอยความเสียหายในภาพ\n4c5c90a958.jpg · p 86% · พบอาคารที่มีร่องรอยความเสียหายในภาพ\n5f301850c5.jpg · p 83% · พบอาคารที่มีร่องรอยความเสียหายในภาพ",
+  "rows": [
+    {
+      "item": "a3923a7369.jpg",
+      "status": "OK",
+      "upstream": "127.0.0.1:8002",
+      "request_id": "e23553cb9682363f69cbfcb4298e5c9b",
+      "attempts": "1",
+      "seq": "706",
+      "label": "undamaged",
+      "p_pct": "27"
+    },
+    {
+      "item": "6595e60af5.jpg",
+      "status": "OK",
+      "upstream": "127.0.0.1:8001",
+      "request_id": "4fdf8a0eb060e00f1daaffd4b4bd84cb",
+      "attempts": "1",
+      "seq": "707",
+      "label": "undamaged",
+      "p_pct": "10"
+    },
+    {
+      "item": "db8e81973e.jpg",
+      "status": "ALERT",
+      "upstream": "127.0.0.1:8001",
+      "request_id": "ca3e47339651d215f5384cd64476bb77",
+      "attempts": "1",
+      "seq": "708",
+      "label": "damaged",
+      "p_pct": "86"
+    },
+    {
+      "item": "4c5c90a958.jpg",
+      "status": "ALERT",
+      "upstream": "127.0.0.1:8001",
+      "request_id": "fddcec38ccace70cd51004379662264a",
+      "attempts": "1",
+      "seq": "709",
+      "label": "damaged",
+      "p_pct": "86"
+    },
+    {
+      "item": "f2953f48f1.jpg",
+      "status": "OK",
+      "upstream": "127.0.0.1:8001",
+      "request_id": "2dd0405ba66ff5fd83c6dd9609620cf6",
+      "attempts": "1",
+      "seq": "710",
+      "label": "undamaged",
+      "p_pct": "16"
+    },
+    {
+      "item": "4a2217bead.jpg",
+      "status": "OK",
+      "upstream": "127.0.0.1:8002",
+      "request_id": "d4c15bb4ffdc0a4ea78dc628a3c132ec",
+      "attempts": "1",
+      "seq": "711",
+      "label": "undamaged",
+      "p_pct": "29"
+    },
+    {
+      "item": "5f301850c5.jpg",
+      "status": "ALERT",
+      "upstream": "127.0.0.1:8002",
+      "request_id": "11d14484fd5cef1b24e8c98e379a8b49",
+      "attempts": "1",
+      "seq": "712",
+      "label": "damaged",
+      "p_pct": "83"
+    },
+    {
+      "item": "9314f4733f.jpg",
+      "status": "OK",
+      "upstream": "127.0.0.1:8001",
+      "request_id": "3b9468cdf90abd249c3da85af5078db7",
+      "attempts": "1",
+      "seq": "713",
+      "label": "undamaged",
+      "p_pct": "1"
+    },
+    {
+      "item": "10b64ce422.jpg",
+      "status": "OK",
+      "upstream": "127.0.0.1:8002",
+      "request_id": "06bd1cc7170de230a8f57322e1aa5bda",
+      "attempts": "1",
+      "seq": "714",
+      "label": "undamaged",
+      "p_pct": "10"
+    },
+    {
+      "item": "b22e05319a.jpg",
+      "status": "ALERT",
+      "upstream": "127.0.0.1:8002",
+      "request_id": "004d2d6fb64c134266939a97d9e0d6b6",
+      "attempts": "1",
+      "seq": "715",
+      "label": "damaged",
+      "p_pct": "83"
+    }
+  ],
+  "upstreams": [
+    {
+      "upstream": "127.0.0.1:8001",
+      "state": "up",
+      "count": 450
+    },
+    {
+      "upstream": "127.0.0.1:8002",
+      "state": "up",
+      "count": 265
+    }
+  ],
+  "stamp_staff": {
+    "text": "hw-2b-hnatbh · AI_MODE=gpu · commit e87b287 · instance dryrun-0000 · 2026-12-15 05:02:16 UTC",
+    "tag": "hw-2b-hnatbh",
+    "mode": "gpu",
+    "commit": "e87b287",
+    "vast": "dryrun-0000",
+    "utc": "2026-12-15 05:02:16 UTC"
+  },
+  "stamp_admin": {
+    "text": "hw-2b-hnatbh · AI_MODE=gpu · commit e87b287 · instance dryrun-0000 · 2026-12-15 05:02:28 UTC",
+    "tag": "hw-2b-hnatbh",
+    "mode": "gpu",
+    "commit": "e87b287",
+    "vast": "dryrun-0000",
+    "utc": "2026-12-15 05:02:28 UTC"
+  },
+  "problems": []
+}

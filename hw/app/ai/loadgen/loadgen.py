@@ -12,8 +12,9 @@
 * Request = the real system prompt + [image, USER_TEXT] exactly like the Dispatcher / eval scripts, model
   "stormeye", stream true, temperature 0, max_tokens 128, stream_options.include_usage. Images are encoded
   once (RGB, bicubic to image_size from train-config.json, PNG) before the first level.
-* Every request (warm-up and errors included) is appended to loadgen_raw.jsonl at once. t_first = first byte
-  of the response body, completion_tokens from the usage chunk. Error = HTTP != 200, connect failure,
+* Every request (warm-up and errors included) is appended to loadgen_raw.jsonl at once. t_first = first SSE
+  chunk whose delta.content is non-empty (spec, 15 Dec 2569: the opening chunk with empty content does not count),
+  completion_tokens from the usage chunk. Error = HTTP != 200, connect failure,
   > 60 s to the last chunk, stream ended before [DONE] (stream_broken), or completion_tokens < 2.
 * `run` is numbered automatically per (config, n): 1 + the highest run already in the raw file.
 """
@@ -117,6 +118,7 @@ class Runner:
         t_start = time.time()
         result["t_start"] = iso(t_start)
         got_done = False
+        started = False  # any body byte arrived: a break after this is stream_broken
         try:
             if item_id in self.missing:
                 raise RuntimeError(self.missing[item_id])
@@ -129,8 +131,7 @@ class Runner:
                     line = response.readline()
                     if not line:
                         break
-                    if result["t_first"] is None:
-                        result["t_first"] = iso(time.time())  # first byte of the response body
+                    started = True
                     if time.time() - t_start > timeout:
                         raise TimeoutError(f"no last chunk within {timeout:.0f} s")
                     if not line.startswith(b"data:"):
@@ -139,6 +140,13 @@ class Runner:
                     if data == b"[DONE]":
                         got_done = True
                         break
+                    if result["t_first"] is None and b'"content"' in data:
+                        try:
+                            choices = json.loads(data).get("choices") or []
+                        except ValueError:
+                            choices = []
+                        if any(((c or {}).get("delta") or {}).get("content") for c in choices):
+                            result["t_first"] = iso(time.time())  # first chunk carrying answer text
                     if b'"usage"' in data and b'"completion_tokens"' in data:
                         usage = (json.loads(data).get("usage") or {})
                         if usage.get("completion_tokens") is not None:
@@ -149,7 +157,7 @@ class Runner:
                 if result["status"] != 200:
                     result["error"] = f"HTTP {result['status']}"
                 elif not got_done:
-                    result["stream_broken"] = result["t_first"] is not None
+                    result["stream_broken"] = started
                     result["error"] = "stream ended before [DONE]"
                 elif (result["completion_tokens"] or 0) < 2:
                     result["error"] = f"completion_tokens < 2 ({result['completion_tokens']})"
@@ -161,7 +169,7 @@ class Runner:
         except Exception as exc:  # connect refused, socket timeout, broken chunked stream, ...
             timed_out = isinstance(exc, TimeoutError) or "timed out" in str(exc)
             result["error"] = ("timeout: " if timed_out else "") + (f"{type(exc).__name__}: {exc}")
-            if result["t_first"] is not None and not got_done and not timed_out:
+            if started and not got_done and not timed_out:
                 result["stream_broken"] = True  # the stream had started and broke before [DONE]
         result["t_end"] = iso(time.time())
         with self.lock:

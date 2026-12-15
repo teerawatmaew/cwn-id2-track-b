@@ -16,7 +16,15 @@ export interface BatchData {
 
 const FINAL = ['OK', 'WARN', 'ALERT', 'INVALID', 'ERROR'] as const;
 
-export default function BatchLive({ initial, canOverride }: { initial: BatchData; canOverride: boolean }) {
+export default function BatchLive({
+  initial,
+  canOverride,
+  showTrace = false,
+}: {
+  initial: BatchData;
+  canOverride: boolean;
+  showTrace?: boolean;
+}) {
   const [batch, setBatch] = useState(initial);
 
   const load = useCallback(async (): Promise<BatchData | null> => {
@@ -65,6 +73,7 @@ export default function BatchLive({ initial, canOverride }: { initial: BatchData
       <ResultsTable
         initial={batch.items}
         canOverride={canOverride}
+        showTrace={showTrace}
         refresh={async () => (await load())?.items ?? null}
       />
     </>

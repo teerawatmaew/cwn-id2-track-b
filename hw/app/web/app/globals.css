@@ -8,6 +8,8 @@ main { flex:1; width:100%; max-width:1200px; margin:0 auto; padding:20px 16px; }
 nav { display:flex; gap:16px; flex:1; } nav a { color:var(--fg); text-decoration:none; } nav a:hover { color:var(--brand); }
 .who { display:flex; align-items:center; gap:12px; color:var(--muted); font-size:.9rem; }
 footer { padding:10px 16px; font-size:.8rem; color:var(--muted); border-top:1px solid var(--line); background:#fff; font-family:ui-monospace,monospace; }
+/* AI_MODE=gpu: keep build-stamp on screen in the GPU scene recordings */
+footer.stamp-sticky { position:sticky; bottom:0; z-index:5; }
 h1 { margin:0 0 16px; font-size:1.5rem; }
 .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:16px; }
 .form { display:flex; flex-direction:column; gap:12px; max-width:420px; }

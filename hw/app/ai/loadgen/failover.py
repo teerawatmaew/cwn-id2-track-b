@@ -93,9 +93,9 @@ def main() -> None:
         subprocess.run(args.start_command, shell=True, check=False)
     write_json(args.timeline, timeline)
 
-    from summarize import summarize_failover
+    from summarize import summarize_failover, timestamp
 
-    result = summarize_failover(rows, level_start)
+    result = summarize_failover(rows, level_start, timestamp(timeline["stop_utc"]) if timeline["stop_utc"] else None)
     print(json.dumps({"n_users": n_users, **result}, indent=2))
     if stop_errors:
         raise SystemExit("; ".join(stop_errors))

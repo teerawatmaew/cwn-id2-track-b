@@ -23,7 +23,11 @@ export default async function BatchPage({ params }: { params: Promise<{ id: stri
         ชุดงาน <span className="mono">{batch.id}</span> · {batch.unit}
         {batch.urgent ? ' · ด่วน' : ''}
       </h1>
-      <BatchLive initial={JSON.parse(JSON.stringify(batch))} canOverride={user.username === 'reviewer1'} />
+      <BatchLive
+        initial={JSON.parse(JSON.stringify(batch))}
+        canOverride={user.username === 'reviewer1'}
+        showTrace={process.env.AI_MODE === 'gpu'}
+      />
     </>
   );
 }

@@ -1,0 +1,26 @@
+[failover] t0 2026-12-15T05:04:12.582Z · 4 users · run 2
+[05:04:12.591] t0 line received · remote t0 2026-12-15T05:04:12.582Z · local-remote 0.01 s
+[05:04:12.592] t0 2026-12-15T05:04:12.591Z (FAILOVER_CMD) · window 25-45 s · now t+0.0 s
+[2026-12-15T05:04:44.609Z] stopped :8002 (process group 1128)
+[failover] stopped 127.0.0.1:8002 at 2026-12-15T05:04:42.580Z (t+32.0 s)
+Created /tmp/gpub-scenes/rehearsal/rehearsal-gpu-failover.gif (628213 bytes, 20.000000s, 10 fps, 256 colors, width 960)
+[05:05:01.564] waiting for failover.py to finish (90 s + restart) ...
+[2026-12-15T05:05:42Z] GPU 1 :8002 max-num-seqs 256
+ready :8002 after 2 s · models: base,stormeye
+{
+  "n_users": 4,
+  "requests_0_30": 408,
+  "errors_0_30": 2,
+  "stream_broken_0_30": 2,
+  "requests_30_40": 132,
+  "errors_30_40": 0,
+  "stream_broken_30_40": 0,
+  "requests_40_90": 668,
+  "errors_40_90": 0,
+  "stream_broken_40_90": 0,
+  "pass": true
+}
+[05:05:44.881] failover.py exit code 0
+[05:05:44.881] meta /tmp/gpub-scenes/meta2/rehearsal-gpu-failover.json
+[05:05:44.881] GPU1 down at t+30.5 s · GPU0 615->762 after the stop · fed 490 items
+[05:05:44.882] scene failover: all checks passed

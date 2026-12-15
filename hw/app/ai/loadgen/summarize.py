@@ -9,7 +9,8 @@ ttft_ms = t_first - t_start · speed_tps = (completion_tokens - 1) / max(t_end -
 Counted requests of a level: t_start in [level_start + 10 s, level_start + 70 s). Error rate over counted;
 nearest-rank p95 ttft / p5 speed over counted successes; throughput = counted successes / 60;
 tokens_per_s = sum completion_tokens of counted successes / 60. Capacity = highest n of run 1 that passes.
-Failover: errors and stream_broken by t_start in [0,30) [30,40) [40,90) s from t0_utc; pass = no error in [40,90).
+Failover: errors and stream_broken by t_start in [0,30) [30,40) [40,90) s from t0_utc; a request that started before
+the stop but had not ended at stop_utc counts in [30,40) (spec, 15 Dec 2569); pass = no error in [40,90).
 """
 
 from __future__ import annotations
@@ -79,10 +80,22 @@ def summarize_level(rows: list[dict[str, Any]], warmup: float, duration: float,
             "pass": passed}
 
 
-def summarize_failover(rows: list[dict[str, Any]], t0: float) -> dict[str, Any]:
+def failover_window(row: dict[str, Any], t0: float, stop: float | None = None) -> str | None:
+    """'0_30' · '30_40' · '40_90' by t_start; in flight at the stop (stop = epoch of stop_utc) -> '30_40'."""
+    start = timestamp(row.get("t_start"))
+    if start is None or not t0 <= start < t0 + 90:
+        return None
+    end = timestamp(row.get("t_end"))
+    stop = t0 + 30 if stop is None else stop
+    if start < t0 + 30:
+        return "30_40" if end is None or end > stop else "0_30"
+    return "30_40" if start < t0 + 40 else "40_90"
+
+
+def summarize_failover(rows: list[dict[str, Any]], t0: float, stop: float | None = None) -> dict[str, Any]:
     result: dict[str, Any] = {}
-    for label, start, end in (("0_30", 0, 30), ("30_40", 30, 40), ("40_90", 40, 90)):
-        part = [row for row in rows if t0 + start <= (timestamp(row.get("t_start")) or -1.0) < t0 + end]
+    for label in ("0_30", "30_40", "40_90"):
+        part = [row for row in rows if failover_window(row, t0, stop) == label]
         result[f"requests_{label}"] = len(part)
         result[f"errors_{label}"] = sum(is_error(row) for row in part)
         result[f"stream_broken_{label}"] = sum(bool(row.get("stream_broken")) for row in part)
@@ -121,7 +134,8 @@ def main() -> None:
         first_run = min((int(r["run"]) for r in fail_rows), default=1)
         fail_rows = [row for row in fail_rows if int(row["run"]) == first_run]
         t0 = timestamp(timeline["t0_utc"])
-        summary["failover"] = {"n_users": timeline["n_users"], **summarize_failover(fail_rows, t0 or 0.0)}
+        summary["failover"] = {"n_users": timeline["n_users"],
+                               **summarize_failover(fail_rows, t0 or 0.0, timestamp(timeline.get("stop_utc")))}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))

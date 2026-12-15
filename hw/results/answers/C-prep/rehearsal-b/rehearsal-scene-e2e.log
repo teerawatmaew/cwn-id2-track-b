@@ -1,0 +1,17 @@
+[05:02:14.279] gpu-e2e: 10 items from /tmp/gpub-scenes/c1-items
+[05:02:16.844] batch 45b8c30f-528f-4bc3-9524-4a04f4579ab4
+Created /tmp/gpub-scenes/rehearsal/rehearsal-gpu-e2e.gif (2730273 bytes, 17.000000s, 10 fps, 256 colors, width 960)
+[05:02:36.405] meta /tmp/gpub-scenes/hw/test/e2e/gpu-scenes/out/rehearsal-gpu-e2e.json
+[05:02:36.406] batch 45b8c30f-528f-4bc3-9524-4a04f4579ab4 · สรุปชุดงาน OK 6 · WARN 0 · ALERT 4 · INVALID 0 · ERROR 0 ประมวลผลครบแล้ว (10/10) db8e81973e.jpg · p 86% · พบอาคารที่มีร่
+[05:02:36.406]   a3923a7369.jpg OK 127.0.0.1:8002 e23553cb9682363f69cbfcb4298e5c9b
+[05:02:36.406]   6595e60af5.jpg OK 127.0.0.1:8001 4fdf8a0eb060e00f1daaffd4b4bd84cb
+[05:02:36.406]   db8e81973e.jpg ALERT 127.0.0.1:8001 ca3e47339651d215f5384cd64476bb77
+[05:02:36.406]   4c5c90a958.jpg ALERT 127.0.0.1:8001 fddcec38ccace70cd51004379662264a
+[05:02:36.406]   f2953f48f1.jpg OK 127.0.0.1:8001 2dd0405ba66ff5fd83c6dd9609620cf6
+[05:02:36.406]   4a2217bead.jpg OK 127.0.0.1:8002 d4c15bb4ffdc0a4ea78dc628a3c132ec
+[05:02:36.406]   5f301850c5.jpg ALERT 127.0.0.1:8002 11d14484fd5cef1b24e8c98e379a8b49
+[05:02:36.406]   9314f4733f.jpg OK 127.0.0.1:8001 3b9468cdf90abd249c3da85af5078db7
+[05:02:36.406]   10b64ce422.jpg OK 127.0.0.1:8002 06bd1cc7170de230a8f57322e1aa5bda
+[05:02:36.406]   b22e05319a.jpg ALERT 127.0.0.1:8002 004d2d6fb64c134266939a97d9e0d6b6
+[05:02:36.406] next: python3 hw/app/ai/deploy/e2e_report.py --batch 45b8c30f-528f-4bc3-9524-4a04f4579ab4 --base-url http://127.0.0.1:23430 --nginx-log-cmd "..."
+[05:02:36.406] scene e2e: all checks passed
