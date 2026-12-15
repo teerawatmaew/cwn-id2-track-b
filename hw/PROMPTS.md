@@ -20,6 +20,7 @@
 | PUB เผยแพร่ repository แบบ Public | 2026-12-13T02:00Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/PUB-public-repo.md](results/answers/PUB-public-repo.md) |
 | T0-nonce รับ nonce · ใส่ป้ายเครื่อง · สร้าง evidence-live | 2026-12-15T00:00Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/T0-nonce.md](results/answers/T0-nonce.md) |
 | C-prep-1 ตรวจเว็บจาก GitHub ด้วยป้ายจริง | 2026-12-15T05:00Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/C-prep-1-fresh-github.md](results/answers/C-prep-1-fresh-github.md) |
+| FALLBACK แผนสำรอง recorder / ชุดวัดผล · ราคาเครื่อง | 2026-12-15T06:00Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/FALLBACK-prep.md](results/answers/FALLBACK-prep.md) |
 
 ---
 
@@ -151,3 +152,11 @@
 งานที่สั่งต่อให้ AI ทำ:
 
 > clone repo สาธารณะ เปิดด้วย 3 คำสั่ง ตรวจ build-stamp และ log_format ของ NGINX ว่าเป็นป้ายจริง
+
+## FALLBACK · แผนสำรอง recorder / ชุดวัดผล · ราคาเครื่อง
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "เริ่ม C → A → B → D → E ได้เลย"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> D: ค้นราคาเครื่อง 2 GPU บน Vast.ai (ค้นอย่างเดียว) · E: เขียนตัวบันทึก heartbeat สำรองตามรูปแบบในข้อตัวอย่าง และตัวสร้างชุดวัดผลแทนด้วยวิธีเดียวกับข้อตัวอย่างของผู้สอน แล้วตรวจไม่ซ้ำกับชุดเทรน
