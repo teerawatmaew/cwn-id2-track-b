@@ -29,3 +29,4 @@
 | 23 | 2026-12-12T17:30:00Z | M-prep | เตรียมระยะ M/C: ตรวจสคริปต์เทียบสเปก แก้ 23 ข้อ ซ้อมรันบน CPU ด้วย nonce ปลอม ผ่านทุกขั้น · ชุดทดสอบเดิม TC-FR16-1 และ TC-FR16-2 รันซ้ำกับสคริปต์ใหม่ ผ่าน 2/2 | [answers/M-prep.md](results/answers/M-prep.md) · [M-prep/dryrun/](results/answers/M-prep/dryrun/) |
 | 24 | 2026-12-12T17:30:00Z | M-prep | คู่มือรันวันเช่าเครื่องตามระยะ setup → teardown | [M-prep/RUNBOOK.md](results/answers/M-prep/RUNBOOK.md) |
 | 25 | 2026-12-13T02:00:00Z | PUB | repository เป็น public · push main 8be4782 · ตรวจข้อมูลลับก่อน push และตรวจเปิดได้จากภายนอก | [answers/PUB-public-repo.md](results/answers/PUB-public-repo.md) · https://github.com/teerawatmaew/cwn-id2-track-b |
+| 26 | 2026-12-15T00:00:00Z | T0-nonce | ได้ nonce `hnatbhhwby9n` · ป้าย `hw-2b-hnatbh` · SEED 1780708236 · ใส่ใน .env.example และ submission.json · สร้างและ push branch evidence-live (TAG) | [answers/T0-nonce.md](results/answers/T0-nonce.md) |

@@ -18,6 +18,7 @@
 | E ระยะ E ฉบับระหว่างทาง · DELIVERY.md · ตรวจตัวเอง | 2026-12-12T16:30Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/E-delivery.md](results/answers/E-delivery.md) |
 | M-prep เตรียมระยะ M/C · ตรวจและซ้อมรันสคริปต์ก่อนเช่าเครื่อง | 2026-12-12T17:30Z | Claude Code (VS Code) · Claude Opus 5.5 + subagent | [answers/M-prep.md](results/answers/M-prep.md) |
 | PUB เผยแพร่ repository แบบ Public | 2026-12-13T02:00Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/PUB-public-repo.md](results/answers/PUB-public-repo.md) |
+| T0-nonce รับ nonce · ใส่ป้ายเครื่อง · สร้าง evidence-live | 2026-12-15T00:00Z | Claude Code (VS Code) · Claude Opus 5.5 | [answers/T0-nonce.md](results/answers/T0-nonce.md) |
 
 ---
 
@@ -133,3 +134,11 @@
 งานที่สั่งต่อให้ AI ทำ:
 
 > ตรวจข้อมูลลับด้วย gitleaks · ปรับ README ใต้ส่วนหัวบังคับ · push main · ตรวจว่าเปิดได้จากภายนอก
+
+## T0-nonce · รับ nonce · ใส่ป้ายเครื่อง · สร้าง evidence-live
+
+พรอมต์จากผู้ใช้ (ข้อความจริง): "ข้อ1 anrv0jf5b9kf ข้อ6 hnatbhhwby9n recheck ให้ด้วย แล้วจัดการได้เลย"
+
+งานที่สั่งต่อให้ AI ทำ:
+
+> ตรวจรูปแบบ nonce · คำนวณป้ายเครื่องและ SEED · แทนค่าชั่วคราวในไฟล์ · สร้าง branch evidence-live ที่มีไฟล์ TAG แล้ว push
