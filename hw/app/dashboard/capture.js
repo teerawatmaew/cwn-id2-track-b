@@ -62,7 +62,10 @@ async function vastShot(context) {
   if (!context) return null;
   const page = await context.newPage();
   try {
-    await page.goto(vastUrl, { waitUntil: 'networkidle', timeout: 30_000 });
+    // cloud.vast.ai keeps polling, so 'networkidle' never fires (tested 15 Dec 2569 with a real login): wait for load + 5 s
+    await page.goto(vastUrl, { waitUntil: 'domcontentloaded', timeout: 30_000 });
+    await page.waitForLoadState('load', { timeout: 10_000 }).catch(() => {});
+    await page.waitForTimeout(5_000);
     await page.addStyleTag({ content: BLUR_CSS });
     const blurred = await page.evaluate(blurSensitive);
     await page.waitForTimeout(300);

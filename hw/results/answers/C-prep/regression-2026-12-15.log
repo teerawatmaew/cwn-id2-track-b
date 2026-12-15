@@ -1,0 +1,175 @@
+# Regression Track B (mock mode) 2026-12-15T07:49:37Z
+# repo https://github.com/teerawatmaew/cwn-id2-track-b.git main, expected commit 9b133df
+
+## 1. stop long-lived stack roadcount (stop only, not down) (2026-12-15T07:49:37Z)
+ Container roadcount-nginx-1 Stopping 
+ Container roadcount-db-1 Stopping 
+ Container roadcount-web-1 Stopping 
+ Container roadcount-nginx-1 Stopped 
+ Container roadcount-mock-ai-1-1 Stopping 
+ Container roadcount-mock-ai-0-1 Stopping 
+ Container roadcount-db-1 Stopped 
+ Container roadcount-web-1 Stopped 
+ Container roadcount-mock-ai-1-1 Stopped 
+ Container roadcount-mock-ai-0-1 Stopped 
+roadcount-db-1 exited
+roadcount-mock-ai-0-1 exited
+roadcount-mock-ai-1-1 exited
+roadcount-nginx-1 exited
+roadcount-web-1 exited
+
+## 2. fresh clone (2026-12-15T07:49:37Z)
+HEAD 9b133df branch main
+
+## 3. setup per spec (3 commands, project name regrb) (2026-12-15T07:50:13Z)
+$ cp .env.example .env
+$ docker compose -p regrb up -d --build
+ Volume regrb_pgdata Created 
+ Network regrb_default Created 
+ Network regrb_default Created 
+ Container regrb-db-1 Creating 
+ Container regrb-mock-ai-1-1 Creating 
+ Container regrb-mock-ai-0-1 Creating 
+ Container regrb-mock-ai-1-1 Created 
+ Container regrb-mock-ai-0-1 Created 
+ Container regrb-nginx-1 Creating 
+ Container regrb-db-1 Created 
+ Container regrb-web-1 Creating 
+ Container regrb-web-1 Created 
+ Container regrb-nginx-1 Created 
+ Container regrb-db-1 Starting 
+ Container regrb-mock-ai-1-1 Starting 
+ Container regrb-mock-ai-0-1 Starting 
+ Container regrb-db-1 Started 
+ Container regrb-db-1 Waiting 
+ Container regrb-mock-ai-1-1 Started 
+ Container regrb-mock-ai-0-1 Started 
+ Container regrb-nginx-1 Starting 
+ Container regrb-nginx-1 Started 
+ Container regrb-db-1 Healthy 
+ Container regrb-web-1 Starting 
+ Container regrb-web-1 Started 
+compose up exit 0, returned after 9 s
+
+## 4. time to /api/health 200 (from start of docker compose up) (2026-12-15T07:50:22Z)
+health HTTP 200 after 11 s from compose-up start (2 s after compose up returned) body: {"status":"ok"}
+regrb-db-1 running 5432/tcp
+regrb-mock-ai-0-1 running 8000/tcp
+regrb-mock-ai-1-1 running 8000/tcp
+regrb-nginx-1 running 80/tcp, 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+regrb-web-1 running 0.0.0.0:3430->3000/tcp, [::]:3430->3000/tcp
+
+## 5. build-stamp (2026-12-15T07:50:24Z)
+GET /login HTTP 200
+build-stamp text: hw-2b-hnatbh · AI_MODE=mock · commit dev · 2026-12-15 07:50:24 UTC
+build-stamp attrs: <footer data-testid="build-stamp" data-tag="hw-2b-hnatbh" data-ai-mode="mock" data-commit="dev" data-vast-instance-id="" data-utc="2026-12-15 07:50:24 UTC">
+stamp contains tag hw-2b-hnatbh: YES
+data-ai-mode="mock"
+
+## 6. e2e Playwright full suite (same command as C-prep/fresh-github-full-suite.log) (2026-12-15T07:50:24Z)
+harness = copy of /workspace/plans/stormeye-test/work (has node_modules + sut/app) so nothing in the workspace is overwritten
+diff harness test code vs fresh clone hw/test (specs, lib, config):
+  specs identical
+  lib identical
+  playwright.config.ts identical
+  package.json identical
+$ npx playwright test --reporter=line --workers=1 --output=/tmp/regr-b-e2e/pw-output
+npm notice run npx
+npm notice run 'playwright' test --reporter=line --workers=1 --output=/tmp/regr-b-e2e/pw-output
+
+Running 48 tests using 1 worker
+
+[1/48] specs/group-a.spec.ts:31:1 › TC-R1-1 p39 → WARN
+[2/48] specs/group-a.spec.ts:36:1 › TC-R1-2 p40 → WARN
+[3/48] specs/group-a.spec.ts:41:1 › TC-R1-3 p41 → WARN
+[4/48] specs/group-a.spec.ts:46:1 › TC-R1-4 p69 → WARN
+[5/48] specs/group-a.spec.ts:51:1 › TC-R1-5 p70 → ALERT
+[6/48] specs/group-a.spec.ts:56:1 › TC-R1-6 p71 → ALERT
+[7/48] specs/group-a.spec.ts:61:1 › TC-R1-7 p0, p100, p65, p66 → OK, ALERT, WARN, WARN
+[8/48] specs/group-a.spec.ts:69:1 › TC-R2-1 p34 → OK
+[9/48] specs/group-a.spec.ts:74:1 › TC-R2-2 p35 → WARN
+[10/48] specs/group-a.spec.ts:79:1 › TC-R2-3 p36 → WARN
+[11/48] specs/group-a.spec.ts:84:1 › TC-R3-1 p10_w59 → OK
+[12/48] specs/group-a.spec.ts:89:1 › TC-R3-2 p10_w60 → OK
+[13/48] specs/group-a.spec.ts:94:1 › TC-R3-3 p10_w61 → INVALID
+[14/48] specs/group-a.spec.ts:99:1 › TC-R3-4 p10_c230, p10_c229 → INVALID, OK
+[15/48] specs/group-a.spec.ts:105:1 › TC-R4-1 p10_s99 → INVALID
+[16/48] specs/group-a.spec.ts:110:1 › TC-R4-2 p10_s100 → OK
+[17/48] specs/group-a.spec.ts:115:1 › TC-R4-3 p10_s101 → OK
+[18/48] specs/group-a.spec.ts:120:1 › TC-R4-4 p10_h99, p10_h100 → INVALID, OK
+[19/48] specs/group-a.spec.ts:126:1 › TC-PRI-1 p90_w61 → INVALID
+[20/48] specs/group-a.spec.ts:131:1 › TC-PRI-2 p90_s99 → INVALID
+[21/48] specs/group-a.spec.ts:136:1 › TC-PRI-3 p90_w60 → ALERT, p35_w60 → WARN
+[22/48] specs/group-a.spec.ts:142:1 › TC-SUM-1 p10, p45, p72, p90 → batch summary
+[23/48] specs/group-a.spec.ts:160:1 › TC-SUM-2 p80 ties and poison error → top three by seq
+[24/48] specs/group-a.spec.ts:194:1 › TC-MOCK-1 house → default p10 OK
+[25/48] specs/group-a.spec.ts:202:1 › TC-ANS-1 p49, p50, p101 → parsed labels, probabilities and summaries
+[26/48] specs/group-b-queue.spec.ts:105:1 › TC-G1-1 ขนาดชุด 0 · 1 · 2 · 29 · 30 · 31
+[27/48] specs/group-b-queue.spec.ts:154:1 › TC-G2-1 ขนาดไฟล์ 5,242,879 · 5,242,880 · 5,242,881 ไบต์
+[28/48] specs/group-b-queue.spec.ts:179:1 › TC-G2-2 ชนิดไฟล์ตาม magic bytes · ผิดไฟล์เดียวปฏิเสธทั้งชุด
+[29/48] specs/group-b-queue.spec.ts:205:1 › TC-G3-1 ชุดด่วน 4 · 5 · 6
+[30/48] specs/group-b-queue.spec.ts:237:1 › TC-G4-1 ลำดับ 4 : 1 ของ Dispatcher (data-seq)
+[31/48] specs/group-b-queue.spec.ts:301:1 › TC-G5-1 ลองซ้ำ ≤ 3 · fail2 · poison · ส่งใหม่ได้
+[32/48] specs/group-b-queue.spec.ts:334:1 › TC-G6-1 เพดาน 200 · รายการที่ 201 ได้ 429 · ด่วนยังรับ
+[33/48] specs/group-b-queue.spec.ts:389:1 › TC-G6-2 สูตร Retry-After ตามจำนวนส่วนเกิน
+[34/48] specs/group-b-queue.spec.ts:415:1 › TC-TEL-1 ชุด 30 ภาพเสร็จ ≤ 60 วินาที + กระจาย 2 upstream (3 รอบ)
+specs/group-b-queue.spec.ts:415:1 › TC-TEL-1 ชุด 30 ภาพเสร็จ ≤ 60 วินาที + กระจาย 2 upstream (3 รอบ)
+TC-TEL-1 round 1: 3.4 s · data-upstream ตัวอย่าง 172.27.0.3:8000
+
+TC-TEL-1 round 2: 3.4 s · data-upstream ตัวอย่าง 172.27.0.4:8000
+
+TC-TEL-1 round 3: 3.4 s · data-upstream ตัวอย่าง 172.27.0.3:8000
+
+[35/48] specs/group-c.spec.ts:131:1 › TC-LOGIN-1 health, 4 accounts, build-stamp, session cookie, and p10 result
+[36/48] specs/group-c.spec.ts:168:1 › TC-LOGIN-2 rejects bad credentials, anonymous access, and invalid test keys
+[37/48] specs/group-c.spec.ts:202:1 › TC-RES-1 results rows expose attributes, newest first, and batch link
+[38/48] specs/group-c.spec.ts:228:1 › TC-G8-1 override reason boundaries, trim, Thai code points, and original status
+[39/48] specs/group-c.spec.ts:265:1 › TC-G9-1 daily report counts final statuses and reflects override
+[40/48] specs/group-c.spec.ts:299:1 › TC-G10-1 report rounding and red threshold at 6.25, 49.49, 50.0, and 50.51
+[41/48] specs/group-c.spec.ts:322:1 › TC-G10-2 49.9 and 50.1 threshold with 335 rows on one results page
+[42/48] specs/group-c.spec.ts:343:1 › TC-G11-1 downloaded CSV columns and values match report rows
+[43/48] specs/group-c.spec.ts:387:1 › TC-G12-1 staff2 cannot access staff1 results or batch
+[44/48] specs/group-c.spec.ts:413:1 › TC-G12-2 admin has telemetry access but cannot submit or override
+[45/48] specs/group-c.spec.ts:446:1 › TC-G12-3 staff cannot access reports or override, reviewer sees both units
+[46/48] specs/group-d-train.spec.ts:41:1 › TC-FR16-1 train_lora.py --dry-run สร้างไฟล์ผลและหยุดด้วย time guard
+[47/48] specs/group-d-train.spec.ts:69:1 › TC-FR16-2 eval_val.py --self-test ตรงตัวอย่าง TP4 FN1 FP2 TN3
+[48/48] specs/smoke.spec.ts:4:1 › health endpoint responds and staff1 can sign in
+  48 passed (6.0m)
+playwright exit 0
+
+## 8. NGINX access log of this stack (last field must be hw-2b-hnatbh) (2026-12-15T07:56:24Z)
+lines: 832
+e385e79fa3bf15ca0be01bf89a2ab13e|1797321372.804|172.27.0.3:8000|0.201|0.201|200|POST|/v1/chat/completions|hw-2b-hnatbh
+b840cb0b85ccc184505c4564adc18de3|1797321378.911|172.27.0.4:8000|0.202|0.201|200|POST|/v1/chat/completions|hw-2b-hnatbh
+21389c7bac30373b62de3b944dd3c5e4|1797321379.132|172.27.0.3:8000|0.202|0.202|200|POST|/v1/chat/completions|hw-2b-hnatbh
+distinct last field:
+    832 hw-2b-hnatbh
+
+## 9. done B 2026-12-15T07:56:24Z (2026-12-15T07:56:24Z)
+
+## 10. teardown own stack regrb (2026-12-15T07:56:35Z)
+ Network regrb_default Removing 
+ Volume regrb_pgdata Removing 
+ Volume regrb_pgdata Removed 
+ Network regrb_default Removed 
+remaining regrb containers: 0  volumes: 0
+
+## 11. restart long-lived stack roadcount (2026-12-15T07:56:46Z)
+ Container roadcount-web-1 Starting 
+ Container roadcount-mock-ai-0-1 Starting 
+ Container roadcount-db-1 Starting 
+ Container roadcount-mock-ai-1-1 Starting 
+ Container roadcount-mock-ai-0-1 Started 
+ Container roadcount-web-1 Started 
+ Container roadcount-db-1 Started 
+ Container roadcount-mock-ai-1-1 Started 
+ Container roadcount-nginx-1 Starting 
+ Container roadcount-nginx-1 Started 
+roadcount /api/health HTTP 200 after 1 s body {"status":"ok"}
+roadcount-db-1 running Up 1 second (health: starting)
+roadcount-mock-ai-0-1 running Up 2 seconds
+roadcount-mock-ai-1-1 running Up 1 second
+roadcount-nginx-1 running Up 1 second
+roadcount-web-1 running Up 2 seconds
+regra/regrb containers left: 0/0
+roadcount re-check 2026-12-15T07:56:54Z: /api/health HTTP 200 · roadcount-db-1=Up 7 seconds (healthy) roadcount-mock-ai-0-1=Up 7 seconds roadcount-mock-ai-1-1=Up 6 seconds roadcount-nginx-1=Up 6 seconds roadcount-web-1=Up 7 seconds 

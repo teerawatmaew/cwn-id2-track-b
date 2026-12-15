@@ -137,5 +137,5 @@ $P loadgen/summarize.py --raw ~/hw/results/serving/loadgen_raw.jsonl --output ~/
 - vLLM จริง: เปิดเครื่อง · LoRA กับ Qwen3-VL · หน่วยความจำที่ 0.90 บนการ์ด 24 GB (ตรวจ flag กับซอร์ส vLLM 0.35 แล้ว)
 - token จริงของ vLLM ที่ประกอบเป็นค่า `label` ถ้าไม่ตรง สคริปต์จะแจ้ง "logprobs do not align"
 - เทรน 2 GPU (DDP/NCCL) และหน่วยความจำที่ batch 4 · เวลาเทรนจริง
-- หน้า Vast.ai จริงกับการเบลอ · พอร์ตที่ Vast map ให้ 8080
+- พอร์ตที่ Vast map ให้ 8080 · หน้า Vast ตอนมีเครื่องรันอยู่ (ทดสอบการเบลอกับหน้าจริงแล้ว 15 ธ.ค. เฉพาะตอนไม่มีเครื่อง · [ภาพทดสอบ](../C-prep/capture-test/dashboard-with-vast-blurred.jpg))
 - ฉาก `gpu-failover.gif`: หน้า `/telemetry` นับเฉพาะคำขอของเว็บ GPU 1 จะเป็น `down` ได้ต้องมีงานของเว็บค้างที่ :8002 ตอนวินาทีที่ 30 (สคริปต์ส่งงานต่อเนื่องให้ · ซ้อม 2 รอบ `down` ที่ t+30.6 และ t+30.5 วินาที) ถ้าสคริปต์แจ้ง "GPU1 never shown down" ให้เพิ่ม `FEED_MAX_PENDING`
