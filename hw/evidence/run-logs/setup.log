@@ -1,0 +1,59 @@
++ cd /root
++ for i in 1 2 3
++ git clone -q https://github.com/teerawatmaew/cwn-id2-track-b.git /root/repo
++ break
++ git -C /root/repo log --oneline -1
+b671e76 C-prep-2: recorder dry run, fix Vast page wait in capture.js (networkidle never fires), mock regression 48/48
+++ cat /root/hw/secrets/ai_key
++ export HW=/root/repo/hw NONCE=hnatbhhwby9n STUDENT_TAG=hw-2b-hnatbh AI_API_KEY=<redacted>
++ HW=/root/repo/hw
++ NONCE=hnatbhhwby9n
++ STUDENT_TAG=hw-2b-hnatbh
++ AI_API_KEY=<redacted>
++ echo hnatbhhwby9n
++ export P=/root/venv-train/bin/python VLLM_BIN=/root/venv-vllm/bin/vllm
++ P=/root/venv-train/bin/python
++ VLLM_BIN=/root/venv-vllm/bin/vllm
++ umask 077
++ mkdir -p /root/hw/private
++ declare -p HW NONCE STUDENT_TAG AI_API_KEY P VLLM_BIN
++ sed 's/^declare -x/export/;s/^declare --/export/'
++ DEBIAN_FRONTEND=noninteractive
++ apt-get update -qq
++ python3 -m venv /root/venv-train
++ python3 -m venv /root/venv-vllm
++ DEBIAN_FRONTEND=noninteractive
++ apt-get install -y -qq nginx ffmpeg unzip
++ /root/venv-train/bin/pip install -q -r /root/repo/hw/app/ai/train/requirements.txt
++ /root/venv-vllm/bin/pip install -q vllm
++ nginx -v
+nginx version: nginx/1.18.0 (Ubuntu)
++ echo TRAIN_PIP_RC=0
+TRAIN_PIP_RC=0
++ /root/venv-train/bin/python -c 'import torch;print('\''CUDA'\'', torch.__version__, torch.cuda.is_available(), torch.cuda.device_count())'
+CUDA 2.16.0+cu132 True 2
++ /root/venv-train/bin/python -c 'from huggingface_hub import snapshot_download as s; print(s('\''Qwen/Qwen3-VL-2B-Instruct'\''))'
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 12 files:   8%|▊         | 1/12 [00:00<00:03,  3.33it/s]Fetching 12 files:  67%|██████▋   | 8/12 [00:00<00:00, 14.98it/s]Fetching 12 files:  92%|█████████▏| 11/12 [00:19<00:00, 14.98it/s]Fetching 12 files: 100%|██████████| 12/12 [00:35<00:00,  3.79s/it]Fetching 12 files: 100%|██████████| 12/12 [00:35<00:00,  2.99s/it]
+/root/.cache/huggingface/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203
++ cd /root/repo/hw/app/ai/train
++ /root/venv-train/bin/python prepare_data.py
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/10000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 10000/10000 [00:00<00:00, 102953.22 examples/s]
+Wrote /root/hw/results/train/split.json (+ copy and 4500 images in /root/hw/data): train=4000, val=500, seed=1780708236
++ echo PREP_RC=0
+PREP_RC=0
++ cd /root
++ sha256sum hidden_eval_p06_stormeye.zip
+bf57aa6119327274a3bf27e0c21b37dd1437aed9f107e91331eca1f027f9e578  hidden_eval_p06_stormeye.zip
++ unzip -q -o hidden_eval_p06_stormeye.zip
++ ls hidden_eval
++ wc -l
+201
++ cp /root/hidden_eval/manifest.csv /root/hw/results/quality/
++ wait
++ cd /root/repo/hw/app/dashboard
++ STUDENT_TAG=hw-2b-hnatbh
++ NONCE=hnatbhhwby9n
++ nohup /root/venv-train/bin/python server.py
++ echo VLLM_PIP_RC=0

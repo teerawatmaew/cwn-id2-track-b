@@ -1,0 +1,108 @@
+W1221 08:50:57.201000 3394 torch/distributed/run.py:982] 
+W1221 08:50:57.201000 3394 torch/distributed/run.py:982] *****************************************
+W1221 08:50:57.201000 3394 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1221 08:50:57.201000 3394 torch/distributed/run.py:982] *****************************************
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/repo/hw/app/ai/train/train_lora.py", line 944, in <module>
+[rank0]:     sys.exit(main())
+[rank0]:              ^^^^^^
+[rank0]:   File "/root/repo/hw/app/ai/train/train_lora.py", line 940, in main
+[rank0]:     return dry_run(args) if args.dry_run else train(args)
+[rank0]:                                               ^^^^^^^^^^^
+[rank0]:   File "/root/repo/hw/app/ai/train/train_lora.py", line 668, in train
+[rank0]:     processor = AutoProcessor.from_pretrained(args.model)
+[rank0]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/models/auto/processing_auto.py", line 354, in from_pretrained
+[rank0]:     return processor_class.from_pretrained(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/processing_utils.py", line 1974, in from_pretrained
+[rank0]:     processor_dict, kwargs = cls._resolve_subprocessors(
+[rank0]:                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/processing_utils.py", line 2119, in _resolve_subprocessors
+[rank0]:     sub_processor = auto_processor_class.from_pretrained(
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/models/auto/video_processing_auto.py", line 483, in from_pretrained
+[rank0]:     return video_processor_class.from_dict(config_dict, *inputs, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/import_utils.py", line 2560, in __getattribute__
+[rank0]:     requires_backends(cls, cls._backends)
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/import_utils.py", line 2546, in requires_backends
+[rank0]:     raise ImportError("".join(failed))
+[rank0]: ImportError: 
+[rank0]: Qwen3VLVideoProcessor requires the Torchvision library but it was not found in your environment. Check out the instructions on the
+[rank0]: installation page: https://pytorch.org/get-started/locally/ and follow the ones that match your environment.
+[rank0]: Please note that you may need to restart your runtime after installation.
+
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/root/repo/hw/app/ai/train/train_lora.py", line 944, in <module>
+[rank1]:     sys.exit(main())
+[rank1]:              ^^^^^^
+[rank1]:   File "/root/repo/hw/app/ai/train/train_lora.py", line 940, in main
+[rank1]:     return dry_run(args) if args.dry_run else train(args)
+[rank1]:                                               ^^^^^^^^^^^
+[rank1]:   File "/root/repo/hw/app/ai/train/train_lora.py", line 668, in train
+[rank1]:     processor = AutoProcessor.from_pretrained(args.model)
+[rank1]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/models/auto/processing_auto.py", line 354, in from_pretrained
+[rank1]:     return processor_class.from_pretrained(
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/processing_utils.py", line 1974, in from_pretrained
+[rank1]:     processor_dict, kwargs = cls._resolve_subprocessors(
+[rank1]:                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/processing_utils.py", line 2119, in _resolve_subprocessors
+[rank1]:     sub_processor = auto_processor_class.from_pretrained(
+[rank1]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/models/auto/video_processing_auto.py", line 483, in from_pretrained
+[rank1]:     return video_processor_class.from_dict(config_dict, *inputs, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/import_utils.py", line 2560, in __getattribute__
+[rank1]:     requires_backends(cls, cls._backends)
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/import_utils.py", line 2546, in requires_backends
+[rank1]:     raise ImportError("".join(failed))
+[rank1]: ImportError: 
+[rank1]: Qwen3VLVideoProcessor requires the Torchvision library but it was not found in your environment. Check out the instructions on the
+[rank1]: installation page: https://pytorch.org/get-started/locally/ and follow the ones that match your environment.
+[rank1]: Please note that you may need to restart your runtime after installation.
+
+W1221 08:51:07.534000 3394 torch/distributed/elastic/multiprocessing/api.py:1033] Sending process 3470 closing signal SIGTERM
+E1221 08:51:07.598000 3394 torch/distributed/elastic/multiprocessing/api.py:1007] failed (exitcode: 1) local_rank: 0 (pid: 3469) of binary: /root/venv-train/bin/python3
+Traceback (most recent call last):
+  File "/root/venv-train/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/root/venv-train/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 384, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/root/venv-train/lib/python3.11/site-packages/torch/distributed/run.py", line 1139, in main
+    run(args)
+  File "/root/venv-train/lib/python3.11/site-packages/torch/distributed/run.py", line 1130, in run
+    elastic_launch(
+  File "/root/venv-train/lib/python3.11/site-packages/torch/distributed/launcher/api.py", line 212, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/root/venv-train/lib/python3.11/site-packages/torch/distributed/launcher/api.py", line 402, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+train_lora.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-21_08:51:07
+  host      : 3bb091876049
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 3470) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-21_08:51:07
+  host      : 3bb091876049
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 3469) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

@@ -1,0 +1,36 @@
+=== vllm up 09:10:26
+[2026-12-21T09:10:26Z] GPU 0 :8001 max-num-seqs 256
+[2026-12-21T09:10:26Z] GPU 1 :8002 max-num-seqs 256
+ready :8001 after 148 s · models: base,stormeye
+ready :8002 after 148 s · models: base,stormeye
+nginx: the configuration file /root/hw/run/nginx_active.conf syntax is ok
+nginx: configuration file /root/hw/run/nginx_active.conf test is successful
+nginx started with nginx.conf
+=== eval_val 09:12:55
+[baseline] 50/500 errors=0
+[baseline] 100/500 errors=0
+[baseline] 150/500 errors=0
+[baseline] 200/500 errors=0
+[baseline] 250/500 errors=0
+[baseline] 300/500 errors=0
+[baseline] 350/500 errors=0
+[baseline] 400/500 errors=0
+[baseline] 450/500 errors=0
+[baseline] 500/500 errors=0
+[trained] 50/500 errors=0
+[trained] 100/500 errors=0
+[trained] 150/500 errors=0
+[trained] 200/500 errors=0
+[trained] 250/500 errors=0
+[trained] 300/500 errors=0
+[trained] 350/500 errors=0
+[trained] 400/500 errors=0
+[trained] 450/500 errors=0
+[trained] 500/500 errors=0
+baseline  n=500 TP=166 FN=84 FP=57 TN=193 recall_damaged=0.664 precision_damaged=0.744 f1_damaged=0.702
+trained   n=500 TP=245 FN=5 FP=0 TN=250 recall_damaged=0.980 precision_damaged=1.000 f1_damaged=0.990
+delta f1_damaged (trained - baseline) = +0.288
+=== eval_hidden 09:13:43
+/root/hw/results/quality/baseline_predictions.jsonl: 200 predictions (0 errors)
+/root/hw/results/quality/predictions.jsonl: 200 predictions (0 errors)
+=== EVAL DONE 09:14:33

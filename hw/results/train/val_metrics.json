@@ -1,0 +1,22 @@
+{
+  "baseline": {
+    "n": 500,
+    "tp": 166,
+    "fn": 84,
+    "fp": 57,
+    "tn": 193,
+    "recall_damaged": 0.664,
+    "precision_damaged": 0.744,
+    "f1_damaged": 0.702
+  },
+  "trained": {
+    "n": 500,
+    "tp": 245,
+    "fn": 5,
+    "fp": 0,
+    "tn": 250,
+    "recall_damaged": 0.98,
+    "precision_damaged": 1.0,
+    "f1_damaged": 0.99
+  }
+}

@@ -1,0 +1,373 @@
+W1221 08:53:01.300000 4063 torch/distributed/run.py:982] 
+W1221 08:53:01.300000 4063 torch/distributed/run.py:982] *****************************************
+W1221 08:53:01.300000 4063 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1221 08:53:01.300000 4063 torch/distributed/run.py:982] *****************************************
+[2026-12-21T08:53:09.466Z] loading Qwen/Qwen3-VL-2B-Instruct on 2 GPU(s); SEED=1780708236; train=4000 val=500
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights:  60%|█████▉    | 374/625 [00:00<00:00, 3725.83it/s]Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 3523.89it/s]
+Loading weights:  73%|███████▎  | 457/625 [00:00<00:00, 4568.24it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 4215.20it/s]
+trainable params: 17,432,576 || all params: 2,144,964,608 || trainable%: 0.8127
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00,  6.44it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00,  6.24it/s]Fetching 8 files: 100%|██████████| 8/8 [00:02<00:00,  3.56it/s]Fetching 8 files: 100%|██████████| 8/8 [00:02<00:00,  3.69it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:02<00:00,  3.55it/s]Fetching 8 files: 100%|██████████| 8/8 [00:02<00:00,  3.67it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  29%|██▊       | 2/7 [00:00<00:00,  7.08it/s]Fetching 7 files:  29%|██▊       | 2/7 [00:00<00:00,  7.11it/s]Fetching 7 files: 100%|██████████| 7/7 [00:02<00:00,  3.28it/s]Fetching 7 files: 100%|██████████| 7/7 [00:02<00:00,  3.44it/s]
+Fetching 7 files: 100%|██████████| 7/7 [00:02<00:00,  3.29it/s]Fetching 7 files: 100%|██████████| 7/7 [00:02<00:00,  3.45it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:   5%|▍         | 1/21 [00:00<00:05,  3.50it/s]Fetching 21 files:   5%|▍         | 1/21 [00:00<00:05,  3.64it/s]Fetching 21 files:  43%|████▎     | 9/21 [00:00<00:00, 28.68it/s]Fetching 21 files:  48%|████▊     | 10/21 [00:00<00:00, 21.32it/s]Fetching 21 files:  67%|██████▋   | 14/21 [00:00<00:00, 26.21it/s]Fetching 21 files:  81%|████████  | 17/21 [00:00<00:00, 32.30it/s]Fetching 21 files:  86%|████████▌ | 18/21 [00:00<00:00, 21.74it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 24.15it/s]
+Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 24.24it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1080.17it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1091.91it/s]
+[2026-12-21T08:53:22.241Z] start training: 500 planned steps, budget 52.0 min
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/root/repo/hw/app/ai/train/train_lora.py", line 944, in <module>
+[rank0]:     sys.exit(main())
+[rank0]:              ^^^^^^
+[rank0]:   File "/root/repo/hw/app/ai/train/train_lora.py", line 940, in main
+[rank0]:     return dry_run(args) if args.dry_run else train(args)
+[rank0]:                                               ^^^^^^^^^^^
+[rank0]:   File "/root/repo/hw/app/ai/train/train_lora.py", line 824, in train
+[rank0]:     loss = model(**inputs).loss / cfg["grad_accum"]
+[rank0]:            ^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/parallel/distributed.py", line 1927, in forward
+[rank0]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank0]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/parallel/distributed.py", line 1752, in _run_ddp_forward
+[rank0]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/peft/peft_model.py", line 2425, in forward
+[rank0]:     return self.base_model(
+[rank0]:            ^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/peft/tuners/tuners_utils.py", line 370, in forward
+[rank0]:     return self.model(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1342, in forward
+[rank0]:     outputs = self.model(
+[rank0]:               ^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1229, in forward
+[rank0]:     outputs = self.language_model(
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+[rank0]:     output = func(self, *args, **kwargs)
+[rank0]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+[rank0]:     outputs = func(self, *args, **kwargs)
+[rank0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 810, in forward
+[rank0]:     layer_outputs = decoder_layer(
+[rank0]:                     ^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+[rank0]:     return forward(self, *args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+[rank0]:     return func(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 576, in forward
+[rank0]:     hidden_states = self.input_layernorm(hidden_states)
+[rank0]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/.cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/fe4e1ad7906166844d13b4a3c628f11caa0c2eeb/build/torch-cuda/layers.py", line 23, in forward
+[rank0]:     return LigerRMSNormFunction.apply(
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/.cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/fe4e1ad7906166844d13b4a3c628f11caa0c2eeb/build/torch-cuda/utils.py", line 65, in wrapper
+[rank0]:     return fn(ctx, *args, **kwargs)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/.cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/fe4e1ad7906166844d13b4a3c628f11caa0c2eeb/build/torch-cuda/rms_norm.py", line 624, in forward
+[rank0]:     Y, X, RSTD, BLOCK_SIZE, num_warps, casting_mode = rms_norm_forward(X, W, eps, offset, casting_mode, row_mode)
+[rank0]:                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/.cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/fe4e1ad7906166844d13b4a3c628f11caa0c2eeb/build/torch-cuda/rms_norm.py", line 446, in rms_norm_forward
+[rank0]:     _rms_norm_forward_kernel[(n_rows,)](
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/jit.py", line 375, in <lambda>
+[rank0]:     return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+[rank0]:                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/jit.py", line 739, in run
+[rank0]:     device = driver.active.get_current_device()
+[rank0]:              ^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/driver.py", line 39, in active
+[rank0]:     self._active = self.default
+[rank0]:                    ^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/driver.py", line 33, in default
+[rank0]:     self._default = _create_driver()
+[rank0]:                     ^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/driver.py", line 21, in _create_driver
+[rank0]:     return active_drivers[0]()
+[rank0]:            ^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/triton/backends/nvidia/driver.py", line 348, in __init__
+[rank0]:     self.utils = CudaUtils()  # TODO: make static
+[rank0]:                  ^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/triton/backends/nvidia/driver.py", line 102, in __init__
+[rank0]:     mod = compile_module_from_file(
+[rank0]:           ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/build.py", line 196, in compile_module_from_file
+[rank0]:     return _compile_so_from_file(src_path, name, library_dirs, include_dirs, libraries, ccflags, load_module=True)
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/build.py", line 165, in _compile_so_from_file
+[rank0]:     return _compile_so(src=src, src_path=src_path, name=name, library_dirs=library_dirs, include_dirs=include_dirs,
+[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/build.py", line 149, in _compile_so
+[rank0]:     so = _build(name, src_path, tmpdir, library_dirs or [], include_dirs or [], libraries or [], ccflags or [],
+[rank0]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/build.py", line 66, in _build
+[rank0]:     cc = _find_compiler(language)
+[rank0]:          ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/build.py", line 32, in _find_compiler
+[rank0]:     raise RuntimeError(
+[rank0]: RuntimeError: Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl.
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/root/repo/hw/app/ai/train/train_lora.py", line 944, in <module>
+[rank1]:     sys.exit(main())
+[rank1]:              ^^^^^^
+[rank1]:   File "/root/repo/hw/app/ai/train/train_lora.py", line 940, in main
+[rank1]:     return dry_run(args) if args.dry_run else train(args)
+[rank1]:                                               ^^^^^^^^^^^
+[rank1]:   File "/root/repo/hw/app/ai/train/train_lora.py", line 824, in train
+[rank1]:     loss = model(**inputs).loss / cfg["grad_accum"]
+[rank1]:            ^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/parallel/distributed.py", line 1927, in forward
+[rank1]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank1]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/parallel/distributed.py", line 1752, in _run_ddp_forward
+[rank1]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/peft/peft_model.py", line 2425, in forward
+[rank1]:     return self.base_model(
+[rank1]:            ^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/peft/tuners/tuners_utils.py", line 370, in forward
+[rank1]:     return self.model(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+[rank1]:     return func(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1342, in forward
+[rank1]:     outputs = self.model(
+[rank1]:               ^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+[rank1]:     return func(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 1229, in forward
+[rank1]:     outputs = self.language_model(
+[rank1]:               ^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+[rank1]:     output = func(self, *args, **kwargs)
+[rank1]:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+[rank1]:     outputs = func(self, *args, **kwargs)
+[rank1]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+[rank1]:     return func(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 810, in forward
+[rank1]:     layer_outputs = decoder_layer(
+[rank1]:                     ^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+[rank1]:     return forward(self, *args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+[rank1]:     return func(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/transformers/models/qwen3_vl/modeling_qwen3_vl.py", line 576, in forward
+[rank1]:     hidden_states = self.input_layernorm(hidden_states)
+[rank1]:                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/.cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/fe4e1ad7906166844d13b4a3c628f11caa0c2eeb/build/torch-cuda/layers.py", line 23, in forward
+[rank1]:     return LigerRMSNormFunction.apply(
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/.cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/fe4e1ad7906166844d13b4a3c628f11caa0c2eeb/build/torch-cuda/utils.py", line 65, in wrapper
+[rank1]:     return fn(ctx, *args, **kwargs)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/.cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/fe4e1ad7906166844d13b4a3c628f11caa0c2eeb/build/torch-cuda/rms_norm.py", line 624, in forward
+[rank1]:     Y, X, RSTD, BLOCK_SIZE, num_warps, casting_mode = rms_norm_forward(X, W, eps, offset, casting_mode, row_mode)
+[rank1]:                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/.cache/huggingface/hub/kernels--kernels-community--liger-kernels/snapshots/fe4e1ad7906166844d13b4a3c628f11caa0c2eeb/build/torch-cuda/rms_norm.py", line 446, in rms_norm_forward
+[rank1]:     _rms_norm_forward_kernel[(n_rows,)](
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/jit.py", line 375, in <lambda>
+[rank1]:     return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+[rank1]:                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/jit.py", line 739, in run
+[rank1]:     device = driver.active.get_current_device()
+[rank1]:              ^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/driver.py", line 39, in active
+[rank1]:     self._active = self.default
+[rank1]:                    ^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/driver.py", line 33, in default
+[rank1]:     self._default = _create_driver()
+[rank1]:                     ^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/driver.py", line 21, in _create_driver
+[rank1]:     return active_drivers[0]()
+[rank1]:            ^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/triton/backends/nvidia/driver.py", line 348, in __init__
+[rank1]:     self.utils = CudaUtils()  # TODO: make static
+[rank1]:                  ^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/triton/backends/nvidia/driver.py", line 102, in __init__
+[rank1]:     mod = compile_module_from_file(
+[rank1]:           ^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/build.py", line 196, in compile_module_from_file
+[rank1]:     return _compile_so_from_file(src_path, name, library_dirs, include_dirs, libraries, ccflags, load_module=True)
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/build.py", line 165, in _compile_so_from_file
+[rank1]:     return _compile_so(src=src, src_path=src_path, name=name, library_dirs=library_dirs, include_dirs=include_dirs,
+[rank1]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/build.py", line 149, in _compile_so
+[rank1]:     so = _build(name, src_path, tmpdir, library_dirs or [], include_dirs or [], libraries or [], ccflags or [],
+[rank1]:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/build.py", line 66, in _build
+[rank1]:     cc = _find_compiler(language)
+[rank1]:          ^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/root/venv-train/lib/python3.11/site-packages/triton/runtime/build.py", line 32, in _find_compiler
+[rank1]:     raise RuntimeError(
+[rank1]: RuntimeError: Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl.
+W1221 08:53:25.494000 4063 torch/distributed/elastic/multiprocessing/api.py:1033] Sending process 4153 closing signal SIGTERM
+E1221 08:53:25.526000 4063 torch/distributed/elastic/multiprocessing/api.py:1007] failed (exitcode: 1) local_rank: 0 (pid: 4152) of binary: /root/venv-train/bin/python3
+Traceback (most recent call last):
+  File "/root/venv-train/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/root/venv-train/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 384, in wrapper
+    result = f(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^
+  File "/root/venv-train/lib/python3.11/site-packages/torch/distributed/run.py", line 1139, in main
+    run(args)
+  File "/root/venv-train/lib/python3.11/site-packages/torch/distributed/run.py", line 1130, in run
+    elastic_launch(
+  File "/root/venv-train/lib/python3.11/site-packages/torch/distributed/launcher/api.py", line 212, in __call__
+    return launch_agent(
+           ^^^^^^^^^^^^^
+  File "/root/venv-train/lib/python3.11/site-packages/torch/distributed/launcher/api.py", line 402, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+train_lora.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-12-21_08:53:25
+  host      : 3bb091876049
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 4153) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-21_08:53:25
+  host      : 3bb091876049
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 4152) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

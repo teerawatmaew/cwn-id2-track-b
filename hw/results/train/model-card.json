@@ -1,0 +1,13 @@
+{
+  "tag": "hw-2b-hnatbh",
+  "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "train_seconds": 879.9,
+  "best_epoch": 2,
+  "files": [
+    {
+      "name": "adapter.tar.gz",
+      "sha256": "c126df337aa711c5a594f48919dd8c614c6d6aab12c2a0a9252356937e00c253",
+      "bytes": 64496644
+    }
+  ]
+}

@@ -52,6 +52,7 @@ function nextIndex(prefix) {
 function copyToRental(file) {
   if (!process.env.SCP_TARGET) return 'SCP_TARGET not set (copy skipped)';
   const args = ['-q', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10'];
+  if (process.env.SSH_CONFIG) args.push('-F', process.env.SSH_CONFIG); // own known_hosts / key for the rented host
   if (process.env.SCP_PORT) args.push('-P', process.env.SCP_PORT);
   if (process.env.SSH_KEY) args.push('-i', process.env.SSH_KEY);
   const r = spawnSync('scp', [...args, file, process.env.SCP_TARGET], { encoding: 'utf8', timeout: 30_000 });

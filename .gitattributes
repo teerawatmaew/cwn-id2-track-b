@@ -5,3 +5,8 @@
 *.mp4 binary
 *.gz binary
 *.pt binary
+# result files must stay byte-identical to the rented machine (sha256 = heartbeat)
+hw/results/train/** -text
+hw/results/quality/** -text
+hw/results/serving/** -text
+hw/results/deploy/** -text

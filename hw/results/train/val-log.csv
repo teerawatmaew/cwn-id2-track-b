@@ -1,0 +1,3 @@
+tag,ts_utc,epoch,step,val_loss,val_metric
+hw-2b-hnatbh,2026-12-21T09:02:49.954Z,1.0000,250,0.04860,0.9861
+hw-2b-hnatbh,2026-12-21T09:10:08.229Z,2.0000,500,0.04316,0.9899

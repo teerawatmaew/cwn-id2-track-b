@@ -1,9 +1,11 @@
 # Training / data / eval env (rented machine). Dry run used: torch 2.15 (CPU), transformers 5.27.1, peft 0.22.0.
 # Qwen3-VL needs transformers >= 4.57. Install vLLM (0.35.0 on PyPI at dry-run time) in a SEPARATE venv:
 #   python3 -m venv ~/venv-vllm && ~/venv-vllm/bin/pip install vllm   ->  VLLM_BIN=~/venv-vllm/bin/vllm
+# GPU run 21 Dec: the pytorch/pytorch runtime image has no C compiler; Triton kernels need one -> apt-get install -y build-essential
 datasets>=2.19,<4
 Pillow>=10.0
 torch
+torchvision        # Qwen3VLVideoProcessor (AutoProcessor) needs it: missing on the GPU run 21 Dec -> ImportError
 transformers>=4.57
 peft>=0.17
 accelerate

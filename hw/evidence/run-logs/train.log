@@ -1,0 +1,28 @@
+W1221 08:55:26.788000 5388 torch/distributed/run.py:982] 
+W1221 08:55:26.788000 5388 torch/distributed/run.py:982] *****************************************
+W1221 08:55:26.788000 5388 torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1221 08:55:26.788000 5388 torch/distributed/run.py:982] *****************************************
+[2026-12-21T08:55:34.894Z] loading Qwen/Qwen3-VL-2B-Instruct on 2 GPU(s); SEED=1780708236; train=4000 val=500
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights:   0%|          | 0/625 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 361/625 [00:00<00:00, 3584.09it/s]Loading weights:  54%|█████▎    | 335/625 [00:00<00:00, 3312.47it/s]Loading weights: 100%|██████████| 625/625 [00:00<00:00, 3423.32it/s]
+Loading weights: 100%|██████████| 625/625 [00:00<00:00, 3299.72it/s]
+trainable params: 17,432,576 || all params: 2,144,964,608 || trainable%: 0.8127
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 956.40it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 851.35it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1056.58it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1019.73it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1332.39it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1446.03it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1032.51it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 960.51it/s]
+[2026-12-21T08:55:40.581Z] start training: 500 planned steps, budget 52.0 min
+/root/venv-train/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+/root/venv-train/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[2026-12-21T09:02:50.565Z] epoch 1: step 250 val_loss 0.0486 val f1_damaged 0.9861 -> epoch-1
+[2026-12-21T09:10:08.825Z] epoch 2: step 500 val_loss 0.0432 val f1_damaged 0.9899 -> epoch-2
+[2026-12-21T09:10:12.375Z] done in 14.7 min; selected epoch-2 (step 500, val f1_damaged 0.9899)
