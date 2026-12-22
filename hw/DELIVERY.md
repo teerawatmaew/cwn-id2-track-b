@@ -1,13 +1,13 @@
 # DELIVERY · StormEye (ข้อ 6 · แทร็ก B)
 
-> **สถานะเอกสาร: ฉบับระหว่างทาง (2026-12-12)** · ครอบคลุมระยะ A · B · D (เว็บโหมดจำลอง) ที่ทำเสร็จแล้ว · ระยะ M (เทรน) · C (deploy และวัดผลบน GPU) · E1 (ปิดเครื่องและค่าใช้จ่าย) · E2 (ตรวจตัวเองก่อนส่งรอบสุดท้าย · ผู้สอนยกเลิก `hw_checker precheck` แล้วเมื่อ 15 ธ.ค. 2569) ยังไม่ได้ทำ · จะปรับเอกสารนี้อีกครั้งหลังระยะ C ก่อนติด tag `hw-final`
+> **สถานะเอกสาร: ฉบับส่งมอบ (2026-12-22)** · ครบทุกระยะ A · B · D · M · C · E · ผลบน GPU จากเครื่องเช่าจริง (instance `67097936` · 2× RTX 3090 · 21 ธ.ค. 2569) · tag `hw-final`
 
 ## 1. สรุปผู้บริหาร
 
 - **เว็บโหมดจำลองพร้อมส่งมอบ:** ทดสอบอัตโนมัติด้วย Playwright 47 Test Case ผ่านครบ 47/47 และรันซ้ำอีก 2 รอบก็ผ่านครบ · ผ่านเกณฑ์ออก (Exit Criteria) ของแผนทดสอบทุกข้อ · มี GIF ทุก Test Case
 - **ชุดทดสอบจับบั๊กที่ฝังไว้ได้ครบ:** เปิดโหมดบั๊กแล้วชุดทดสอบเดิมจับได้ 3 จาก 3 บั๊ก (R2 (ภาพก้ำกึ่งที่ 35% พอดี) · R3 (เมฆ 60% พอดี) · G4 (ลำดับด่วน 4 : 1)) โดยบันทึกผลก่อนเปิดเฉลย
 - **ข้อบกพร่องที่พบระหว่างทดสอบแก้ครบแล้ว:** 6 เรื่อง (หัวข้อ 4) · ไม่มีข้อบกพร่องค้าง
-- **ยังส่งมอบทั้งระบบไม่ได้:** ส่วนที่ต้องใช้ GPU (เทรน Qwen3-VL-2B + LoRA · วัดคุณภาพบนชุดวัดผลลับ · Serving และ Failover บน 2 GPU) ยังไม่มีผล เพราะยังไม่ได้เช่าเครื่อง (ได้ nonce แล้ว · ยังรอชุดวัดผลลับและ `recorder.py`)
+- **ส่วน GPU ทำครบบนเครื่องเช่าจริง:** เทรน Qwen3-VL-2B + LoRA 14.7 นาที · `f1_damaged` บน validation **0.990** (Baseline 0.702 · เป้า ≥ 0.820 ผ่าน) · ระบบ 2 GPU ผ่าน NGINX รับได้ **128 ผู้ใช้พร้อมกัน** ตาม SLO · Failover หยุด GPU 1 กลางโหลด 64 ผู้ใช้ `pass` · ผลทุกไฟล์ใน `results/` ตรงกับ heartbeat (sha256) · ค่าใช้จ่ายรวม **$0.569**
 
 ## 2. สถานะตามระยะ
 
@@ -15,16 +15,16 @@
 |---|---|---|
 | A · Requirement และ Design | เสร็จ | [docs/](docs/) |
 | B · Planning และ Build (ทีม AI หลายบัญชี) | เสร็จ | [plan/](plan/) · [agent-team/](agent-team/) · [app/](app/) |
-| M · เทรนโมเดล | ยังไม่ทำ (ต้องเช่า GPU) | `results/train/` (ยังไม่มี) |
-| C · Deploy และวัดผลบน GPU | ยังไม่ทำ (ต้องเช่า GPU) | `results/quality/` · `results/serving/` (ยังไม่มี) |
+| M · เทรนโมเดล | เสร็จ (LoRA 2 epoch · เลือก epoch 2) | [results/train/](results/train/) · Release `hw-final` (`adapter.tar.gz`) |
+| C · Deploy และวัดผลบน GPU | เสร็จ (C1 E2E · ชุดวัดผลลับ · ความจุ 3 แบบ · Failover) | [results/quality/](results/quality/) · [results/serving/](results/serving/) · [results/deploy/E2E.md](results/deploy/E2E.md) · `evidence/gif/gpu-*.gif` |
 | D · Verification (โหมดจำลอง) | เสร็จ (3 รอบ) | [test/](test/) · [evidence/gif/](evidence/gif/) |
-| E · ปิดงาน | E3 ฉบับระหว่างทาง · ตรวจตัวเองแทน E2 แล้ว · E1 E2 ยังไม่ทำ | ไฟล์นี้ · [selfcheck.txt](results/answers/E-run/selfcheck.txt) |
+| E · ปิดงาน | เสร็จ (ลบเครื่อง · วิดีโอย้อนตรวจ · บิล · ตรวจตัวเองก่อนส่ง · ไฟล์นี้) | [results/cost.md](results/cost.md) · branch `evidence-live` · [selfcheck.txt](results/answers/E-run/selfcheck.txt) |
 
 ## 3. ตาราง User Story → Requirement → Test Case → ผล
 
 User Story 20 เรื่อง (Must 19) · Requirement จาก [REQUIREMENTS.md หัวข้อ 4](docs/REQUIREMENTS.md) · Test Case จากตาราง Traceability ใน [TEST-PLAN.md](test/TEST-PLAN.md) · ผลจาก [results.json](test/e2e/results/results.json) · [repeat-2.json](test/e2e/results/repeat-2.json) · [repeat-3.json](test/e2e/results/repeat-3.json) (สร้างตารางด้วยสคริปต์ [make_trace.py](results/answers/E-run/make_trace.py))
 
-| User Story | ระดับ | Requirement (FR · BR · NFR) | Test Case (โหมดจำลอง) | ผล (รอบหลัก + รันซ้ำ 2 รอบ) | ส่วนที่ต้องใช้ GPU |
+| User Story | ระดับ | Requirement (FR · BR · NFR) | Test Case (โหมดจำลอง) | ผล (รอบหลัก + รันซ้ำ 2 รอบ) | ผลบน GPU (ระยะ M/C · เครื่องเช่าจริง) |
 |---|---|---|---|---|---|
 | US-01 เข้าสู่ระบบ | Must | FR-01 FR-12 · G12 · NFR-05 | TC-SUM-1 · TC-LOGIN-1 · TC-LOGIN-2 · TC-RES-1 · TC-G12-1 · TC-G12-2 · TC-G12-3 | ผ่าน 7/7 ทั้ง 3 การรัน | — |
 | US-02 ส่งชุด 1–30 | Must | FR-02 FR-03 · G1 · NFR-04 | TC-G1-1 | ผ่าน 1/1 ทั้ง 3 การรัน | — |
@@ -32,8 +32,8 @@ User Story 20 เรื่อง (Must 19) · Requirement จาก [REQUIREMENT
 | US-04 ด่วน ≤ 5 | Must | FR-02 FR-03 · G3 · NFR-06 | TC-G3-1 · TC-G6-1 | ผ่าน 2/2 ทั้ง 3 การรัน | — |
 | US-05 ด่วนก่อน 4 : 1 | Must | FR-03 FR-04 · G4 · NFR-06 | TC-G4-1 · TC-G5-1 · TC-TEL-1 | ผ่าน 3/3 ทั้ง 3 การรัน | — |
 | US-06 คิวเต็ม 429 | Must | FR-02 FR-03 · G6 · NFR-06 | TC-G6-1 · TC-G6-2 | ผ่าน 2/2 ทั้ง 3 การรัน | — |
-| US-07 label + summary_th | Must | FR-04 FR-05 FR-07 FR-16 · G5 · NFR-02 | TC-MOCK-1 · TC-SUM-2 · TC-ANS-1 · TC-G4-1 · TC-G5-1 · TC-TEL-1 · TC-RES-1 · TC-G10-2 · TC-G12-1 · TC-FR16-1 · TC-FR16-2 | ผ่าน 11/11 ทั้ง 3 การรัน | รอระยะ M/C: รัน FR-16 บน GPU · คุณภาพโมเดลบนชุดวัดผลลับ |
-| US-08 p_pct → ระดับ | Must | FR-05 FR-06 · R1, G7 · NFR-02 | TC-R1-1 · TC-R1-2 · TC-R1-3 · TC-R1-4 · TC-R1-5 · TC-R1-6 · TC-PRI-1 · TC-PRI-2 · TC-SUM-1 · TC-MOCK-1 · TC-R1-7 · TC-PRI-3 · TC-ANS-1 · TC-G5-1 | ผ่าน 14/14 ทั้ง 3 การรัน | รอระยะ M/C: คุณภาพโมเดลบนชุดวัดผลลับ |
+| US-07 label + summary_th | Must | FR-04 FR-05 FR-07 FR-16 · G5 · NFR-02 | TC-MOCK-1 · TC-SUM-2 · TC-ANS-1 · TC-G4-1 · TC-G5-1 · TC-TEL-1 · TC-RES-1 · TC-G10-2 · TC-G12-1 · TC-FR16-1 · TC-FR16-2 | ผ่าน 11/11 ทั้ง 3 การรัน | เทรนแล้ว · ชุดวัดผลลับ 200/200 ผ่าน NGINX · C1 ส่ง 10 รายการผ่านเว็บโหมด GPU ครบ ([E2E.md](results/deploy/E2E.md)) |
+| US-08 p_pct → ระดับ | Must | FR-05 FR-06 · R1, G7 · NFR-02 | TC-R1-1 · TC-R1-2 · TC-R1-3 · TC-R1-4 · TC-R1-5 · TC-R1-6 · TC-PRI-1 · TC-PRI-2 · TC-SUM-1 · TC-MOCK-1 · TC-R1-7 · TC-PRI-3 · TC-ANS-1 · TC-G5-1 | ผ่าน 14/14 ทั้ง 3 การรัน | validation `f1_damaged` 0.990 (Baseline 0.702) · precision 1.000 · recall 0.980 |
 | US-09 ก้ำกึ่ง 35–65 | Must | FR-06 · R2 · NFR-08 | TC-R1-1 · TC-R2-1 · TC-R2-2 · TC-R2-3 · TC-R1-7 · TC-PRI-3 | ผ่าน 6/6 ทั้ง 3 การรัน | — |
 | US-10 เมฆบัง | Must | FR-03 FR-06 · R3, G7 · NFR-08 | TC-R3-1 · TC-R3-2 · TC-R3-3 · TC-PRI-1 · TC-PRI-2 · TC-R3-4 · TC-PRI-3 | ผ่าน 7/7 ทั้ง 3 การรัน | — |
 | US-11 ภาพเล็กเกิน | Must | FR-03 FR-06 · R4, G7 · NFR-08 | TC-R4-1 · TC-R4-2 · TC-R4-3 · TC-PRI-1 · TC-PRI-2 · TC-R4-4 · TC-PRI-3 | ผ่าน 7/7 ทั้ง 3 การรัน | — |
@@ -42,12 +42,12 @@ User Story 20 เรื่อง (Must 19) · Requirement จาก [REQUIREMENT
 | US-14 แก้ผล | Must | FR-09 FR-12 · G8, G12 · NFR-06 | TC-LOGIN-2 · TC-G8-1 · TC-G9-1 · TC-G10-2 · TC-G12-1 · TC-G12-2 · TC-G12-3 | ผ่าน 7/7 ทั้ง 3 การรัน | — |
 | US-15 รายงานรายวัน | Must | FR-10 · G9, G12 · NFR-06 | TC-G8-1 · TC-G9-1 · TC-G10-1 · TC-G10-2 · TC-G11-1 · TC-G12-3 | ผ่าน 6/6 ทั้ง 3 การรัน | — |
 | US-16 สีแดง + CSV | Must | FR-10 · G10, G11 · NFR-08 | TC-G9-1 · TC-G10-1 · TC-G10-2 · TC-G11-1 · TC-G12-3 | ผ่าน 5/5 ทั้ง 3 การรัน | — |
-| US-17 `/telemetry` | Must | FR-11 FR-12 · G12 · NFR-03 | TC-SUM-1 · TC-G6-1 · TC-TEL-1 · TC-LOGIN-1 · TC-LOGIN-2 · TC-RES-1 · TC-G12-1 · TC-G12-2 · TC-G12-3 | ผ่าน 9/9 ทั้ง 3 การรัน | รอระยะ M/C: Failover บน GPU |
-| US-18 2 GPU + ลองซ้ำ + key | Must | FR-04 FR-14 FR-17 · G5 · NFR-03 NFR-05 | TC-MOCK-1 · TC-SUM-2 · TC-ANS-1 · TC-G4-1 · TC-G5-1 · TC-TEL-1 · TC-LOGIN-2 | ผ่าน 7/7 ทั้ง 3 การรัน | รอระยะ M/C: รัน FR-17 บน GPU · Failover บน GPU |
-| US-19 สตรีมเร็ว | Should | FR-17 · — · NFR-01 | TC-TEL-1 | ผ่าน 1/1 ทั้ง 3 การรัน | รอระยะ M/C: รัน FR-17 บน GPU · SLO serving |
-| US-20 ความแม่น | Must | FR-16 FR-17 FR-18 · R1, R2 · NFR-02 NFR-07 | TC-R1-1 · TC-R1-2 · TC-R1-3 · TC-R1-4 · TC-R1-5 · TC-R1-6 · TC-R2-1 · TC-R2-2 · TC-R2-3 · TC-PRI-1 · TC-PRI-2 · TC-SUM-1 · TC-MOCK-1 · TC-R1-7 · TC-PRI-3 · TC-TEL-1 · TC-FR16-1 · TC-FR16-2 | ผ่าน 18/18 ทั้ง 3 การรัน | รอระยะ M/C: รัน FR-16 FR-17 FR-18 บน GPU · คุณภาพโมเดลบนชุดวัดผลลับ |
+| US-17 `/telemetry` | Must | FR-11 FR-12 · G12 · NFR-03 | TC-SUM-1 · TC-G6-1 · TC-TEL-1 · TC-LOGIN-1 · TC-LOGIN-2 · TC-RES-1 · TC-G12-1 · TC-G12-2 · TC-G12-3 | ผ่าน 9/9 ทั้ง 3 การรัน | `gpu-failover.gif`: GPU 1 เป็น `down` ที่ t+32.3 วินาที · GPU 0 รับงานต่อ |
+| US-18 2 GPU + ลองซ้ำ + key | Must | FR-04 FR-14 FR-17 · G5 · NFR-03 NFR-05 | TC-MOCK-1 · TC-SUM-2 · TC-ANS-1 · TC-G4-1 · TC-G5-1 · TC-TEL-1 · TC-LOGIN-2 | ผ่าน 7/7 ทั้ง 3 การรัน | c3 2 GPU · Failover 64 ผู้ใช้ · error [30,40) 23 (สตรีมที่ค้างบน GPU 1) · [40,90) 0 · `pass` true |
+| US-19 สตรีมเร็ว | Should | FR-17 · — · NFR-01 | TC-TEL-1 | ผ่าน 1/1 ทั้ง 3 การรัน | c3 ความจุ 128 ผู้ใช้ · TTFT p95 840 ms · speed p5 19.7 token/s · error 0% · **ผ่าน** |
+| US-20 ความแม่น | Must | FR-16 FR-17 FR-18 · R1, R2 · NFR-02 NFR-07 | TC-R1-1 · TC-R1-2 · TC-R1-3 · TC-R1-4 · TC-R1-5 · TC-R1-6 · TC-R2-1 · TC-R2-2 · TC-R2-3 · TC-PRI-1 · TC-PRI-2 · TC-SUM-1 · TC-MOCK-1 · TC-R1-7 · TC-PRI-3 · TC-TEL-1 · TC-FR16-1 · TC-FR16-2 | ผ่าน 18/18 ทั้ง 3 การรัน | `f1_damaged` 0.990 ≥ 0.820 · ดีกว่า Baseline +0.288 (≥ 0.050) · **ผ่าน** (validation) |
 
-หมายเหตุ: Test Case ของเรื่องที่ต้องใช้ GPU ตรวจส่วนที่รันได้ในโหมดจำลอง (กติกาสถานะ · ตัวคำนวณตัวชี้วัด · สคริปต์ยิงโหลด) · ผลบนเครื่องจริงจะเพิ่มหลังระยะ C
+หมายเหตุ: Test Case ของเรื่องที่ต้องใช้ GPU ตรวจส่วนที่รันได้ในโหมดจำลอง (กติกาสถานะ · ตัวคำนวณตัวชี้วัด · สคริปต์ยิงโหลด) · ผลบนเครื่องจริงอยู่ในคอลัมน์สุดท้ายและหัวข้อ 6
 
 ## 4. ข้อบกพร่องที่พบและการแก้
 
@@ -71,20 +71,20 @@ User Story 20 เรื่อง (Must 19) · Requirement จาก [REQUIREMENT
 
 ## 6. ผล Serving และคุณภาพโมเดล
 
-**ยังไม่มีผล** (ระยะ C ยังไม่ได้ทำ) · เป้าหมายที่จะวัด:
+เครื่องเช่า Vast.ai instance `67097936` · 2× RTX 3090 · 2026-12-21 08:43–09:54Z · ผลรายละเอียด: [SERVING.md](results/serving/SERVING.md) · [COMPARE.md](results/train/COMPARE.md) · [cost.md](results/cost.md)
 
-| เรื่อง | เป้าหมาย | ไฟล์ผลที่จะมี |
-|---|---|---|
-| Serving SLO | p95 ของ `ttft_ms` ≤ 2,000 ms · p5 ของ `speed_tps` ≥ 15.0 token ต่อวินาที · error rate < 1% | `results/serving/summary.json` · `SERVING.md` |
-| Failover | หยุดกลุ่ม GPU 1 ระหว่างยิงโหลด แล้วระบบยังตอบได้ | `results/serving/failover_timeline.json` |
-| คุณภาพโมเดล | `f1_damaged` ของโมเดลที่เทรน ≥ 0.820 · ดีกว่า Baseline ≥ 0.050 | `results/quality/predictions.jsonl` · `results/train/COMPARE.md` |
+| เรื่อง | เป้าหมาย | ผลจริง | ผล |
+|---|---|---|---|
+| Serving SLO | p95 ของ `ttft_ms` ≤ 2,000 ms · p5 ของ `speed_tps` ≥ 15.0 token ต่อวินาที · error rate < 1% | ความจุ c1 **4** · c2 **64** · c3 **128** ผู้ใช้ (TTFT p95 ที่ความจุ 1225 · 455 · 840 ms · speed p5 106.9 · 30.5 · 19.7) · error 0% ทุกขั้น | ผ่าน |
+| Failover | หยุดกลุ่ม GPU 1 ระหว่างยิงโหลด แล้วระบบยังตอบได้ | 64 ผู้ใช้ · error [0,30) 0 · [30,40) 23 (`stream_broken` ของสตรีมที่กำลังตอบบน GPU 1) · [40,90) 0 · `pass` true | ผ่าน |
+| คุณภาพโมเดล | `f1_damaged` ≥ 0.820 · ดีกว่า Baseline ≥ 0.050 | validation 0.990 vs Baseline 0.702 (+0.288) · ชุดวัดผลลับ 200 รายการส่งครบทั้ง 2 โมเดล (ผู้สอนเป็นผู้คิดคะแนน) | ผ่าน (validation) |
+| End-to-end ผ่านเว็บ (C1) | 10 รายการแรกของ `ORDER` ได้ผลผ่าน NGINX ทั้ง 2 GPU | 10/10 · พบ `request_id` ในล็อก NGINX ครบ · ตอบจากทั้ง GPU 0 และ GPU 1 | ผ่าน |
 
 ## 7. สิ่งที่ยังไม่ผ่านหรือยังไม่ได้ทำ
 
-- ระยะ M และ C ทั้งหมด: ได้ nonce แล้ว (15 ธ.ค.) · รอชุดวัดผลลับและ `recorder.py` และรอยืนยันการเช่า Vast.ai
-- E1: ปิดเครื่อง วิดีโอย้อนตรวจ บิล และ `results/cost.md` (ทำหลังระยะ C)
-- E2: ผู้สอนยกเลิก `hw_checker precheck` และ `evidence/PRECHECK.txt` แล้ว (ประกาศ 15 ธ.ค. 2569) ให้ใช้รายการ "ตรวจตัวเองก่อนส่ง" แทน · ระหว่างนี้ตรวจตัวเองตามรายการ "ตรวจตัวเองก่อนส่ง" ส่วนที่ไม่ใช้ GPU แล้ว: เปิดเว็บจากโค้ดที่ commit ในโฟลเดอร์ใหม่ด้วย 3 คำสั่ง · health ตอบ · ค่าขอบ R1–R4 · G7 · ไฟล์ 5 MB ผ่านครบ ([selfcheck.txt](results/answers/E-run/selfcheck.txt))
-- ป้ายเครื่องใน `submission.json` และ `build-stamp` ใส่ป้ายจริงแล้ว (15 ธ.ค.)
+- **Failover กับคำตอบแบบสตรีม:** สตรีมที่กำลังตอบบน GPU 1 ตอนหยุดเครื่องขาดกลางทาง 23 คำขอ (ช่วง [30,40) ซึ่งโจทย์ยอมให้มี) เพราะ NGINX ลองซ้ำได้เฉพาะก่อนเริ่มส่งคำตอบ · หลังจากนั้นไม่มี error
+- **เทรนล้ม 2 รอบแรก** บนเครื่องเช่า (ไม่มี torchvision · ไม่มี gcc) · แก้ `requirements.txt` แล้ว · log อยู่ใน [evidence/run-logs/](evidence/run-logs/) · ค่าเช่าเพิ่มจากเหตุนี้ราว 5 นาที
+- E2: ผู้สอนยกเลิก `hw_checker precheck` (15 ธ.ค. 2569) · ตรวจตัวเองตามรายการ "ตรวจตัวเองก่อนส่ง" ครบแล้ว (22 ธ.ค.): sha256 ของ `results/` ตรง heartbeat 24/24 · predictions 200 บรรทัดเท่า manifest ไม่มี `id` ซ้ำ · `request_id` 400/400 อยู่ใน `nginx_access.log` · asset ของ Release ตรง `model-card.json` · ไฟล์ปิดงานใน `evidence-live` ครบ · ไม่มี key/token ใน repo (gitleaks)
 
 ## 8. ข้อสรุปการส่งมอบตาม Exit Criteria
 
@@ -99,4 +99,4 @@ User Story 20 เรื่อง (Must 19) · Requirement จาก [REQUIREMENT
 | E7 TC ไม่คงที่ ≤ 2 และรันซ้ำครบ 3 รอบ | 0 ข้อ | ผ่าน |
 | ล่าบั๊ก (V17 · D5) | 3 กติกา (R2 · R3 · G4) = จับได้ 3 จาก 3 เมื่อเทียบเฉลย | ผ่าน |
 
-**ข้อสรุป:** ส่วนเว็บโหมดจำลอง **ส่งมอบได้** เพราะผ่าน Exit Criteria ของแผนทดสอบครบทุกข้อ และไม่มีข้อบกพร่องค้าง · **ทั้งระบบยังส่งมอบไม่ได้** เพราะ User Story ระดับ Must ที่ต้องใช้ GPU (ความแม่นของโมเดล · Failover บน 2 GPU) ยังไม่มีผลวัด · จะสรุปใหม่หลังระยะ C โดยเทียบกับ `summary.json` และผลบนชุดวัดผลลับ
+**ข้อสรุป:** **ส่งมอบได้** · เว็บผ่าน Exit Criteria ของแผนทดสอบครบ · โมเดลที่เทรนผ่านเป้าความแม่น (`f1_damaged` 0.990 บน validation) · Serving ผ่าน SLO ที่ความจุ 128 ผู้ใช้ และ Failover `pass` · ข้อที่ควรรู้ก่อนใช้งานจริง: เมื่อ GPU ใบหนึ่งล้ม ผู้ใช้ที่กำลังรับคำตอบจาก GPU นั้นอยู่จะต้องส่งใหม่ (หัวข้อ 7)
